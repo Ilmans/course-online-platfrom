@@ -22,6 +22,8 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('phone');
+          // this will fill like UI/ UX design,web developer
+          $table->json('work_as');
             $table->text('bio');
             $table->json('skills');
             $table->enum('role',['admin','user','instructor']);

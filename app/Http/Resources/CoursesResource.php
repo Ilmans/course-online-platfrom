@@ -27,11 +27,6 @@ class CoursesResource extends JsonResource
             'price' => $this->price,
             'level' => $this->level,
             'rating' => $this->rating,
-            'instructor' => [
-                'name' => $this->instructor->name,
-                'username' => $this->instructor->username,
-                'image' => $this->instructor->image,
-            ],
             'total_videos' => $this->videos->count(),
             'total_reviews' => $this->reviews->count(),
             'total_students' => $this->students->count(),

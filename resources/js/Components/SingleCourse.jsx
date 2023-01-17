@@ -38,10 +38,11 @@ function SingleCourse({course,...props}) {
                       <div className="rbt-bookmark-btn">
                           <Link
                               className="rbt-round-btn"
+                              style={{transform: "scale(1.8)"}}
                               title="Bookmark"
                               href="#"
                           >
-                              <i className="feather-bookmark" />
+                              <i className="feather-bookmark"  />
                           </Link>
                       </div>
                   </div>

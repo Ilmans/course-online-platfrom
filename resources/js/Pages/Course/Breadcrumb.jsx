@@ -1,7 +1,7 @@
 import React from 'react'
 import RatingStar from '../../Components/RatingStar';
 
-function Breadcrumb({data}) {
+function Breadcrumb({data,instructor}) {
   return (
       <>
           {/* Start breadcrumb Area */}
@@ -64,7 +64,7 @@ function Breadcrumb({data}) {
                                   <div className="rbt-avater">
                                       <a href="#">
                                           <img
-                                              src={data.instructor.image}
+                                              src={instructor.image}
                                               alt="Sophia Jaymes"
                                           />
                                       </a>
@@ -72,7 +72,7 @@ function Breadcrumb({data}) {
                                   <div className="rbt-author-info">
                                       Oleh{" "}
                                       <a href="profile.html">
-                                          {data.instructor.name}
+                                          {instructor.name}
                                       </a>{" "}
                                       Di <a href="#">{data.category}</a>
                                   </div>
