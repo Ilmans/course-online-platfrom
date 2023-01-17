@@ -56,6 +56,12 @@ class User extends Authenticatable
         return $this->hasMany(Course::class);
     }
 
+    public function reviews()
+        {
+            return $this->morphMany(Review::class, 'reviewable');
+        }
+    
+
 
     public function getNameAttribute()
     {

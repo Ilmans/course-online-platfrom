@@ -15,7 +15,10 @@ return new class extends Migration
     {
         Schema::create('reviews', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('course_id')->references('id')->on('courses')->onDelete('cascade');
+            $table->foreignId('user_id')->references('id')->on('users')->onDelete('cascade');
+            // this review have 2 types , course review and instructor review
+            $table->foreignId('reviewable_id');
+            $table->string('reviewable_type');
             $table->integer('rating');
             $table->timestamps();
         });
