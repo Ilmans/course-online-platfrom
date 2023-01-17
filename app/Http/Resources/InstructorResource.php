@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\DB;
+
+class InstructorResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array|\Illuminate\Contracts\Support\Arrayable|\JsonSerializable
+     */
+    public function toArray($request)
+    {
+
+    
+        return [
+
+            'id' => $this->id,
+            'name' => $this->name,
+            'email' => $this->email,
+            'image' => $this->image,
+            'rating' => $this->rating,
+            'total_reviews' => $this->reviews->count(),
+            'total_students' => $this->students->count(),
+            'total_courses' => $this->courses->count(),
+            'bio' => $this->bio,
+            'work_as' => implode(', ', json_decode($this->work_as)),
+
+
+
+        ];
+    }
+    
+}
