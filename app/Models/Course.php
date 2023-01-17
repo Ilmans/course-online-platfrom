@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Course extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'name',
+        'slug',
+        'thumbnail',
+        'details',
+        'requirements',
+        'about',
+        'will_learn',
+        'certificate',
+        'is_published',
+        'language',
+        'level',
+        'price',
+        'user_id',
+      
+        'duration',
+    ];
+
+   
+    protected $with = ['reviews', 'instructor', 'videos', 'students' , 'categories' , 'discount'];
+   
+
+    public function getRatingAttribute()
+    {
+        $rating = $this->reviews->avg('rating');
+        return round($rating, 1);
+
+    }
+
+
+    
+    // relation 
+     public function instructor()
+    {
+        return $this->belongsTo(User::class , 'user_id');
+    }
+
+    public function videos ()
+    {
+        return $this->hasMany(Video::class);
+    }
+
+    public function reviews ()
+    {
+        return $this->hasMany(Review::class);
+    }
+    public function categories()
+    {
+        return $this->belongsToMany(Category::class, 'course_categories');
+
+    }
+    public function students()
+    {
+        return $this->belongsToMany(User::class, 'enrollments');
+    
+    }
+
+    public function getUpdateAtAttribute()
+    {
+        return $this->updated_at->format('d/M/Y');
+    }
+
+    // discount
+    public function discount()
+    {
+        return $this->hasOne(Discount::class);
+    }
+  
+
+    // scope
+
+    public function scopePopular($query)
+    {
+        return $query->withCount('students')->orderBy('students_count', 'desc');
+    }
+
+    public function scopePublished($query)
+    {
+        return $query->where('is_published', true);
+    }
+}
