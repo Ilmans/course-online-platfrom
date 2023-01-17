@@ -20,26 +20,12 @@ class CourseController extends Controller
     public function show (Course $course)
     {
         $course = $this->courseRepository->singleCourse($course);
-
-
-       $content = DB::table('videos')
-            ->select('section','id')
-            ->where('course_id', $course->id)
-            ->groupBy('section')
-            ->get()->each(function ($item) use ($course) {
-                $item->videos = Video::where('course_id', $course->id)
-                    ->where('section', $item->section)
-                    ->get();
-                    $item->duration = convertSecondsTohuman($item->videos->sum('duration'));
-                    $item->videos->each(function ($video) {
-                        $video->duration = convertSecondsTohuman($video->duration);
-                    });
-            });
-
-         $instructor = InstructorResource::make($course->instructor);
+        $content = $this->courseRepository->content($course);
+        $instructor = InstructorResource::make($course->instructor);
+        $moreCourse = $this->courseRepository->moreCourses($course);
  
          
-        return inertia('Course/Show', compact('course', 'content','instructor'));
+        return inertia('Course/Show', compact('course', 'content','instructor','moreCourse'));
     }
     
 }

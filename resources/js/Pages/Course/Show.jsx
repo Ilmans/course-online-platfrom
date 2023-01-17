@@ -3,13 +3,14 @@ import React from "react";
 import ContentList from "../../Components/Course/ContentList";
 import InstructorArea from "../../Components/Course/InstructorArea";
 import Overview from "../../Components/Course/Overview";
+import SingleCourse from "../../Components/SingleCourse";
 
 import VideoPreview from "../../Components/VideoPreview";
 import App from "../../Layouts/App";
 import Breadcrumb from "./Breadcrumb";
-function Show({ course,content,instructor }) {
+function Show({ course,content,instructor,moreCourse }) {
     const { data } = course;
-console.log(instructor);
+console.log(moreCourse.data);
     return (
         <>
             <Head title={data.name} />
@@ -54,8 +55,8 @@ console.log(instructor);
                                         </ul>
                                     </nav>
                                 </div>
-                              <Overview data={data} />
-                             <ContentList content={content} data={data} />
+                                <Overview data={data} />
+                                <ContentList content={content} data={data} />
                                 {/* Start Course Feature Box  */}
                                 <div
                                     className="rbt-course-feature-box rbt-shadow-box details-wrapper mt--30"
@@ -70,14 +71,14 @@ console.log(instructor);
                                                 </h4>
                                             </div>
                                             <ul className="rbt-list-style-1">
-                                                {JSON.parse(data.requirements).map((item,i) => (
-
-                                                <li>
-                                                    <i className="feather-check" />
-                                                    {item}
-                                                </li>
+                                                {JSON.parse(
+                                                    data.requirements
+                                                ).map((item, i) => (
+                                                    <li>
+                                                        <i className="feather-check" />
+                                                        {item}
+                                                    </li>
                                                 ))}
-                                              
                                             </ul>
                                         </div>
                                         {/* End Feture Box  */}
@@ -95,14 +96,13 @@ console.log(instructor);
                                                     Environment. JavaScript
                                                     developer from scratch.
                                                 </li>
-                                               
                                             </ul>
                                         </div>
                                         {/* End Feture Box  */}
                                     </div>
                                 </div>
                                 {/* End Course Feature Box  */}
-                              <InstructorArea instructor={instructor.data} />
+                                <InstructorArea instructor={instructor.data} />
                                 {/* Start Edu Review List  */}
                                 <div
                                     className="rbt-review-wrapper rbt-shadow-box review-wrapper mt--30"
@@ -903,7 +903,7 @@ console.log(instructor);
                                             <h4 className="title">
                                                 More Course By{" "}
                                                 <strong className="color-primary">
-                                                    Angela
+                                                    {instructor.data.name}
                                                 </strong>
                                             </h4>
                                         </div>
@@ -921,215 +921,14 @@ console.log(instructor);
                                         </div>
                                     </div>
                                 </div>
-                                <div className="row g-5">
-                                    {/* Start Single Card  */}
-                                    <div
-                                        className="col-lg-6 col-md-6 col-sm-6 col-12"
-                                        data-sal-delay={150}
-                                        data-sal="slide-up"
-                                        data-sal-duration={800}
-                                    >
-                                        <div className="rbt-card variation-01 rbt-hover">
-                                            <div className="rbt-card-img">
-                                                <a href="course-details.html">
-                                                    <img
-                                                        src="/images/course/course-online-01.jpg"
-                                                        alt="Card image"
-                                                    />
-                                                    <div className="rbt-badge-3 bg-white">
-                                                        <span>-40%</span>
-                                                        <span>Off</span>
-                                                    </div>
-                                                </a>
-                                            </div>
-                                            <div className="rbt-card-body">
-                                                <div className="rbt-card-top">
-                                                    <div className="rbt-review">
-                                                        <div className="rating">
-                                                            <i className="fas fa-star" />
-                                                            <i className="fas fa-star" />
-                                                            <i className="fas fa-star" />
-                                                            <i className="fas fa-star" />
-                                                            <i className="fas fa-star" />
-                                                        </div>
-                                                        <span className="rating-count">
-                                                            {" "}
-                                                            (15 Reviews)
-                                                        </span>
-                                                    </div>
-                                                    <div className="rbt-bookmark-btn">
-                                                        <a
-                                                            className="rbt-round-btn"
-                                                            title="Bookmark"
-                                                            href="#"
-                                                        >
-                                                            <i className="feather-bookmark" />
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                                <h4 className="rbt-card-title">
-                                                    <a href="course-details.html">
-                                                        React Front To Back
-                                                    </a>
-                                                </h4>
-                                                <ul className="rbt-meta">
-                                                    <li>
-                                                        <i className="feather-book" />
-                                                        12 Lessons
-                                                    </li>
-                                                    <li>
-                                                        <i className="feather-users" />
-                                                        50 Students
-                                                    </li>
-                                                </ul>
-                                                <p className="rbt-card-text">
-                                                    It is a long established
-                                                    fact that a reader will be
-                                                    distracted.
-                                                </p>
-                                                <div className="rbt-author-meta mb--10">
-                                                    <div className="rbt-avater">
-                                                        <a href="#">
-                                                            <img
-                                                                src="/images/client/avatar-02.png"
-                                                                alt="Sophia Jaymes"
-                                                            />
-                                                        </a>
-                                                    </div>
-                                                    <div className="rbt-author-info">
-                                                        By{" "}
-                                                        <a href="profile.html">
-                                                            Angela
-                                                        </a>{" "}
-                                                        In{" "}
-                                                        <a href="#">
-                                                            Development
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                                <div className="rbt-card-bottom">
-                                                    <div className="rbt-price">
-                                                        <span className="current-price">
-                                                            $60
-                                                        </span>
-                                                        <span className="off-price">
-                                                            $120
-                                                        </span>
-                                                    </div>
-                                                    <a
-                                                        className="rbt-btn-link"
-                                                        href="course-details.html"
-                                                    >
-                                                        Learn More
-                                                        <i className="feather-arrow-right" />
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    {/* End Single Card  */}
-                                    {/* Start Single Card  */}
-                                    <div
-                                        className="col-lg-6 col-md-6 col-sm-6 col-12"
-                                        data-sal-delay={150}
-                                        data-sal="slide-up"
-                                        data-sal-duration={800}
-                                    >
-                                        <div className="rbt-card variation-01 rbt-hover">
-                                            <div className="rbt-card-img">
-                                                <a href="course-details.html">
-                                                    <img
-                                                        src="/images/course/course-online-02.jpg"
-                                                        alt="Card image"
-                                                    />
-                                                </a>
-                                            </div>
-                                            <div className="rbt-card-body">
-                                                <div className="rbt-card-top">
-                                                    <div className="rbt-review">
-                                                        <div className="rating">
-                                                            <i className="fas fa-star" />
-                                                            <i className="fas fa-star" />
-                                                            <i className="fas fa-star" />
-                                                            <i className="fas fa-star" />
-                                                            <i className="fas fa-star" />
-                                                        </div>
-                                                        <span className="rating-count">
-                                                            {" "}
-                                                            (15 Reviews)
-                                                        </span>
-                                                    </div>
-                                                    <div className="rbt-bookmark-btn">
-                                                        <a
-                                                            className="rbt-round-btn"
-                                                            title="Bookmark"
-                                                            href="#"
-                                                        >
-                                                            <i className="feather-bookmark" />
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                                <h4 className="rbt-card-title">
-                                                    <a href="course-details.html">
-                                                        PHP Beginner Advanced
-                                                    </a>
-                                                </h4>
-                                                <ul className="rbt-meta">
-                                                    <li>
-                                                        <i className="feather-book" />
-                                                        12 Lessons
-                                                    </li>
-                                                    <li>
-                                                        <i className="feather-users" />
-                                                        50 Students
-                                                    </li>
-                                                </ul>
-                                                <p className="rbt-card-text">
-                                                    It is a long established
-                                                    fact that a reader will be
-                                                    distracted.
-                                                </p>
-                                                <div className="rbt-author-meta mb--10">
-                                                    <div className="rbt-avater">
-                                                        <a href="#">
-                                                            <img
-                                                                src="/images/client/avatar-02.png"
-                                                                alt="Sophia Jaymes"
-                                                            />
-                                                        </a>
-                                                    </div>
-                                                    <div className="rbt-author-info">
-                                                        By{" "}
-                                                        <a href="profile.html">
-                                                            Angela
-                                                        </a>{" "}
-                                                        In{" "}
-                                                        <a href="#">
-                                                            Development
-                                                        </a>
-                                                    </div>
-                                                </div>
-                                                <div className="rbt-card-bottom">
-                                                    <div className="rbt-price">
-                                                        <span className="current-price">
-                                                            $60
-                                                        </span>
-                                                        <span className="off-price">
-                                                            $120
-                                                        </span>
-                                                    </div>
-                                                    <a
-                                                        className="rbt-btn-link left-icon"
-                                                        href="course-details.html"
-                                                    >
-                                                        <i className="feather-shopping-cart" />{" "}
-                                                        Add To Cart
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    {/* End Single Card  */}
+                                <div className="row  g-5">
+                                    {moreCourse.data.map((item, index) => (
+                                        <SingleCourse
+                                            responsive="col-lg-6 col-md-6 col-sm-6 col-12"
+                                            key={index}
+                                            course={item}
+                                        />
+                                    ))}
                                 </div>
                             </div>
                         </div>

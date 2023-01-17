@@ -37,6 +37,12 @@ class CoursesResource extends JsonResource
                 'percentage' => $this->discount->percentage,
                 'price' => $this->price - ($this->price * $this->discount->percentage / 100),
             ] : null,
+            'instructor' => [
+             
+                'name' => $this->instructor->name,
+                'image' => $this->instructor->image,
+             
+            ],
             'will_learn' => $this->will_learn,
             'requirements' => $this->requirements,
             'language' => $this->language,
