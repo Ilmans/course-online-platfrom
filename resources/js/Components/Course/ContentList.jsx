@@ -1,6 +1,8 @@
-import React from 'react'
+import { Link } from '@inertiajs/inertia-react';
+import React, { useState } from 'react'
 
 function ContentList({content}) {
+    const [showContent, setShowContent] = useState(0)
 
   return (
       <>
@@ -15,132 +17,77 @@ function ContentList({content}) {
                   </div>
                   <div className="rbt-accordion-style rbt-accordion-02 accordion">
                       <div className="accordion" id="accordionExampleb2">
-                         
-                          <div className="accordion-item card">
-                              <h2
-                                  className="accordion-header card-header"
-                                  id="headingTwo2"
-                              >
-                                  <button
-                                      className="accordion-button collapsed"
-                                      type="button"
-                                      data-bs-toggle="collapse"
-                                      data-bs-target="#collapseTwo2"
-                                      aria-expanded="false"
-                                      aria-controls="collapseTwo2"
-                                  >
-                                      Course Fundamentals{" "}
-                                      <span className="rbt-badge-5 ml--10">
-                                          2hr 30min
-                                      </span>
-                                  </button>
-                              </h2>
+                          {content.map((item, index) => (
                               <div
-                                  id="collapseTwo2"
-                                  className="accordion-collapse collapse "
-                                  aria-labelledby="headingTwo2"
-                                  data-bs-parent="#accordionExampleb2"
+                                  key={item.id}
+                                  className="accordion-item card"
                               >
-                                  <div className="accordion-body card-body pr--0">
-                                      <ul className="rbt-course-main-content liststyle">
-                                          <li>
-                                              <a href="#">
-                                                  <div className="course-content-left">
-                                                      <i className="feather-play-circle" />{" "}
-                                                      <span className="text">
-                                                          Course Intro
-                                                      </span>
-                                                  </div>
-                                                  <div className="course-content-right">
-                                                      <span className="course-lock">
-                                                          <i className="feather-lock" />
-                                                      </span>
-                                                  </div>
-                                              </a>
-                                          </li>
-                                          <li>
-                                              <a href="#">
-                                                  <div className="course-content-left">
-                                                      <i className="feather-file-text" />{" "}
-                                                      <span className="text">
-                                                          Read Before You Start
-                                                      </span>
-                                                  </div>
-                                                  <div className="course-content-right">
-                                                      <span className="course-lock">
-                                                          <i className="feather-lock" />
-                                                      </span>
-                                                  </div>
-                                              </a>
-                                          </li>
-                                          <li>
-                                              <a href="#">
-                                                  <div className="course-content-left">
-                                                      <i className="feather-play-circle" />{" "}
-                                                      <span className="text">
-                                                          Why You Should Not Go
-                                                          To Education.
-                                                      </span>
-                                                  </div>
-                                                  <div className="course-content-right">
-                                                      <span className="course-lock">
-                                                          <i className="feather-lock" />
-                                                      </span>
-                                                  </div>
-                                              </a>
-                                          </li>
-                                          <li>
-                                              <a href="#">
-                                                  <div className="course-content-left">
-                                                      <i className="feather-file-text" />{" "}
-                                                      <span className="text">
-                                                          Read Before You Start
-                                                      </span>
-                                                  </div>
-                                                  <div className="course-content-right">
-                                                      <span className="course-lock">
-                                                          <i className="feather-lock" />
-                                                      </span>
-                                                  </div>
-                                              </a>
-                                          </li>
-                                          <li>
-                                              <a href="#">
-                                                  <div className="course-content-left">
-                                                      <i className="feather-play-circle" />{" "}
-                                                      <span className="text">
-                                                          Ten Factors That
-                                                          Affect Education's
-                                                          Longevity.
-                                                      </span>
-                                                  </div>
-                                                  <div className="course-content-right">
-                                                      <span className="course-lock">
-                                                          <i className="feather-lock" />
-                                                      </span>
-                                                  </div>
-                                              </a>
-                                          </li>
-                                          <li>
-                                              <a href="#">
-                                                  <div className="course-content-left">
-                                                      <i className="feather-file-text" />{" "}
-                                                      <span className="text">
-                                                          Read Before You Start
-                                                      </span>
-                                                  </div>
-                                                  <div className="course-content-right">
-                                                      <span className="course-lock">
-                                                          <i className="feather-lock" />
-                                                      </span>
-                                                  </div>
-                                              </a>
-                                          </li>
-                                      </ul>
+                                  <h2
+                                      className="accordion-header card-header"
+                                      id="headingTwo2"
+                                  >
+                                      <button
+                                          className={`accordion-button collapsed active`}
+                                          type="button"
+                                          data-bs-toggle="collapse"
+                                          data-bs-target={`#collapseTwo${item.id}`}
+                                          aria-expanded="false"
+                                          aria-controls="collapseTwo2"
+                                      >
+                                          {item.section}{" "}
+                                          <span className="rbt-badge-5 ml--10">
+                                              {item.duration}
+                                          </span>
+                                      </button>
+                                  </h2>
+                                  <div
+                                      id={`collapseTwo${item.id}`}
+                                      className={`accordion-collapse collapse ${
+                                          showContent == item.id ? "show" : ""
+                                      }`}
+                                      aria-labelledby="headingTwo2"
+                                      data-bs-parent="#accordionExampleb2"
+                                  >
+                                      <div className="accordion-body card-body pr--0">
+                                          <ul className="rbt-course-main-content liststyle">
+                                              <li>
+                                                  {item.videos.map(
+                                                      (video, index) => (
+                                                          <Link key={index} href="#">
+                                                              <div className="course-content-left">
+                                                                  <i className="feather-play-circle" style={{transform: "scale(2)"}} />{" "}
+                                                                  <span className="text">
+                                                                      {
+                                                                          video.title
+                                                                      }
+                                                                  </span>
+                                                              </div>
+                                                              <div className="course-content-right">
+                                                                  {video.is_preview ? (
+                                                                      <>
+                                                                          <span class="min-lable">
+                                                                                {video.duration}
+                                                                          </span>
+                                                                          <span class="rbt-badge variation-03 bg-primary-opacity">
+                                                                              <i class="feather-eye"></i>{" "}
+                                                                              Preview
+                                                                          </span>
+                                                                      </>
+                                                                  ) : (
+                                                                      <span className="course-lock">
+                                                                          <i className="feather-lock" />
+                                                                      </span>
+                                                                  )}
+                                                              </div>
+                                                          </Link>
+                                                      )
+                                                  )}
+                                              </li>
+                                          </ul>
+                                      </div>
                                   </div>
                               </div>
-                          </div>
-                     
+                          ))}
                       </div>
                   </div>
               </div>

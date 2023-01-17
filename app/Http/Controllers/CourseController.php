@@ -22,7 +22,7 @@ class CourseController extends Controller
 
 
        $content = DB::table('videos')
-            ->select('section')
+            ->select('section','id')
             ->where('course_id', $course->id)
             ->groupBy('section')
             ->get()->each(function ($item) use ($course) {

@@ -11,7 +11,7 @@ function Show({ course,content }) {
 
     return (
         <>
-            <Head title="Course Show" />
+            <Head title={data.name} />
             <Breadcrumb data={data} />
             <div className="rbt-course-details-area ptb--60">
                 <div className="container">
@@ -69,29 +69,14 @@ function Show({ course,content }) {
                                                 </h4>
                                             </div>
                                             <ul className="rbt-list-style-1">
+                                                {JSON.parse(data.requirements).map((item,i) => (
+
                                                 <li>
                                                     <i className="feather-check" />
-                                                    Become an advanced,
-                                                    confident, and modern
-                                                    JavaScript developer from
-                                                    scratch.
+                                                    {item}
                                                 </li>
-                                                <li>
-                                                    <i className="feather-check" />
-                                                    Have an intermediate skill
-                                                    level of Python programming.
-                                                </li>
-                                                <li>
-                                                    <i className="feather-check" />
-                                                    Have a portfolio of various
-                                                    data analysis projects.
-                                                </li>
-                                                <li>
-                                                    <i className="feather-check" />
-                                                    Use the numpy library to
-                                                    create and manipulate
-                                                    arrays.
-                                                </li>
+                                                ))}
+                                              
                                             </ul>
                                         </div>
                                         {/* End Feture Box  */}
@@ -99,7 +84,7 @@ function Show({ course,content }) {
                                         <div className="col-lg-6">
                                             <div className="section-title">
                                                 <h4 className="rbt-title-style-3 mb--20">
-                                                    Description
+                                                    Goals
                                                 </h4>
                                             </div>
                                             <ul className="rbt-list-style-1">
@@ -109,23 +94,7 @@ function Show({ course,content }) {
                                                     Environment. JavaScript
                                                     developer from scratch.
                                                 </li>
-                                                <li>
-                                                    <i className="feather-check" />
-                                                    Use the pandas module with
-                                                    Python to create and
-                                                    structure data.
-                                                </li>
-                                                <li>
-                                                    <i className="feather-check" />
-                                                    Have a portfolio of various
-                                                    data analysis projects.
-                                                </li>
-                                                <li>
-                                                    <i className="feather-check" />
-                                                    Create data visualizations
-                                                    using matplotlib and the
-                                                    seaborn.
-                                                </li>
+                                               
                                             </ul>
                                         </div>
                                         {/* End Feture Box  */}
@@ -147,7 +116,7 @@ function Show({ course,content }) {
                                             <div className="thumbnail">
                                                 <a href="#">
                                                     <img
-                                                        src="/images/testimonial/testimonial-7.jpg"
+                                                        src={data.instructor.image}
                                                         alt="Author Images"
                                                     />
                                                 </a>
@@ -159,7 +128,8 @@ function Show({ course,content }) {
                                                             className="hover-flip-item-wrapper"
                                                             href="author.html"
                                                         >
-                                                            B.M. Rafekul Islam
+                                                            {/* to capital */}
+                                                            {data.instructor.name.toUpperCase()}
                                                         </a>
                                                     </h5>
                                                     <span className="b3 subtitle">
