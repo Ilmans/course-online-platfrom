@@ -28,6 +28,7 @@ class User extends Authenticatable
         'skills',
         'image',
         'cover',
+        'work_as',
         'role',
         'password',
     ];
@@ -56,12 +57,25 @@ class User extends Authenticatable
         return $this->hasMany(Course::class);
     }
 
+  public function students()
+    {
+        return $this->belongsToMany(User::class, 'enrollments');
+    }
+
     public function reviews()
         {
             return $this->morphMany(Review::class, 'reviewable');
         }
     
 
+
+    public function getRatingAttribute()
+    {
+        $rating = $this->reviews->avg('rating');
+
+        return round($rating, 1);
+
+    }
 
     public function getNameAttribute()
     {

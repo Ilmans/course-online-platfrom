@@ -22,6 +22,7 @@ class UsersSeeder extends Seeder
 
             'email' => 'ilmansunanuddin2@gmail.com',
             'password' =>  bcrypt('12345678'),
+            'work_as' => json_encode(['UI/UX Designer', 'Web Developer']),
             'role' => 'admin',
             'bio' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.',
             'skills' => json_encode(['PHP', 'Laravel', 'Vue', 'React', 'Tailwind']),

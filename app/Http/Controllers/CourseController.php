@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Repositories\CourseRepository;
+use App\Http\Resources\InstructorResource;
 use App\Models\Course;
 use App\Models\Video;
 use Illuminate\Http\Request;
@@ -34,9 +35,11 @@ class CourseController extends Controller
                         $video->duration = convertSecondsTohuman($video->duration);
                     });
             });
+
+         $instructor = InstructorResource::make($course->instructor);
  
          
-        return inertia('Course/Show', compact('course', 'content'));
+        return inertia('Course/Show', compact('course', 'content','instructor'));
     }
     
 }
