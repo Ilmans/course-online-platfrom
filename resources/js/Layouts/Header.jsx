@@ -1,0 +1,224 @@
+import { Link, usePage } from '@inertiajs/inertia-react';
+import React, { useState } from 'react';
+import Categories from '../Components/Header/Categories';
+import DropdownSearch from '../Components/Header/DropdownSearch';
+import HeaderTop from '../Components/Header/HeaderTop';
+import MobileCategory from '../Components/Header/MobileCategory';
+import MobileMenu from '../Components/Header/MobileMenu';
+import Nav from '../Components/Header/Nav';
+import UserNavMenu from '../Components/Header/UserNavMenu';
+import Logo from '../Components/Logo';
+
+const Header = () => {
+    const {categories} = usePage().props;
+    const [showMobileMenu, setShowMobileMenu] = useState(false);
+    const [showMobileCategory, setShowMobileCategory] = useState(false);
+    return (
+        <>
+        <header className="rbt-header rbt-header-10 ">
+            <div className="rbt-sticky-placeholder" />
+            
+           <HeaderTop />
+            <div className="rbt-header-wrapper header-space-betwween header-sticky">
+                <div className="container-fluid">
+                    <div className="mainbar-row rbt-navigation-center align-items-center">
+                        <div className="header-left rbt-header-content">
+                            <div className="header-info">
+                               <Logo />
+                            </div>
+                            <div className="header-info">
+                                <div className="rbt-category-menu-wrapper">
+                                    <div className="rbt-category-btn rbt-side-offcanvas-activation">
+                                        <div
+                                        onClick={() => { setShowMobileCategory(!showMobileCategory) }}
+                                        className="rbt-offcanvas-trigger md-size icon">
+                                            <span className="d-none d-xl-block">
+                                                <i className="feather-grid" />
+                                            </span>
+                                            <i
+                                                title="Category"
+                                                className="feather-grid d-block d-xl-none"
+                                            />
+                                        </div>
+                                        <span className="category-text d-none d-xl-block">
+                                            Alur Belajar
+                                        </span>
+                                    </div>
+                                   <Categories />
+                                </div>
+                            </div>
+                        </div>
+                     <Nav />
+                        <div className="header-right">
+                            {/* Navbar Icons */}
+                            <ul className="quick-access">
+                                <li className="access-icon">
+                                    <a
+                                        className="search-trigger-active rbt-round-btn"
+                                        href="#"
+                                    >
+                                        <i className="feather-search" />
+                                    </a>
+                                </li>
+
+                                <li className="account-access rbt-user-wrapper d-none d-xl-block">
+                                    <Link href="#">
+                                        <i className="feather-user" />
+                                        Admin
+                                    </Link>
+                                   <UserNavMenu />
+                                </li>
+                                <li className="access-icon rbt-user-wrapper d-block d-xl-none">
+                                    <a className="rbt-round-btn" href="#">
+                                        <i className="feather-user" />
+                                    </a>
+                                    <div id="mobilemenu" className="rbt-user-menu-list-wrapper ">
+                                        <div className="inner">
+                                            <div className="rbt-admin-profile">
+                                                <div className="admin-thumbnail">
+                                                    <img
+                                                        src="/assets/images/team/avatar.jpg"
+                                                        alt="User Images"
+                                                    />
+                                                </div>
+                                                <div className="admin-info">
+                                                    <span className="name">
+                                                        Nipa Bali
+                                                    </span>
+                                                    <a
+                                                        className="rbt-btn-link color-primary"
+                                                        href="profile.html"
+                                                    >
+                                                        View Profile
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <ul className="user-list-wrapper">
+                                                <li>
+                                                    <a href="instructor-dashboard.html">
+                                                        <i className="feather-home" />
+                                                        <span>
+                                                            My Dashboard
+                                                        </span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">
+                                                        <i className="feather-bookmark" />
+                                                        <span>Bookmark</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="instructor-enrolled-courses.html">
+                                                        <i className="feather-shopping-bag" />
+                                                        <span>
+                                                            Enrolled Courses
+                                                        </span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="instructor-wishlist.html">
+                                                        <i className="feather-heart" />
+                                                        <span>Wishlist</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="instructor-reviews.html">
+                                                        <i className="feather-star" />
+                                                        <span>Reviews</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="instructor-my-quiz-attempts.html">
+                                                        <i className="feather-list" />
+                                                        <span>
+                                                            My Quiz Attempts
+                                                        </span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="instructor-order-history.html">
+                                                        <i className="feather-clock" />
+                                                        <span>
+                                                            Order History
+                                                        </span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="instructor-quiz-attempts.html">
+                                                        <i className="feather-message-square" />
+                                                        <span>
+                                                            Question &amp;
+                                                            Answer
+                                                        </span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                            <hr className="mt--10 mb--10" />
+                                            <ul className="user-list-wrapper">
+                                                <li>
+                                                    <a href="#">
+                                                        <i className="feather-book-open" />
+                                                        <span>
+                                                            Getting Started
+                                                        </span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                            <hr className="mt--10 mb--10" />
+                                            <ul className="user-list-wrapper">
+                                                <li>
+                                                    <a href="instructor-settings.html">
+                                                        <i className="feather-settings" />
+                                                        <span>Settings</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a href="index.html">
+                                                        <i className="feather-log-out" />
+                                                        <span>Logout</span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                            <div className="rbt-btn-wrapper d-none d-xl-block">
+                                <a
+                                    className="rbt-btn rbt-marquee-btn marquee-auto btn-border-gradient radius-round btn-sm hover-transform-none"
+                                    href="#"
+                                >
+                                    <span data-text="Enroll Now">
+                                        Enroll Now
+                                    </span>
+                                </a>
+                            </div>
+                            {/* Start Mobile-Menu-Bar */}
+                            <div className="mobile-menu-bar d-block d-xl-none">
+                                <div className="hamberger">
+                                    <button
+                                        onClick={() =>
+                                            setShowMobileMenu(!showMobileMenu)
+                                        }
+                                        className="hamberger-button rbt-round-btn"
+                                    >
+                                        <i className="feather-menu" />
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Start Mobile-Menu-Bar */}
+                        </div>
+                    </div>
+                </div>
+             <DropdownSearch />
+            </div>
+          <MobileCategory show={showMobileCategory} setShow={setShowMobileCategory} categories={categories} />
+        </header>
+        <MobileMenu showMobileMenu={showMobileMenu} setShowMobileMenu={setShowMobileMenu} />
+        </>
+    );
+}
+
+export default Header;
