@@ -1,4 +1,4 @@
-import { Head } from "@inertiajs/react";
+import { Head, Link } from "@inertiajs/react";
 import React from "react";
 import ContentList from "../../Components/Course/ContentList";
 import CourseRating from "../../Components/Course/CourseRating";
@@ -9,6 +9,7 @@ import SingleCourse from "../../Components/SingleCourse";
 
 import VideoPreview from "../../Components/VideoPreview";
 import App from "../../Layouts/App";
+import { __ } from "../../Libs/lang";
 import Breadcrumb from "./Breadcrumb";
 function Show({ course,content,instructor,moreCourse }) {
     const { data } = course;
@@ -39,9 +40,9 @@ console.log(moreCourse.data);
                                                 <a href="#overview">Overview</a>
                                             </li>
                                             <li>
-                                                <a href="#coursecontent">
-                                                    Course Content
-                                                </a>
+                                                <Link href="#coursecontent">
+                                                    {__("Konten Kursus")}
+                                                </Link>
                                             </li>
                                             <li>
                                                 <a href="#details">Details</a>
