@@ -23,6 +23,7 @@ class CourseController extends Controller
         $content = $this->courseRepository->content($course);
         $instructor = InstructorResource::make($course->instructor);
         $moreCourse = $this->courseRepository->moreCourses($course);
+      
  
          
         return inertia('Course/Show', compact('course', 'content','instructor','moreCourse'));

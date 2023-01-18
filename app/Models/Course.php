@@ -34,6 +34,8 @@ class Course extends Model
     public function getRatingAttribute()
     {
         $rating = $this->reviews->avg('rating');
+      
+       
         return round($rating, 1);
 
     }
