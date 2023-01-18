@@ -12,14 +12,9 @@ import VideoPreview from "../../Components/VideoPreview";
 import App from "../../Layouts/App";
 import { __ } from "../../Libs/lang";
 import Breadcrumb from "./Breadcrumb";
-function Show({course, content,instructor,moreCourse }) {
+function Show({course, content,instructor,moreCourse,reviews }) {
  
     const { data } = course;
-
-
-
-  
-  
     return (
         <>
             <Head title={data.name} />
@@ -114,10 +109,10 @@ function Show({course, content,instructor,moreCourse }) {
                                 {/* End Course Feature Box  */}
                                 <InstructorArea instructor={instructor.data} />
                                 {/* Start Edu Review List  */}
-                                <CourseRating rating={data.rating} />
+                                <CourseRating percentage={reviews.percentage} rating={data.rating} />
                                 {/* End Edu Review List  */}
                                 {/* featured review */}
-                                <FeaturedReviews />
+                                <FeaturedReviews reviews={reviews.featured} />
                                 {/* end featured review */}
                             </div>
                             <div className="related-course mt--60">
