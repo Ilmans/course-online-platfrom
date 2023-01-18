@@ -3,11 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Repositories\CourseRepository;
+use App\Http\Repositories\ReviewRepository;
 use App\Http\Resources\InstructorResource;
 use App\Models\Course;
-use App\Models\Video;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+
 
 class CourseController extends Controller
 {
@@ -23,10 +22,12 @@ class CourseController extends Controller
         $content = $this->courseRepository->content($course);
         $instructor = InstructorResource::make($course->instructor);
         $moreCourse = $this->courseRepository->moreCourses($course);
-      
- 
-         
-        return inertia('Course/Show', compact('course', 'content','instructor','moreCourse'));
+        $reviewsRepository = app(ReviewRepository::class);
+        $reviews = [
+            'percentage' => $reviewsRepository->percentageRating($course),
+            'featured' => $reviewsRepository->featuredReviews($course),
+        ];
+        return inertia('Course/Show', compact('course', 'content','instructor','moreCourse','reviews'));
     }
     
 }
