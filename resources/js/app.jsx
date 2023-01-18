@@ -5,7 +5,7 @@ import "bootstrap/dist/js/bootstrap.bundle.min";
 
 import React from "react";
 import { render } from "react-dom";
-import { createInertiaApp } from "@inertiajs/inertia-react";
+import { createInertiaApp } from "@inertiajs/react";
 
 import { resolvePageComponent } from "laravel-vite-plugin/inertia-helpers";
 

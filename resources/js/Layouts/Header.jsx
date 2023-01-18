@@ -1,4 +1,4 @@
-import { Link, usePage } from '@inertiajs/inertia-react';
+import { Link, usePage } from '@inertiajs/react'
 import React, { useState } from 'react';
 import Categories from '../Components/Header/Categories';
 import DropdownSearch from '../Components/Header/DropdownSearch';

@@ -12,9 +12,7 @@
         "vite": "^4.0.0"
     },
     "dependencies": {
-        "@inertiajs/inertia": "^0.11.1",
-        "@inertiajs/inertia-react": "^0.8.1",
-        "@inertiajs/progress": "^0.2.7",
+        "@inertiajs/react": "^1.0.0",
         "@vitejs/plugin-react": "^3.0.1",
         "bootstrap": "^5.2.3",
         "global": "^4.4.0",
