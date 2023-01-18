@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -14,4 +15,10 @@ class Discount extends Model
         'discount_end',
         'course_id',
     ];
+
+
+    public function getDiscountEndAttribute($value)
+    {
+       return Carbon::parse($value)->format('d M');
+    }
 }
