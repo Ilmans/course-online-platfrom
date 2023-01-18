@@ -32,6 +32,7 @@ class CoursesResource extends JsonResource
                 'total_videos' => $this->videos->count(),
                 'total_reviews' => $this->reviews->count(),
                 'total_students' => $this->students->count(),
+                'total_duration' => convertSecondsTohuman($this->videos()->sum('duration'))
             ],
             'thumbnail' => $this->thumbnail,
             'discount' => $this->discount

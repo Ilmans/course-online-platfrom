@@ -83,11 +83,11 @@ function SingleCourse({course,responsive,...props}) {
                       <div className="rbt-price">
                           Rp.{" "}
                           <span className="current-price">
-                              {course.price.toLocaleString()}
+                              {course.discount != null ? course.discount.price.toLocaleString() : course.price.toLocaleString()}
                           </span>
-                          <span className="old-price">
+                          <span className="off-price">
                               {course.discount != null
-                                  ? course.discount.price.toLocaleString()
+                                  ? course.price.toLocaleString()
                                   : ""}
                           </span>
                       </div>
