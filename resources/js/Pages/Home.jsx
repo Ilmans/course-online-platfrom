@@ -1,73 +1,84 @@
 
 import React from 'react'
+import Skeleton from 'react-loading-skeleton';
 import SingleCourse from '../Components/SingleCourse';
+import useLoading from '../Hooks/UseLoading';
 import App from '../Layouts/App';
 
 function Home({courses}) {
   const {data : courseList} = courses;
-
+    const loading = useLoading();
   return (
       <>
           {/* Start Banner Area */}
-          <div className="rbt-banner-area rbt-banner-1 variation-2 height-750">
-              <div className="container">
-                  <div className="row justify-content-between align-items-center">
-                      <div className="col-lg-8">
-                          <div className="content">
-                              <div className="inner">
-                                  <div className="rbt-new-badge rbt-new-badge-one">
-                                      <span className="rbt-new-badge-icon">
-                                          🏆
-                                      </span>{" "}
-                                      Terbaik di Indonesia 2022
-                                  </div>
-                                  <h1 className="title">
-                                      The Largest{" "}
-                                      <span className="color-primary">
-                                          Online Learning
-                                      </span>{" "}
-                                      Platform for Drive Your Career.
-                                  </h1>
-                                  <p className="description">
-                                      Belajar sesuai kebutuhan dan keinginanmu,
-                                      dengan materi yang
-                                      <strong> terstruktur </strong> dan
-                                      <strong> terpercaya </strong> dari
-                                      <strong> instruktur </strong> yang
-                                      <strong> profesional </strong> dan
-                                      <strong> berpengalaman </strong> di
-                                      bidangnya.
-                                  </p>
-                                  <div className="slider-btn">
-                                      <a
-                                          className="rbt-btn btn-gradient hover-icon-reverse"
-                                          href="#"
-                                      >
-                                          <span className="icon-reverse-wrapper">
-                                              <span className="btn-text">
-                                                  Jelajahi Kursus
+
+          {loading ? (
+              <Skeleton
+                  style={{ margin: "25px", borderRadius: "10px" }}
+                  count={1}
+                  height={600}
+              />
+          ) : (
+              <div className="rbt-banner-area rbt-banner-1 variation-2 height-750">
+                  <div className="container">
+                      <div className="row justify-content-between align-items-center">
+                          <div className="col-lg-8">
+                              <div className="content">
+                                  <div className="inner">
+                                      <div className="rbt-new-badge rbt-new-badge-one">
+                                          <span className="rbt-new-badge-icon">
+                                              🏆
+                                          </span>{" "}
+                                          Terbaik di Indonesia 2022
+                                      </div>
+                                      <h1 className="title">
+                                          The Largest{" "}
+                                          <span className="color-primary">
+                                              Online Learning
+                                          </span>{" "}
+                                          Platform for Drive Your Career.
+                                      </h1>
+                                      <p className="description">
+                                          Belajar sesuai kebutuhan dan
+                                          keinginanmu, dengan materi yang
+                                          <strong> terstruktur </strong> dan
+                                          <strong> terpercaya </strong> dari
+                                          <strong> instruktur </strong> yang
+                                          <strong> profesional </strong> dan
+                                          <strong> berpengalaman </strong> di
+                                          bidangnya.
+                                      </p>
+                                      <div className="slider-btn">
+                                          <a
+                                              className="rbt-btn btn-gradient hover-icon-reverse"
+                                              href="#"
+                                          >
+                                              <span className="icon-reverse-wrapper">
+                                                  <span className="btn-text">
+                                                      Jelajahi Kursus
+                                                  </span>
+                                                  <span className="btn-icon">
+                                                      <i className="feather-arrow-right" />
+                                                  </span>
+                                                  <span className="btn-icon">
+                                                      <i className="feather-arrow-right" />
+                                                  </span>
                                               </span>
-                                              <span className="btn-icon">
-                                                  <i className="feather-arrow-right" />
-                                              </span>
-                                              <span className="btn-icon">
-                                                  <i className="feather-arrow-right" />
-                                              </span>
-                                          </span>
-                                      </a>
+                                          </a>
+                                      </div>
                                   </div>
                               </div>
                           </div>
-                      </div>
-                      <div className="col-lg-4 d-none d-lg-block">
-                          <img
-                              src="https://buildwithangga.com/themes/front/images/landing-page/hero/belajar-design-code-untuk-bangun-karir-impian-buildwith-angga.webp"
-                              alt=""
-                          />
+                          <div className="col-lg-4 d-none d-lg-block">
+                              <img
+                                  src="https://buildwithangga.com/themes/front/images/landing-page/hero/belajar-design-code-untuk-bangun-karir-impian-buildwith-angga.webp"
+                                  alt=""
+                              />
+                          </div>
                       </div>
                   </div>
               </div>
-          </div>
+          )}
           {/* End Banner Area */}
 
           <div className="rbt-course-area bg-color-white rbt-section-gap">

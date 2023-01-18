@@ -4,7 +4,7 @@ import React from 'react'
 function Logo() {
   return (
       <div className="logo">
-          <Link href="index.html">
+          <Link href={route('home')}>
               <img
                   src="/images/logo/MC2.png"
                   alt="Education Logo Images"
