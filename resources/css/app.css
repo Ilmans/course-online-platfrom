@@ -10732,6 +10732,20 @@ ul.rbt-dropdown-menu li .sub-menu li a:hover {
   color: var(--color-primary);
   background: var(--black-opacity);
 }
+ul.rbt-dropdown-menu li .sub-menu li button {
+  margin: 2px 10px;
+  padding: 4px 12px;
+  background: var(--color-white);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 400;
+}
+ul.rbt-dropdown-menu li .sub-menu li button:hover {
+  color: var(--color-primary);
+  background: var(--black-opacity);
+}
 ul.rbt-dropdown-menu li:hover > a .right-icon {
   transform: rotate(180deg);
   margin-top: 2px;
@@ -11836,6 +11850,8 @@ ul.rbt-dropdown-menu.currency-menu li .sub-menu {
 }
 .rbt-header-middle .rbt-header-sec .rbt-header-sec-col.rbt-header-center .rbt-header-content .header-info {
   width: 100%;
+
+  
 }
 
 .rbt-header-mid-1 .quick-access > li.account-access {
@@ -13518,13 +13534,17 @@ Button Area
   background-position: 102% 0;
   transition: all 0.4s ease-in-out;
 }
+.rbt-btn-wrapper {
+  z-index: 1;
+}
 .rbt-btn.rbt-marquee-btn {
   overflow: hidden;
+
 }
 .rbt-btn.rbt-marquee-btn span {
   display: inline-flex;
   position: relative;
-  z-index: 3;
+  z-index: 1;
   line-height: 1.2;
 }
 .rbt-btn.rbt-marquee-btn span::after {

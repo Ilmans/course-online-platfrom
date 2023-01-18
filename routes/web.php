@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\setLocale;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -18,3 +19,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class,'index'] )->name('home');
 
 Route::get('/course/{course:slug}', [CourseController::class,'show'] )->name('course.show');
+
+// locale
+Route::post('/locale', setLocale::class)->name('locale');

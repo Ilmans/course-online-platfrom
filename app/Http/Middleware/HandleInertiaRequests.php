@@ -39,6 +39,7 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+       // dd(app()->getLocale());
         return array_merge(parent::share($request), [
              'ziggy' => function () use ($request) {
                 return array_merge((new Ziggy())->toArray(), [
@@ -47,6 +48,8 @@ class HandleInertiaRequests extends Middleware
             },
             'categories' => Cache::rememberForever('categories', fn () => Category::category()->get()),
             'subcategories' => Cache::rememberForever('subcategories', fn () => Category::subCategory()->get()),
+            'language' => fn () => translations(base_path('lang/' . app()->getLocale() . '.json')),
+            'locale' => fn () => app()->getLocale(),
         ]);
     }
 }

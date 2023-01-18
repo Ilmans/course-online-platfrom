@@ -35,7 +35,7 @@ function SingleCourse({course,responsive,...props}) {
                           <RatingStar rating={course.rating} />
                           <span className="rating-count">
                               {" "}
-                              ({course.total_reviews}) Review
+                              ({course.summary.total_reviews}) Review
                           </span>
                       </div>
                       <div className="rbt-bookmark-btn">
