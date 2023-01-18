@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\DB;
 
 class CoursesResource extends JsonResource
 {
@@ -14,7 +15,7 @@ class CoursesResource extends JsonResource
      */
     public function toArray($request)
     {
-
+     // count percentage each reviiew rating
     
         return [
             'id' => $this->id,
@@ -27,34 +28,39 @@ class CoursesResource extends JsonResource
             'price' => $this->price,
             'level' => $this->level,
             'rating' => $this->rating,
-            'total_videos' => $this->videos->count(),
-            'total_reviews' => $this->reviews->count(),
-            'total_students' => $this->students->count(),
+            'summary' => [
+                'total_videos' => $this->videos->count(),
+                'total_reviews' => $this->reviews->count(),
+                'total_students' => $this->students->count(),
+            ],
             'thumbnail' => $this->thumbnail,
-            'discount' => $this->discount ? [
-                
-                'discount_end' => $this->discount->discount_end,
-                'percentage' => $this->discount->percentage,
-                'price' => $this->price - ($this->price * $this->discount->percentage / 100),
-            ] : null,
+            'discount' => $this->discount
+                ? [
+                    'discount_end' => $this->discount->discount_end,
+                    'percentage' => $this->discount->percentage,
+                    'price' =>
+                        $this->price -
+                        ($this->price * $this->discount->percentage) / 100,
+                ]
+                : null,
             'instructor' => [
-             
                 'name' => $this->instructor->name,
                 'image' => $this->instructor->image,
-             
             ],
             'will_learn' => $this->will_learn,
             'requirements' => $this->requirements,
             'language' => $this->language,
             'certificate' => $this->certificate,
-            'subcategories' => $this->categories()->subCategory()->pluck('name'),
-            'category' => $this->categories()->category()->first()->name ?? null,
-          
-           
-            
+            'subcategories' => $this->categories()
+                ->subCategory()
+                ->pluck('name'),
+            'category' =>
+                $this->categories()
+                    ->category()
+                    ->first()->name ?? null,
+
             'created_at' => $this->created_at,
             'updated_at' => $this->update_at,
-            
         ];
     }
 }

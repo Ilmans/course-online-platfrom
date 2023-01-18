@@ -51,12 +51,12 @@ function Breadcrumb({data,instructor}) {
                                   </div>
                                   <div className="feature-sin total-rating">
                                       <a className="rbt-badge-4" href="#">
-                                          {data.total_reviews} rating
+                                          {data.summary.total_reviews} rating
                                       </a>
                                   </div>
                                   <div className="feature-sin total-student">
                                       <span>
-                                          {data.total_students} students
+                                          {data.summary.total_students} students
                                       </span>
                                   </div>
                               </div>

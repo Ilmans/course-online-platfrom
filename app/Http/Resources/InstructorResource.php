@@ -34,5 +34,9 @@ class InstructorResource extends JsonResource
 
         ];
     }
+
+  
+
+
     
 }

@@ -16,6 +16,10 @@ class Review extends Model
         'rating',
     ];
 
+    public function getPercentageRatingAttribute()
+    {
+        return $this->rating * 20;
+    }
 
     public function reviewable()
     {
