@@ -1,5 +1,5 @@
-import { Head, Link } from "@inertiajs/react";
-import React from "react";
+import { Head, Link, usePage,  } from "@inertiajs/react";
+import React, { useEffect, useState } from "react";
 import ContentList from "../../Components/Course/ContentList";
 import CourseRating from "../../Components/Course/CourseRating";
 import CourseSidebar from "../../Components/Course/CourseSidebar";
@@ -12,13 +12,19 @@ import VideoPreview from "../../Components/VideoPreview";
 import App from "../../Layouts/App";
 import { __ } from "../../Libs/lang";
 import Breadcrumb from "./Breadcrumb";
-function Show({ course,content,instructor,moreCourse }) {
+function Show({course, content,instructor,moreCourse }) {
+ 
     const { data } = course;
-console.log(moreCourse.data);
+
+
+
+  
+  
     return (
         <>
             <Head title={data.name} />
-            <Breadcrumb data={data} instructor={instructor.data} />
+          
+            <Breadcrumb  data={data} instructor={instructor.data} />
             <div className="rbt-course-details-area ptb--60">
                 <div className="container">
                     <div className="row g-5">
