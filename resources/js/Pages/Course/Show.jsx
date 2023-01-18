@@ -1,4 +1,4 @@
-import { Head } from "@inertiajs/inertia-react";
+import { Head } from "@inertiajs/react";
 import React from "react";
 import ContentList from "../../Components/Course/ContentList";
 import CourseRating from "../../Components/Course/CourseRating";
