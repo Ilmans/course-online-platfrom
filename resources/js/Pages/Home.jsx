@@ -7,7 +7,7 @@ import App from '../Layouts/App';
 
 function Home({courses}) {
   const {data : courseList} = courses;
-    const loading = useLoading();
+    const loading = useLoading([]);
   return (
       <>
           {/* Start Banner Area */}

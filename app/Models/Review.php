@@ -22,9 +22,16 @@ class Review extends Model
         return $this->rating * 20;
     }
 
+
+
     public function reviewable()
     {
         return $this->morphTo();
+    }
+
+    public function course()
+    {
+        return $this->belongsTo(Course::class);
     }
 
     public function user()

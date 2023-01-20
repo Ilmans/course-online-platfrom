@@ -1,13 +1,21 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
-function useLoading() {
+function useLoading({data = []}) {
   
   const [loading,setLoading] = useState(true);
 
 
-     setTimeout(() => {
+  useEffect(() => {
+    if(data.length > 0) {
       setLoading(false)
-    }, 500);
+    } else {
+      setTimeout(() => {
+        setLoading(false)
+      }
+      , 1000)
+    }
+
+  }, [data])
   
 
   return loading

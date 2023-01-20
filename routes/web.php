@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class,'index'] )->name('home');
 
 Route::get('/course/{course:slug}', [CourseController::class,'show'] )->name('course.show');
+Route::get('/courses/search', [CourseController::class,'search'] )->name('courses.search')->middleware('filter');
 
 // locale
 Route::post('/locale', setLocale::class)->name('locale');
