@@ -8,7 +8,7 @@
           <link rel="stylesheet" href="/assets/css/plugins/feather.css">
 
 
-    <link rel="stylesheet" href="/assets/css/plugins/fontawesome.min.css">
+        <link rel="stylesheet" href="/assets/css/plugins/fontawesome.min.css">
 
 
         @routes
@@ -22,7 +22,7 @@
 
 
         
-    <!-- JS
+    {{-- <!-- JS
 ============================================ -->
     <!-- Modernizer JS -->
     <script src="/assets/js/vendor/modernizr.min.js"></script>
@@ -52,7 +52,7 @@
     <script src="/assets/js/vendor/paralax.min.js"></script>
     <script src="/assets/js/vendor/countdown.js"></script>
     <!-- Main JS -->
-    <script src="assets/js/main.js"></script>
+    <script src="assets/js/main.js"></script> --}}
     </body>
 </html>
 

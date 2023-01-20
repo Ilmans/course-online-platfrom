@@ -58,7 +58,7 @@ class CoursesResource extends JsonResource
             'category' =>
                 $this->categories()
                     ->category()
-                    ->first()->name ?? null,
+                    ->latest()->first()->name ?? null,
 
             'created_at' => $this->created_at,
             'updated_at' => $this->update_at,

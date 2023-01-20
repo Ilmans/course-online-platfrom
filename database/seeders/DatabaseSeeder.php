@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
+use App\Models\Category;
 use App\Models\Course;
 use App\Models\CourseCategorie;
 use Illuminate\Database\Seeder;
@@ -26,10 +27,32 @@ class DatabaseSeeder extends Seeder
         $this->call(UsersSeeder::class);
         // run video factory inside course factory
         Course::factory(50)->hasVideos(15)->create();
-
-        CourseCategorie::factory(50)->create();
-       
+      
 
         $this->call(CategorySeeder::class);
+        Course::all()->each(function ($course) {
+            $rand = rand(1, 5);
+            CourseCategorie::insert([
+                'category_id' => $rand,
+                'course_id' => $course->id
+            ]);
+
+           $subcategories = Category::where('parent_id', $rand)->get();
+        
+           // get only ID of subcategories and convert to array
+              $subcategories = $subcategories->pluck('id')->toArray();
+            for ($i = 1; $i < 2; $i++) {
+                CourseCategorie::insert([
+                    'category_id' => $subcategories[array_rand($subcategories)],
+                    'course_id' => $course->id
+                ]);
+            }
+
+
+
+        });
+
+       
+
     }
 }

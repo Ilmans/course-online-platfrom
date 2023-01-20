@@ -17,7 +17,7 @@ class CourseCategorieFactory extends Factory
     public function definition()
     {
         return [      
-            'category_id' => $this->faker->numberBetween(1, 12),
+            'category_id' => $this->faker->numberBetween(6,12),
             'course_id' => $this->faker->numberBetween(1, 50),
         ];
     }

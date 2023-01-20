@@ -62,6 +62,7 @@ class Course extends Model
         return $this->belongsToMany(Category::class, 'course_categories');
 
     }
+ 
     public function students()
     {
         return $this->belongsToMany(User::class, 'enrollments');
