@@ -28,7 +28,7 @@ class CourseFactory extends Factory
             'certificate' => $this->faker->boolean(),
             'level' => $this->faker->randomElement(['beginner', 'intermediate', 'expert']),
             'is_published' => true,
-            'price' => $this->faker->numberBetween(100000, 1000000),
+            'price' => $this->faker->numberBetween(0, 1000000),
             'user_id' => 1,
             'duration' => $this->faker->randomNumber(),
            

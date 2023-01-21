@@ -2,23 +2,23 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Repositories\CourseCategoryRepository;
 use App\Http\Repositories\CourseRepository;
 use App\Http\Repositories\ReviewRepository;
 use App\Http\Resources\InstructorResource;
-use App\Models\Category;
 use App\Models\Course;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\DB;
 
 class CourseController extends Controller
 {
     private $courseRepository;
-    public function __construct (CourseRepository $courseRepository)
+    public function __construct(CourseRepository $courseRepository)
     {
         $this->courseRepository = $courseRepository;
     }
 
-    public function show (Course $course)
+    public function show(Course $course)
     {
         $course = $this->courseRepository->singleCourse($course);
         $content = $this->courseRepository->content($course);
@@ -29,43 +29,47 @@ class CourseController extends Controller
             'percentage' => $reviewsRepository->percentageRating($course),
             'featured' => $reviewsRepository->featuredReviews($course),
         ];
-        return inertia('Course/Show', compact('course', 'content','instructor','moreCourse','reviews'));
+        return inertia(
+            'Course/Show',
+            compact('course', 'content', 'instructor', 'moreCourse', 'reviews')
+        );
     }
 
-
-    public function search (Request $request)
+    public function search(Request $request,CourseCategoryRepository $courseCategoryRepository) : \Inertia\Response
     {
-     
-        $results =   fn () => $this->courseRepository->getDataFilters($request);
-        $categories = fn () => Category::whereNull('parent_id')->withCount(['courses' => function($q) use ($request){
-          $this->courseRepository->filterCourses($request,$q);
-        }])->get();
-
-        $subcategorie = [];
-
-        if($request->category){
-         $subcategorie = Category::where('parent_id',$request->category)->withCount(['courses' => function($q) use ($request){
-           $this->courseRepository->filterCourses($request,$q);
-        }])->whereHas('courses', function($q) use($request){
-            $this->courseRepository->filterCourses($request,$q);
-        })->get();
+        $filteredCourses = $this->courseRepository->filterCourses($request,Course::query());
+        $categories = fn() => $courseCategoryRepository->getCategoriesByCourses($request);
+        $subcategorie = $request->category ? fn() => $courseCategoryRepository->getSubCategoriesByCourses($request) : [];
+        $results = fn() => $this->courseRepository->getDataFilters($request);
+        $total  = $filteredCourses->count();
+        $f = [];
+        for ($i = 1; $i <= 5; $i++) {
+            $f[$i] = $filteredCourses
+                ->whereHas('reviews', function ($q) use ($i) {
+                    $q->havingRaw('avg(rating) >= ?', [$i]);
+                })
+                ->count();
         }
+        $rating = fn() => $f;
+        $prices = fn() => [
+            'All' => $total,
+            'Free' => $this->courseRepository->filterCourses($request, Course::free())->count(),
+            'Paid' => $this->courseRepository->filterCourses($request, Course::paid())->count(),
+        ];
+        $countByLevel = $this->courseRepository->filterCourses($request, Course::query())->select('level', DB::raw('count(*) as total'))
+            ->groupBy('level')
+            ->pluck('total','level')
+            ->toArray();
 
-        $rating = [];
-        // count each avg rating 
-        for($i = 1; $i <= 5; $i++){
-            $rating[$i] = $this->courseRepository->filterCourses($request)->whereHas('reviews',function($q) use ($i){
-                $q->where('rating',$i);
-            })->count();
-        }
-        
+         $levels = fn() => [
+            'All' => $total,
+            'Beginner' => $countByLevel['beginner'] ?? 0,
+            'Intermediate' => $countByLevel['intermediate'] ?? 0,
+            'Advanced' => $countByLevel['advanced'] ?? 0,
 
-     
-
-      
-        $totalResults = 0;
+        ];
         $filters = $request->all();
-        return inertia('Course/Search', compact('categories','subcategorie','results','rating','totalResults','filters'));
+        return inertia('Course/Search',compact('categories','subcategorie', 'results','rating','prices','levels','filters' )
+        );
     }
-    
 }

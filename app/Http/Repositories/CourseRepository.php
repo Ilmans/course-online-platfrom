@@ -3,55 +3,83 @@ namespace App\Http\Repositories;
 
 use App\Http\Resources\CoursesResource;
 use App\Models\Course;
+use Illuminate\Database\Eloquent\Builder;
 
 class CourseRepository
 {
     public function popularCourses()
     {
-        $query = Course::published()
+        $query = Course::with([
+            'reviews',
+            'discount',
+            'instructor',
+            'categories',
+        ])
+            ->withCount(['reviews', 'videos', 'students'])
+            ->withSum('videos', 'duration')
+            ->published()
             ->popular()
             ->take(6)
             ->get();
+
         return CoursesResource::collection($query);
     }
 
-    public function filterCourses($request,$course = null)
+    public function filterCourses($request, $course = null)
     {
-        
-
-        $query = $course ?? Course::published();
-        $query->when($request->kw,function($q) use ($request){
-        if($q->where('name','like','%'.$request->kw.'%')){
-                $q->where('name','like','%'.$request->kw.'%');
+        $query =
+            $course ??
+            Course::published()
+                ->with(['reviews', 'discount', 'instructor', 'categories'])
+                ->withCount(['reviews', 'videos', 'students'])
+                ->withSum('videos', 'duration');
+        // filter by keryword if exist
+        $query->when($request->kw, function ($q) use ($request) {
+            if ($q->where('name', 'like', '%' . $request->kw . '%')) {
+                $q->where('name', 'like', '%' . $request->kw . '%');
             }
-               $q->where('details','like','%'.$request->kw.'%');
-           
+            $q->where('details', 'like', '%' . $request->kw . '%');
         });
-        $query->when($request->category,function($q) use ($request){
-            $q->whereHas('categories',function($q) use ($request){
-                $q->where('categories.id',$request->category)->whereNull('parent_id');
+        // filter by category if exist
+        $query->when($request->category, function ($q) use ($request) {
+            $q->whereHas('categories', function (Builder $q) use ($request) {
+                $q->where('category_id', $request->category);
             });
         });
-        $query->when($request->subcategorie,function($q) use ($request){
-            $q->whereHas('categories',function($q) use ($request){
-                $q->whereIn('categories.id', explode(',',$request->subcategorie))->whereNotNull('parent_id');
+        // filter by subcategory if exist
+        $query->when($request->subcategorie, function ($q) use ($request) {
+            $q->whereHas('categories', function (Builder $q) use ($request) {
+                $q->whereIn(
+                    'category_id',
+                    explode(',', $request->subcategorie)
+                );
             });
         });
-        $query->when($request->rating,function($q) use ($request){
-            $q->whereHas('reviews',function($q) use ($request){
-                $q->where('rating', '>=', $request->rating);
+        // filter by level if exist
+        $query->when($request->rating, function ($q) use ($request) {
+            $q->whereHas('reviews', function ($q) use ($request) {
+                $q->havingRaw('AVG(reviews.rating) >= ?', [$request->rating]);
             });
+        });
+        // filter by prices if exist
+        $query->when($request->prices, function ($q) use ($request) {
+            $request->prices == 'Free'
+                ? $q->where('price', 0)
+                :( $request->prices == 'Paid' ? $q->where('price', '>', 0) : '');
+        });
+        // filter by level if exist
+        $query->when($request->levels, function ($q) use ($request) {
+            $q->where('level', $request->levels);
         });
 
-
-      
-        
         return $query;
     }
 
-    public function getDataFilters($request,$query = null)
+    public function getDataFilters($request)
     {
-        return CoursesResource::collection($this->filterCourses($request,$query)->paginate(12));
+        return CoursesResource::collection(
+            $this->filterCourses($request)->paginate(12)->withQueryString()
+        );
     }
 
     public function singleCourse($course)

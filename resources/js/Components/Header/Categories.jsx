@@ -2,7 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 import React, { useState } from 'react'
 
 function Categories() {
-    const { categories,subcategories } = usePage().props;
+    const { categoriesHeader ,subcategoriesHeader} = usePage().props;
     const [activeTab, setActiveTab] =useState(0);
    
   return (
@@ -11,7 +11,7 @@ function Categories() {
               <div className="category-menu-item">
                   <div className="rbt-vertical-nav">
                       <ul className="rbt-vertical-nav-list-wrapper vertical-nav-menu">
-                        {categories.map((category,i) => (
+                        {categoriesHeader.map((category,i) => (
                           <li key={i} className={`vertical-nav-item ${activeTab == i ? 'active' : ''}` }>
                               <a
                                 onClick={() => setActiveTab(i)}
@@ -33,10 +33,10 @@ function Categories() {
                                   <div className="">
                                       <div className="vartical-nav-content-menu  ">
                                           <h3 className="rbt-short-title">
-                                             {categories[activeTab].name ?? ''}
+                                             {categoriesHeader[activeTab].name ?? ''}
                                           </h3>
                                           <ul className="rbt-vertical-nav-list-wrapper  list-category   ">
-                                            {subcategories.filter(subcategory => subcategory.parent_id == categories[activeTab].id).map((subcategory,i) => (
+                                            {subcategoriesHeader.filter(subcategory => subcategory.parent_id == categoriesHeader[activeTab].id).map((subcategory,i) => (
                                               <li key={i} className="vertical-nav-item ">
                                                   <a href="#tab1">{subcategory.name}</a></li>
                                                  

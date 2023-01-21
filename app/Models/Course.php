@@ -28,17 +28,17 @@ class Course extends Model
     ];
 
    
-    protected $with = ['reviews', 'instructor', 'videos', 'students' , 'categories' , 'discount'];
+   // protected $with = ['reviews', 'instructor', 'videos', 'students' , 'categories' , 'discount'];
    
 
+    // acessor
     public function getRatingAttribute()
     {
         $rating = $this->reviews->avg('rating');
-      
-       
-        return round($rating, 1);
+       return $rating != null ? round($rating) : 0;
 
     }
+    // end acessor
 
 
     
@@ -91,5 +91,18 @@ class Course extends Model
     public function scopePublished($query)
     {
         return $query->where('is_published', true);
+    }
+    public function scopeFree($query)
+    {
+        return $query->where('price', 0);
+    }
+    public function scopePaid($query)
+    {
+        return $query->where('price', '>', 0);
+    }
+
+    public function scopeByLevel($query, $level)
+    {
+        return $query->where('level', $level);
     }
 }

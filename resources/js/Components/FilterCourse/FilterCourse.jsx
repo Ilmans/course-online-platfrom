@@ -1,5 +1,8 @@
 import { Link, router, usePage } from "@inertiajs/react";
 import React, { useEffect, useState } from "react";
+import FilterSection from "../FilterSection";
+import FilterByLevels from "./FilterByLevels";
+import FilterByPrices from "./FilterByPrices";
 import Rating from "./Rating";
 
 function FilterCourse({
@@ -8,7 +11,9 @@ function FilterCourse({
     setSaveFilters,
     saveFilters,
     rating,
-    loading
+    loading,
+    prices
+    ,levels
 }) {
     const [kw, setKw] = useState("");
     const [showAll, setShowAll] = useState(false);
@@ -33,6 +38,7 @@ function FilterCourse({
                 ...prev,
                 category: newSelectedCategory,
                 subcategorie: null,
+                page: null,
             };
         });
     };
@@ -48,7 +54,7 @@ function FilterCourse({
         }
         setCheckedSubCategories((prev) => (prev = newCheckedSubCategories));
         setSaveFilters((prev) => {
-            return { ...prev, subcategorie: newCheckedSubCategories.join(",") };
+            return { ...prev, subcategorie: newCheckedSubCategories.join(",") , page: null};
         });
     };
 
@@ -124,16 +130,10 @@ function FilterCourse({
             </div>
 
             {/* End Widget Area  */}
-            {/* Start Widget Area  */}
+            {/* Start Filter by category  */}
 
-            <div
-                className={`rbt-single-widget rbt-widget-categories ${
-                    categories.length > 5 && !showAll ? "has-show-more" : ""
-                }`}
-            >
-                <div className="inner">
-                    <h4 className="rbt-widget-title">Categories</h4>
-                    <ul
+            <FilterSection title={"Categories"}>
+                 <ul
                         className={`rbt-sidebar-list-wrapper categories-list-check ${
                             categories.length > 5 && !showAll
                                 ? "has-show-more-inner-content"
@@ -159,20 +159,8 @@ function FilterCourse({
                             </li>
                         ))}
                     </ul>
-                </div>
-                {categories.length > 5 && (
-                    <div
-                        onClick={() => {
-                            setShowAll(!showAll);
-                        }}
-                        className={`rbt-show-more-btn ${
-                            showAll ? "active" : ""
-                        } `}
-                    >
-                        {showAll ? "Show Less" : "Show More"}
-                    </div>
-                )}
-            </div>
+            </FilterSection>
+            {/* end filter by category */}
             <div
                 className={`rbt-single-widget rbt-widget-categories ${
                     subcategorie.length > 5 && !showAll ? "has-show-more" : ""
@@ -223,101 +211,9 @@ function FilterCourse({
                 )}
             </div>
 
-            {/* End Widget Area  */}
-
-            <Rating rating={rating} setSaveFilters={setSaveFilters} />
-            {/* Start Widget Area  */}
-            <div className="rbt-single-widget rbt-widget-prices">
-                <div className="inner">
-                    <h4 className="rbt-widget-title">Prices</h4>
-                    <ul className="rbt-sidebar-list-wrapper prices-list-check">
-                        <li className="rbt-check-group">
-                            <input
-                                id="prices-list-1"
-                                type="checkbox"
-                                name="prices-list-1"
-                            />
-                            <label htmlFor="prices-list-1">
-                                All <span className="rbt-lable count">15</span>
-                            </label>
-                        </li>
-                        <li className="rbt-check-group">
-                            <input
-                                id="prices-list-2"
-                                type="checkbox"
-                                name="prices-list-2"
-                            />
-                            <label htmlFor="prices-list-2">
-                                Free <span className="rbt-lable count">0</span>
-                            </label>
-                        </li>
-                        <li className="rbt-check-group">
-                            <input
-                                id="prices-list-3"
-                                type="checkbox"
-                                name="prices-list-3"
-                            />
-                            <label htmlFor="prices-list-3">
-                                Paid <span className="rbt-lable count">10</span>
-                            </label>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            {/* End Widget Area  */}
-            {/* Start Widget Area  */}
-            <div className="rbt-single-widget rbt-widget-lavels">
-                <div className="inner">
-                    <h4 className="rbt-widget-title">Levels</h4>
-                    <ul className="rbt-sidebar-list-wrapper lavels-list-check">
-                        <li className="rbt-check-group">
-                            <input
-                                id="lavels-list-1"
-                                type="checkbox"
-                                name="lavels-list-1"
-                            />
-                            <label htmlFor="lavels-list-1">
-                                All Levels
-                                <span className="rbt-lable count">15</span>
-                            </label>
-                        </li>
-                        <li className="rbt-check-group">
-                            <input
-                                id="lavels-list-2"
-                                type="checkbox"
-                                name="lavels-list-2"
-                            />
-                            <label htmlFor="lavels-list-2">
-                                Beginner{" "}
-                                <span className="rbt-lable count">0</span>
-                            </label>
-                        </li>
-                        <li className="rbt-check-group">
-                            <input
-                                id="lavels-list-3"
-                                type="checkbox"
-                                name="lavels-list-3"
-                            />
-                            <label htmlFor="lavels-list-3">
-                                Intermediate{" "}
-                                <span className="rbt-lable count">10</span>
-                            </label>
-                        </li>
-                        <li className="rbt-check-group">
-                            <input
-                                id="lavels-list-4"
-                                type="checkbox"
-                                name="lavels-list-4"
-                            />
-                            <label htmlFor="lavels-list-4">
-                                Expert{" "}
-                                <span className="rbt-lable count">10</span>
-                            </label>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            {/* End Widget Area  */}
+            <Rating rating={rating} saveFilters={saveFilters} setSaveFilters={setSaveFilters} />
+            <FilterByPrices prices={prices} saveFilters={saveFilters} setSaveFilters={setSaveFilters} loading={loading} />
+            <FilterByLevels levels={levels} saveFilters={saveFilters} setSaveFilters={setSaveFilters} loading={loading} />
         </aside>
     );
 }

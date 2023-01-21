@@ -17,7 +17,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('course_id');
             $table->foreignId('category_id');
-            $table->timestamps();
+          //  $table->timestamps();
         });
     }
 

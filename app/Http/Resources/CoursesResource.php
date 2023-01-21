@@ -29,10 +29,10 @@ class CoursesResource extends JsonResource
             'level' => $this->level,
             'rating' => $this->rating,
             'summary' => [
-                'total_videos' => $this->videos->count(),
-                'total_reviews' => $this->reviews->count(),
-                'total_students' => $this->students->count(),
-                'total_duration' => convertSecondsTohuman($this->videos()->sum('duration'))
+                'total_videos' => $this->videos_count,
+                'total_reviews' => $this->reviews_count,
+                'total_students' => $this->students_count,
+                'total_duration' => convertSecondsTohuman($this->videos_sum_duration),
             ],
             'thumbnail' => $this->thumbnail,
             'discount' => $this->discount
@@ -52,13 +52,8 @@ class CoursesResource extends JsonResource
             'requirements' => $this->requirements,
             'language' => $this->language,
             'certificate' => $this->certificate,
-            'subcategories' => $this->categories()
-                ->subCategory()
-                ->pluck('name'),
-            'category' =>
-                $this->categories()
-                    ->category()
-                    ->latest()->first()->name ?? null,
+            'subcategories' => $this->categories->pluck('name'),
+            'category' => $this->categories->first()->name ?? null,
 
             'created_at' => $this->created_at,
             'updated_at' => $this->update_at,

@@ -1,9 +1,10 @@
 import { router } from "@inertiajs/react";
 import React, { useEffect, useState } from "react";
+import FilterSection from "../FilterSection";
 import RatingStar from "../RatingStar";
 
-function Rating({ rating, loading, setSaveFilters }) {
-    const [selectedRating, setSelectedRating] = useState(null);
+function Rating({ rating, loading, setSaveFilters,saveFilters }) {
+    const [selectedRating, setSelectedRating] = useState(saveFilters.rating || null);
 
     const handleSelectRating = (e) => {
         let newSelectedRating = selectedRating;
@@ -18,18 +19,14 @@ function Rating({ rating, loading, setSaveFilters }) {
     };
 
     return (
-        <>
-            {/* Start Widget Area  */}
-            <div className="rbt-single-widget rbt-widget-rating">
-                <div className="inner">
-                    <h4 className="rbt-widget-title">Ratings</h4>
-                    <ul className="rbt-sidebar-list-wrapper rating-list-check">
+        <FilterSection title="Rating">
+              <ul className="rbt-sidebar-list-wrapper rating-list-check">
                         {loading ? (
                             <></>
                         ) : (
                             <>
                                 {Object.keys(rating).map((item, index) => (
-                                    <li className="rbt-check-group">
+                                    <li key={index} className="rbt-check-group">
                                         <input
                                             id={`cat-radio-${item}`}
                                             type="radio"
@@ -50,10 +47,7 @@ function Rating({ rating, loading, setSaveFilters }) {
                             </>
                         )}
                     </ul>
-                </div>
-            </div>
-            {/* End Widget Area  */}
-        </>
+        </FilterSection>
     );
 }
 

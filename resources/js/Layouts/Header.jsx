@@ -10,7 +10,7 @@ import UserNavMenu from '../Components/Header/UserNavMenu';
 import Logo from '../Components/Logo';
 
 const Header = () => {
-    const {categories} = usePage().props;
+    const {categoriesHeader} = usePage().props;
     const [showMobileMenu, setShowMobileMenu] = useState(false);
     const [showMobileCategory, setShowMobileCategory] = useState(false);
     return (
@@ -214,7 +214,7 @@ const Header = () => {
                 </div>
              <DropdownSearch />
             </div>
-          <MobileCategory show={showMobileCategory} setShow={setShowMobileCategory} categories={categories} />
+          <MobileCategory show={showMobileCategory} setShow={setShowMobileCategory} categories={categoriesHeader} />
         </header>
         <MobileMenu showMobileMenu={showMobileMenu} setShowMobileMenu={setShowMobileMenu} />
         </>
