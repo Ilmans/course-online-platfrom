@@ -3,7 +3,7 @@ import React from 'react'
 import RatingStar from './RatingStar';
 
 function SingleCourse({course,responsive,...props}) {
-   
+   console.log(course);
   return (
       <div
           {...props}
@@ -57,11 +57,11 @@ function SingleCourse({course,responsive,...props}) {
                   <ul className="rbt-meta">
                       <li>
                           <i className="feather-book" />
-                          {course.total_videos} Video
+                          {course.summary.total_videos} Video
                       </li>
                       <li>
                           <i className="feather-users" />
-                          {course.total_students} Pelajar
+                          {course.summary.total_students} Pelajar
                       </li>
                   </ul>
                   <p className="rbt-card-text">{course.about}</p>

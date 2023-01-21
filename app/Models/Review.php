@@ -15,7 +15,7 @@ class Review extends Model
         'reviewable_type',
         'rating',
     ];
-    protected $with = ['user'];
+   
 
     public function getPercentageRatingAttribute()
     {

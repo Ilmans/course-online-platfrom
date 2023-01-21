@@ -46,8 +46,8 @@ class HandleInertiaRequests extends Middleware
                     'location' => $request->url(),
                 ]);
             },
-            'categories' => Cache::rememberForever('categories', fn () => Category::category()->get()),
-            'subcategories' => Cache::rememberForever('subcategories', fn () => Category::subCategory()->get()),
+            'categoriesHeader' => Cache::rememberForever('categories', fn () => Category::category()->with(['children'])->get()),
+            'subcategoriesHeader' => Cache::rememberForever('subcategories', fn () => Category::subCategory()->get()),
             'language' => fn () => translations(base_path('lang/' . app()->getLocale() . '.json')),
             'locale' => fn () => app()->getLocale(),
         ]);

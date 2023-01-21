@@ -6,44 +6,56 @@ import SingleCourse from "../../Components/SingleCourse";
 import useLoading from "../../Hooks/UseLoading";
 import { router } from "@inertiajs/react";
 import Skeleton from "react-loading-skeleton";
+import Pagination from "../../Components/Pagination";
 
-function Search({ totalResults, filters }) {
-  
-  const [saveFilters, setSaveFilters] = useState(filters);
-  // variable for set the props
-  const [categories, setCategories] = useState([]);
-  const [subcategorie,setSubCategorie] = useState([]);
-  const [results, setResults] = useState([]);
-  const [rating, setRating] = useState([]);
-  // loading
+function Search({ filters }) {
+    const [saveFilters, setSaveFilters] = useState(filters);
+    // variable for set the props (partial reloads)
+    const [categories, setCategories] = useState([]);
+    const [subcategorie, setSubCategorie] = useState([]);
+    const [results, setResults] = useState([]);
+    const [rating, setRating] = useState([]);
+    const [prices, setPrices] = useState([]);
+    const [levels, setLevels] = useState([]);
+    // end variable for set the props (partial reloads)
+    // loading
     const isloading = useLoading({ data: results });
     const [loading, setLoading] = useState(isloading);
 
     const filter = (data) => {
         setLoading(true);
         router.reload({
-            only: ["results", "subcategorie","rating","rating","categories"],
+            only: [
+                "results",
+                "subcategorie",
+                "rating",
+                "rating",
+                "categories",
+                "prices",
+                "levels",
+            ],
             data: data,
             preserveScroll: true,
             preserveState: true,
             onSuccess: (data) => {
-                setResults(data.props.results.data);
+                setResults(data.props.results);
                 setSubCategorie(data.props.subcategorie);
                 setRating(data.props.rating);
                 setCategories(data.props.categories);
-
+                setPrices(data.props.prices);
+                setLevels(data.props.levels);
                 setLoading(false);
             },
         });
     };
-
+    console.log(results);
     useEffect(() => {
         filter();
+       
     }, []);
 
     // if savefilters change
     useEffect(() => {
- 
         filter(saveFilters);
     }, [saveFilters]);
 
@@ -79,8 +91,8 @@ function Search({ totalResults, filters }) {
                                             {__("Semua Kursus")}
                                         </h1>
                                         <a href="#" className="rbt-badge-2">
-                                            <div className="image">🎉</div> 50{" "}
-                                            {__("Kursus")}
+                                            <div className="image">🎉</div>{" "}
+                                            IMPROVE YOUR SKILLS
                                         </a>
                                     </div>
                                 </div>
@@ -121,10 +133,13 @@ function Search({ totalResults, filters }) {
                                             </ul>
                                         </div>
                                         <div className="rbt-short-item">
-                                            <span className="course-index">
-                                                Showing 1-9 of {totalResults}{" "}
-                                                results
-                                            </span>
+                                            {!loading && (
+                                                <span className="course-index">
+                                                    Showing {results.meta.from}{" "}
+                                                    - {results.meta.to} of{" "}
+                                                    {results.meta.total} results
+                                                </span>
+                                            )}
                                         </div>
                                     </div>
                                 </div>
@@ -171,11 +186,12 @@ function Search({ totalResults, filters }) {
                             <FilterCourse
                                 setSaveFilters={setSaveFilters}
                                 saveFilters={saveFilters}
-                    
                                 categories={categories}
                                 subcategorie={subcategorie}
                                 rating={rating}
                                 loading={loading}
+                                prices={prices}
+                                levels={levels}
                             />
                         </div>
                         <div className="col-lg-9 order-1 order-lg-2">
@@ -206,7 +222,7 @@ function Search({ totalResults, filters }) {
                                     </>
                                 ) : (
                                     <>
-                                        {results.map((course, i) => (
+                                        {results.data.map((course, i) => (
                                             <>
                                                 <SingleCourse
                                                     responsive={"course-grid-3"}
@@ -317,34 +333,12 @@ function Search({ totalResults, filters }) {
                                 {/* End Single Card  */}
                             </div>
                             <div className="row">
-                                <div className="col-lg-12 mt--60">
-                                    <nav>
-                                        <ul className="rbt-pagination">
-                                            <li>
-                                                <a
-                                                    href="#"
-                                                    aria-label="Previous"
-                                                >
-                                                    <i className="feather-chevron-left" />
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <a href="#">1</a>
-                                            </li>
-                                            <li className="active">
-                                                <a href="#">2</a>
-                                            </li>
-                                            <li>
-                                                <a href="#">3</a>
-                                            </li>
-                                            <li>
-                                                <a href="#" aria-label="Next">
-                                                    <i className="feather-chevron-right" />
-                                                </a>
-                                            </li>
-                                        </ul>
-                                    </nav>
-                                </div>
+                                {!loading && (
+                                    <Pagination
+                                        meta={results.meta}
+                                        links={results.links}
+                                    />
+                                )}
                             </div>
                         </div>
                     </div>

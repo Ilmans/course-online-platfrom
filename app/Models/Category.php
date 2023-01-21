@@ -13,9 +13,6 @@ class Category extends Model
         'name'
     ];
 
-    protected $with = [
-        'children'
-    ];
 
     public function children()
     {

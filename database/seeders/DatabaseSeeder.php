@@ -26,7 +26,7 @@ class DatabaseSeeder extends Seeder
         // ]);
         $this->call(UsersSeeder::class);
         // run video factory inside course factory
-        Course::factory(50)->hasVideos(15)->create();
+        Course::factory(1000)->hasVideos(15)->create();
       
 
         $this->call(CategorySeeder::class);

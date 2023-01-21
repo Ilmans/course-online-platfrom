@@ -1,0 +1,53 @@
+import React, { useState } from "react";
+import { __ } from "../../Libs/lang";
+import FilterSection from "../FilterSection";
+
+function FilterByPrices({ prices, setSaveFilters, loading,saveFilters }) {
+    const [selectedPrices, setSelectedPrices] = useState(saveFilters.prices || null);
+
+    const handlePrices = (e) => {
+        let newprices = selectedPrices;
+        if (e.target.checked) {
+            newprices = e.target.value;
+        } else {
+            newprices = null;
+        }
+        setSelectedPrices((selectedPrices) => newprices);
+        setSaveFilters((saveFilters) => ({
+            ...saveFilters,
+            prices: newprices,
+        }));
+    };
+    return (
+        <>
+            <FilterSection title={__("Harga")}>
+                <ul className="rbt-sidebar-list-wrapper prices-list-check">
+                  
+                        <>
+                            {Object.keys(prices).map((price, index) => (
+                                <li key={index} className="rbt-check-group">
+                                    <input
+                                        id={price}
+                                        type="checkbox"
+                                        value={price}
+                                        onChange={handlePrices}
+                                        checked={selectedPrices == price}
+                                        name="prices"
+                                    />
+                                    <label htmlFor={price}>
+                                        {price}{" "}
+                                        <span className="rbt-lable count">
+                                            {prices[price]}
+                                        </span>
+                                    </label>
+                                </li>
+                            ))}
+                        </>
+                
+                </ul>
+            </FilterSection>
+        </>
+    );
+}
+
+export default FilterByPrices;
