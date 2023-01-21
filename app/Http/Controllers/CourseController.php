@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Repositories\CourseCategoryRepository;
 use App\Http\Repositories\CourseRepository;
 use App\Http\Repositories\ReviewRepository;
+use App\Http\Resources\CoursesResource;
 use App\Http\Resources\InstructorResource;
 use App\Models\Course;
 use Illuminate\Http\Request;
@@ -18,17 +19,18 @@ class CourseController extends Controller
         $this->courseRepository = $courseRepository;
     }
 
-    public function show(Course $course)
+    public function show($slug)
     {
-        $course = $this->courseRepository->singleCourse($course);
+        $course = $this->courseRepository->singleCourse($slug);
         $content = $this->courseRepository->content($course);
         $instructor = InstructorResource::make($course->instructor);
-        $moreCourse = $this->courseRepository->moreCourses($course);
+        $moreCourse = $this->courseRepository->moreCoursesByInstructor($course);
         $reviewsRepository = app(ReviewRepository::class);
         $reviews = [
             'percentage' => $reviewsRepository->percentageRating($course),
             'featured' => $reviewsRepository->featuredReviews($course),
         ];
+        $course = CoursesResource::make($course);
         return inertia(
             'Course/Show',
             compact('course', 'content', 'instructor', 'moreCourse', 'reviews')

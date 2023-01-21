@@ -12,9 +12,9 @@ function Categories() {
                   <div className="rbt-vertical-nav">
                       <ul className="rbt-vertical-nav-list-wrapper vertical-nav-menu">
                         {categoriesHeader.map((category,i) => (
-                          <li key={i} className={`vertical-nav-item ${activeTab == i ? 'active' : ''}` }>
+                          <li key={category.id} className={`vertical-nav-item ${activeTab == category.id ? 'active' : ''}` }>
                               <a
-                                onClick={() => setActiveTab(i)}
+                                onClick={() => setActiveTab(category.id)}
                               href="#">{category.name}</a>
                           </li>
                         ))}
@@ -36,9 +36,9 @@ function Categories() {
                                              {categoriesHeader[activeTab].name ?? ''}
                                           </h3>
                                           <ul className="rbt-vertical-nav-list-wrapper  list-category   ">
-                                            {subcategoriesHeader.filter(subcategory => subcategory.parent_id == categoriesHeader[activeTab].id).map((subcategory,i) => (
+                                            {subcategoriesHeader.filter(subcategory => subcategory.parent_id == activeTab).map((subcategory,i) => (
                                               <li key={i} className="vertical-nav-item ">
-                                                  <a href="#tab1">{subcategory.name}</a></li>
+                                                  <Link href={route('courses.search')+ `?category=${activeTab}&subcategorie=${subcategory.id}`}>{subcategory.name}</Link></li>
                                                  
                                             ))}
                                            

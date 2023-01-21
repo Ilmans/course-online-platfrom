@@ -7,32 +7,29 @@ use Illuminate\Database\Eloquent\Builder;
 
 class CourseRepository
 {
+
+    public static function relationForShow($courseQuery)  : Builder
+    {
+        return $courseQuery->with(['reviews','discount','instructor','categories','videos',])
+            ->withCount(['reviews', 'videos', 'students'])
+            ->withSum('videos', 'duration');      
+    }
+    public static function relationsForList($courseQuery) : Builder
+    {
+        return $courseQuery->with(['reviews','discount','instructor','categories',])
+            ->withCount(['reviews', 'videos', 'students'])
+            ->withSum('videos', 'duration');
+    }
     public function popularCourses()
     {
-        $query = Course::with([
-            'reviews',
-            'discount',
-            'instructor',
-            'categories',
-        ])
-            ->withCount(['reviews', 'videos', 'students'])
-            ->withSum('videos', 'duration')
-            ->published()
-            ->popular()
-            ->take(6)
-            ->get();
-
-        return CoursesResource::collection($query);
+        return CoursesResource::collection(
+           self::relationsForList(Course::published())->popular()->take(6)->get()
+        );
     }
 
     public function filterCourses($request, $course = null)
     {
-        $query =
-            $course ??
-            Course::published()
-                ->with(['reviews', 'discount', 'instructor', 'categories'])
-                ->withCount(['reviews', 'videos', 'students'])
-                ->withSum('videos', 'duration');
+        $query = $course ?? self::relationsForList(Course::published());
         // filter by keryword if exist
         $query->when($request->kw, function ($q) use ($request) {
             if ($q->where('name', 'like', '%' . $request->kw . '%')) {
@@ -72,7 +69,7 @@ class CourseRepository
             $q->where('level', $request->levels);
         });
 
-        return $query;
+        return $query->published();
     }
 
     public function getDataFilters($request)
@@ -82,29 +79,30 @@ class CourseRepository
         );
     }
 
-    public function singleCourse($course)
+    public function singleCourse($slug)
     {
-        return new CoursesResource($course);
+        return self::relationForShow(Course::query())
+            ->published()
+            ->where('slug', $slug)
+            ->firstOrFail();  
     }
 
     // more courses by instructor
-    public function moreCourses($course)
+    public function moreCoursesByInstructor($course)
     {
-        return CoursesResource::collection(
-            $course->instructor
-                ->courses()
-                ->published()
-                ->popular()
-                ->where('id', '!=', $course->id)
-                ->take(2)
-                ->get()
-        );
+        return CoursesResource::collection(self::relationsForList($course)
+            ->whereUserId($course->user_id)
+            ->where('id', '!=', $course->id)
+            ->published()
+            ->take(4)
+            ->get());
     }
 
     // content video group by section
 
     public function content($course)
     {
+       
         return $course
             ->videos()
             ->select('section', 'id')

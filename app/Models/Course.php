@@ -48,6 +48,11 @@ class Course extends Model
         return $this->belongsTo(User::class , 'user_id');
     }
 
+    public function user()
+    {
+        return $this->belongsTo(User::class , 'user_id');
+    }
+
     public function videos ()
     {
         return $this->hasMany(Video::class);
@@ -85,7 +90,8 @@ class Course extends Model
 
     public function scopePopular($query)
     {
-        return $query->withCount('students')->orderBy('students_count', 'desc');
+         return $query->withCount('students')->orderBy('students_count', 'desc');
+     
     }
 
     public function scopePublished($query)

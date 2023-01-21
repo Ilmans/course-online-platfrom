@@ -4,6 +4,7 @@ import Skeleton from 'react-loading-skeleton';
 import SingleCourse from '../Components/SingleCourse';
 import useLoading from '../Hooks/UseLoading';
 import App from '../Layouts/App';
+import { __ } from '../Libs/lang';
 
 function Home({courses}) {
   const {data : courseList} = courses;
@@ -19,7 +20,7 @@ function Home({courses}) {
                   height={600}
               />
           ) : (
-              <div className="rbt-banner-area rbt-banner-1 variation-2 height-750">
+              <div className="rbt-banner-area rbt-banner-1 variation-2 height-650">
                   <div className="container">
                       <div className="row justify-content-between align-items-center">
                           <div className="col-lg-8">
@@ -87,11 +88,11 @@ function Home({courses}) {
                       <div className="col-lg-6 col-md-6 col-12">
                           <div className="section-title text-start">
                               <span className="subtitle bg-pink-opacity">
-                                  Top Popular Course
+                                {__('Kursus Terlaris')}
                               </span>
                               <h2 className="title text-xl">
-                                  Most Popular{" "}
-                                  <span className="color-primary">Courses</span>
+                                  {__('Kursus yang paling banyak dibeli')}
+                                  <span className="color-primary"></span>
                               </h2>
                           </div>
                       </div>

@@ -626,7 +626,7 @@ html {
 }
 
 body {
-  font-size: 18px;
+  font-size: 22px;
   line-height: 1.5;
   font-family: var(--font-primary);
   color: var(--color-body);
@@ -634,6 +634,7 @@ body {
   scroll-behavior: auto;
   position: relative;
   overflow-y: scroll;
+  overflow-x: hidden;
   scrollbar-width: thin;
 }
 @media only screen and (max-width: 767px) {
@@ -14271,6 +14272,7 @@ span.transparent-button:hover i {
   clip-path: polygon(100% 0, 97% 50%, 100% 100%, 0 100%, 3% 50%, 0 0);
 }
 
+
 .section-title .subtitle {
   font-size: 14px;
   line-height: 15px;
@@ -24274,12 +24276,7 @@ blockquote.has-text-align-right cite,
     Banner Style Home One And Home Five (variation-2)
 -------------------------------------------------------------*/
 .rbt-banner-1 {
-  background-color: var(--color-light);
-  padding: 0 150px;
-  position: relative;
-  overflow: hidden;
-  background-image: url(../images/bg/bg-g1.webp);
-  background-position: top center;
+
 }
 @media only screen and (min-width: 1200px) and (max-width: 1599px) {
   .rbt-banner-1 {
