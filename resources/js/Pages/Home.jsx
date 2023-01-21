@@ -5,6 +5,9 @@ import SingleCourse from '../Components/SingleCourse';
 import useLoading from '../Hooks/UseLoading';
 import App from '../Layouts/App';
 import { __ } from '../Libs/lang';
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 
 function Home({courses}) {
   const {data : courseList} = courses;
@@ -20,18 +23,13 @@ function Home({courses}) {
                   height={600}
               />
           ) : (
-              <div className="rbt-banner-area rbt-banner-1 variation-2 height-650">
+              <div className="rbt-banner-area rbt-banner-1 variation-2  bannerr height-250 ">
                   <div className="container">
                       <div className="row justify-content-between align-items-center">
                           <div className="col-lg-8">
                               <div className="content">
                                   <div className="inner">
-                                      <div className="rbt-new-badge rbt-new-badge-one">
-                                          <span className="rbt-new-badge-icon">
-                                              🏆
-                                          </span>{" "}
-                                          Terbaik di Indonesia 2022
-                                      </div>
+                                     
                                       <h1 className="title">
                                           The Largest{" "}
                                           <span className="color-primary">
@@ -39,34 +37,8 @@ function Home({courses}) {
                                           </span>{" "}
                                           Platform for Drive Your Career.
                                       </h1>
-                                      <p className="description">
-                                          Belajar sesuai kebutuhan dan
-                                          keinginanmu, dengan materi yang
-                                          <strong> terstruktur </strong> dan
-                                          <strong> terpercaya </strong> dari
-                                          <strong> instruktur </strong> yang
-                                          <strong> profesional </strong> dan
-                                          <strong> berpengalaman </strong> di
-                                          bidangnya.
-                                      </p>
-                                      <div className="slider-btn">
-                                          <a
-                                              className="rbt-btn btn-gradient hover-icon-reverse"
-                                              href="#"
-                                          >
-                                              <span className="icon-reverse-wrapper">
-                                                  <span className="btn-text">
-                                                      Jelajahi Kursus
-                                                  </span>
-                                                  <span className="btn-icon">
-                                                      <i className="feather-arrow-right" />
-                                                  </span>
-                                                  <span className="btn-icon">
-                                                      <i className="feather-arrow-right" />
-                                                  </span>
-                                              </span>
-                                          </a>
-                                      </div>
+                                     
+                                    
                                   </div>
                               </div>
                           </div>
@@ -88,10 +60,12 @@ function Home({courses}) {
                       <div className="col-lg-6 col-md-6 col-12">
                           <div className="section-title text-start">
                               <span className="subtitle bg-pink-opacity">
-                                {__('Kursus Terlaris')}
+                                  {__("Kursus Terlaris")}
                               </span>
                               <h2 className="title text-xl">
-                                  {__('Tingkatkan kemampuan anda dengan mengikuti kursus yang banyak di pelajari oleh orang lain ')}
+                                  {__(
+                                      "Tingkatkan kemampuan anda dengan mengikuti kursus yang banyak di pelajari oleh orang lain "
+                                  )}
                                   <span className="color-primary"></span>
                               </h2>
                           </div>
@@ -110,13 +84,50 @@ function Home({courses}) {
                       </div>
                   </div>
                   {/* Start Card Area */}
-                  <div className="row g-5">
-                      {/* Start Single Course  */}
+
+                  <div className="row">
+                      <div className="col-lg-12">
+                          <div
+                              className="tab-content mt--60"
+                              id="rbt-myTabContent"
+                          >
+                              <div
+                                  className="tab-pane fade show active"
+                                  id="all"
+                                  role="tabpanel"
+                                  aria-labelledby="all"
+                              >
+
+                  <Slider
+                      dots={true}
+                      slidesToShow={4}
+                      className="row g-5  "
+                      infinite={false}
+                      accessibility={true}
+                      centerPadding={0}
+                      cssEase = "linear"
+                      arrows={true}
+                      nextArrow={
+                          <button className="slick-next">
+                              <i className="feather-arrow-right" />
+                              aa
+                          </button>
+                      }
+                  >
                       {courseList.map((course, index) => (
-                          <SingleCourse course={course} key={index} />
+                          <SingleCourse
+                              className={"m-4"}
+                              course={course}
+                              key={index}
+                          />
                       ))}
+                  </Slider>
+                              </div>
+                          </div>
+                      </div>
                   </div>
-                  {/* End Card Area */}
+
+                  {/* Start Single Course  */}
               </div>
           </div>
       </>

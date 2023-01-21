@@ -22,6 +22,7 @@ class CourseController extends Controller
     public function show($slug)
     {
         $course = $this->courseRepository->singleCourse($slug);
+        $similiarCourses = fn () => $this->courseRepository->similiarCourses($course);
         $content = $this->courseRepository->content($course);
         $instructor = InstructorResource::make($course->instructor);
         $moreCourse = $this->courseRepository->moreCoursesByInstructor($course);
@@ -33,12 +34,13 @@ class CourseController extends Controller
         $course = CoursesResource::make($course);
         return inertia(
             'Course/Show',
-            compact('course', 'content', 'instructor', 'moreCourse', 'reviews')
+            compact('course','similiarCourses', 'content', 'instructor', 'moreCourse', 'reviews')
         );
     }
 
     public function search(Request $request,CourseCategoryRepository $courseCategoryRepository) : \Inertia\Response
     {
+      
         $filteredCourses = $this->courseRepository->filterCourses($request,Course::query());
         $categories = fn() => $courseCategoryRepository->getCategoriesByCourses($request);
         $subcategorie = $request->category ? fn() => $courseCategoryRepository->getSubCategoriesByCourses($request) : [];

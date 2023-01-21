@@ -4,6 +4,7 @@ namespace App\Http\Repositories;
 use App\Http\Resources\CoursesResource;
 use App\Models\Course;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 
 class CourseRepository
 {
@@ -20,11 +21,34 @@ class CourseRepository
             ->withCount(['reviews', 'videos', 'students'])
             ->withSum('videos', 'duration');
     }
-    public function popularCourses($row = 6) 
+
+    public function popularCourses($row = 6)
     {
-        return CoursesResource::collection(
-           self::relationsForList(Course::published())->popular()->take($row)->get()
-        );
+       $courses = self::relationForShow(Course::published())
+            ->orderBy('reviews_count', 'desc')
+            ->orderBy('students_count', 'desc')
+            ->take($row)->get();
+        
+        return CoursesResource::collection($courses);
+
+    }
+
+    public function similiarCourses($course){
+        // by name
+        $arrayTitle = explode(' ', $course->name);
+        $courses = self::relationsForList(Course::published())
+            ->where('id', '!=', $course->id)
+            ->where(function ($q) use ($arrayTitle) {
+                foreach ($arrayTitle as $title) {
+                    $q->where('name', 'like', '%' . $title . '%')
+                        ->orWhere('details', 'like', '%' . $title . '%');
+                }
+            })->whereHas('categories', function ($q) use ($course) {
+                $q->whereIn('category_id', $course->categories->pluck('id'));
+            })->take(4)->get();
+        
+           return CoursesResource::collection($courses);
+           
     }
 
     public function filterCourses($request, $course = null)
@@ -97,6 +121,8 @@ class CourseRepository
             ->take(4)
             ->get());
     }
+
+   
 
     // content video group by section
 

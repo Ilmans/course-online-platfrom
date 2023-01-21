@@ -1,21 +1,9 @@
 @import 'plugins/fontawesome.min.css';
-@import 'vendor/slick.css';
-
-@import 'vendor/slick-theme.css';
-
-
-@import 'plugins/euclid-circulara.css';
-@import 'plugins/swiper.css';
-@import 'plugins/magnify.css';
-@import 'plugins/odometer.css';
-@import 'plugins/animation.css';
-
-@import 'plugins/jquery-ui.css';
-@import 'plugins/magnigy-popup.min.css';
 
 
 
-@charset "UTF-8";
+
+
 /*********************************************************************************
 
 	Template Name: Histudy - Online Courses & Education Bootstrap5 Template
@@ -308,6 +296,24 @@ a:active {
 }
 
 a:focus {
+  outline: none;
+}
+.a {
+  color: var(--color-heading);
+  text-decoration: none;
+  outline: none;
+  transition: 0.3s;
+}
+
+.a:hover,
+.a:focus,
+.a:active {
+  text-decoration: none;
+  outline: none;
+  color: var(--color-primary);
+}
+
+.a:focus {
   outline: none;
 }
 
@@ -24574,6 +24580,10 @@ blockquote.has-text-align-right cite,
     padding-bottom: 50px;
   }
 }
+.bannerr {
+  margin-top: 100px;
+  height: 100;
+}
 .rbt-banner-1.variation-2::after {
   display: none;
 }
@@ -28783,7 +28793,7 @@ Course Sidebar
 .title.text-xl {
   font-size: 30px;
   font-weight: 700;
-  margin-bottom: 20px;
+ 
 }
 /* .filter-sidebar {
   transform: translateX(-120%);
