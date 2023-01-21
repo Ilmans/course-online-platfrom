@@ -191,7 +191,7 @@ function Search({ filters }) {
                                         </div>
                                     </>
                                 ) : (
-                                    <>
+                                    <div className="row ">
                                         {results.data.map((course, i) => (
                                             <>
                                                 <SingleCourse
@@ -200,7 +200,7 @@ function Search({ filters }) {
                                                 />
                                             </>
                                         ))}
-                                    </>
+                                    </div>
                                 )}
                                 {/* Start Single Card  */}
                                 {/* <div className="course-grid-3">

@@ -8,16 +8,14 @@ function SingleCourse({course,responsive,...props}) {
       <div
           {...props}
           className={`${
-              responsive ? responsive : "col-lg-4 col-md-6 col-sm-12 col-12"
+              responsive ? responsive : "col-lg- col-md-6 col-sm-12 col-12"
           }`}
-          data-sal-delay={150}
-          data-sal="slide-up"
-          data-sal-duration={800}
+        
       >
           <div className="rbt-card variation-01 rbt-hover">
               <div className="rbt-card-img">
-                  <Link href="course-details.html">
-                      <img src={course.thumbnail} alt="Card image" />
+                  <Link href={route("course.show", course.slug)}>
+                      <img src={course.thumbnail} alt={course.name} width="100px"  height="100px"/>
                   </Link>
 
                   {course.discount != null ? (
@@ -40,7 +38,7 @@ function SingleCourse({course,responsive,...props}) {
                       </div>
                       <div className="rbt-bookmark-btn">
                           <Link
-                              className="rbt-round-btn"
+                              className="rbt-round-btn a"
                               style={{ transform: "scale(1.8)" }}
                               title="Bookmark"
                               href="#"
@@ -50,7 +48,7 @@ function SingleCourse({course,responsive,...props}) {
                       </div>
                   </div>
                   <h4 className="rbt-card-title">
-                      <Link href={route("course.show", course.slug)}>
+                      <Link className='a' href={route("course.show", course.slug)}>
                           {course.name}
                       </Link>
                   </h4>
@@ -75,8 +73,8 @@ function SingleCourse({course,responsive,...props}) {
                           </a>
                       </div>
                       <div className="rbt-author-info">
-                          By <a href="profile.html">{course.instructor.name}</a>{" "}
-                          In <a href="#">{course.category}</a>
+                          By <Link className='a' href="profile.html">{course.instructor.name}</Link>{" "}
+                          In <Link className='a' href="#">{course.category}</Link>
                       </div>
                   </div>
                   <div className="rbt-card-bottom">
@@ -92,7 +90,7 @@ function SingleCourse({course,responsive,...props}) {
                           </span>
                       </div>
                       <Link
-                          className="rbt-btn-link"
+                          className="rbt-btn-link a"
                           href={route("course.show", course.slug)}
                       >
                           Lihat Kursus

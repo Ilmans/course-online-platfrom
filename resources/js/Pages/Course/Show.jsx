@@ -1,4 +1,4 @@
-import { Head, Link, usePage,  } from "@inertiajs/react";
+import { Head, Link, router, usePage } from "@inertiajs/react";
 import React, { useEffect, useState } from "react";
 import ContentList from "../../Components/Course/ContentList";
 import CourseRating from "../../Components/Course/CourseRating";
@@ -12,14 +12,25 @@ import VideoPreview from "../../Components/VideoPreview";
 import App from "../../Layouts/App";
 import { __ } from "../../Libs/lang";
 import Breadcrumb from "./Breadcrumb";
-function Show({course, content,instructor,moreCourse,reviews }) {
- 
+function Show({ course, content, instructor, moreCourse, reviews }) {
     const { data } = course;
+    const [similiarCourses, setSimiliarCourses] = useState([]);
+
+    useEffect(() => {
+        router.reload({
+            only: ["similiarCourses"],
+            onSuccess: (data) => {
+                setSimiliarCourses(data.props.similiarCourses.data);
+
+            },
+        });
+    }, []);
+
     return (
         <>
             <Head title={data.name} />
-          
-            <Breadcrumb  data={data} instructor={instructor.data} />
+
+            <Breadcrumb data={data} instructor={instructor.data} />
             <div className="rbt-course-details-area ptb--60">
                 <div className="container">
                     <div className="row g-5">
@@ -109,7 +120,10 @@ function Show({course, content,instructor,moreCourse,reviews }) {
                                 {/* End Course Feature Box  */}
                                 <InstructorArea instructor={instructor.data} />
                                 {/* Start Edu Review List  */}
-                                <CourseRating percentage={reviews.percentage} rating={data.rating} />
+                                <CourseRating
+                                    percentage={reviews.percentage}
+                                    rating={data.rating}
+                                />
                                 {/* End Edu Review List  */}
                                 {/* featured review */}
                                 <FeaturedReviews reviews={reviews.featured} />
@@ -155,7 +169,43 @@ function Show({course, content,instructor,moreCourse,reviews }) {
                             </div>
                         </div>
                         <div className="col-lg-4">
-                       <CourseSidebar course={data} />
+                            <CourseSidebar course={data} />
+                        </div>
+
+                        {/* similiar courses */}
+                        <div>
+                            <div className="rbt-separator-mid">
+                                <div className="container">
+                                    <hr className="rbt-separator m-0" />
+                                </div>
+                            </div>
+                            <div className="rbt-related-course-area bg-color-white pt--60 rbt-section-gapBottom">
+                                <div className="container">
+                                    <div className="section-title mb--30">
+                                        <span className="subtitle bg-primary-opacity">
+                                            {__("Kursus serupa lainnya")}
+                                        </span>
+                                        <h4 className="title">
+                                            Kursus serupa dengan{" "}
+                                            <strong className="color-primary">
+                                                {" "}
+                                                {data.name}
+                                            </strong>
+                                        </h4>
+                                    </div>
+                                    <div className="row g-5">
+                                        {similiarCourses.map(
+                                            (item, index) => (
+                                                <SingleCourse
+                                                    responsive="col-lg-3 col-md-6 col-sm-6 col-12"
+                                                    key={index}
+                                                    course={item}
+                                                />
+                                            )
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
