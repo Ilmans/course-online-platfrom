@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Http\Repositories\CourseRepository;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -40,6 +41,8 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
        // dd(app()->getLocale());
+
+        $popularCourses = fn () => Cache::rememberForever('popularCoursesGlobal',fn () => app(CourseRepository::class)->popularCourses(4));
         return array_merge(parent::share($request), [
              'ziggy' => function () use ($request) {
                 return array_merge((new Ziggy())->toArray(), [
@@ -50,6 +53,7 @@ class HandleInertiaRequests extends Middleware
             'subcategoriesHeader' => Cache::rememberForever('subcategories', fn () => Category::subCategory()->get()),
             'language' => fn () => translations(base_path('lang/' . app()->getLocale() . '.json')),
             'locale' => fn () => app()->getLocale(),
+            'popularCoursesGlobal' => $popularCourses,
         ]);
     }
 }

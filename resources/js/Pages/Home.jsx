@@ -91,7 +91,7 @@ function Home({courses}) {
                                 {__('Kursus Terlaris')}
                               </span>
                               <h2 className="title text-xl">
-                                  {__('Kursus yang paling banyak dibeli')}
+                                  {__('Tingkatkan kemampuan anda dengan mengikuti kursus yang banyak di pelajari oleh orang lain ')}
                                   <span className="color-primary"></span>
                               </h2>
                           </div>

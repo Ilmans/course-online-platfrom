@@ -11066,6 +11066,7 @@ ul.rbt-dropdown-menu.currency-menu li .sub-menu {
   }
   .rbt-search-with-category .filter-select select {
     min-width: 139px;
+    
   }
 }
 
@@ -14590,7 +14591,7 @@ span.transparent-button:hover i {
   flex-direction: column;
   position: relative;
   margin: 0 auto;
-  padding: 60px 0px 235px;
+  padding: 60px 0px 160px;
   width: 100%;
   overflow: hidden;
 }
@@ -14661,8 +14662,58 @@ span.transparent-button:hover i {
   margin: -175px auto 0;
   position: relative;
   z-index: 2;
+
+}
+.filter-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.showfilterbutton {
+  display: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-heading);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.showfilterbutton:hover {
+  color: var(--color-primary);
+}
+@media only screen and (max-width: 767px) {
+  
+  .showfilterbutton {
+    display: block;
+    margin: 0 auto;
+  }
+  .mobile-section-filter {
+
+ height : 0px;
+ overflow : hidden;
+ transition : all 0.s ease-in-out;
+  animation : rollingdor 0.2s ease-in-out;
+  opacity : 0;
+}
+.mobile-section-filter.active {
+  height : auto;
+  overflow : visible;
+  opacity : 1;
+}
 }
 
+
+@keyframes rollingdor {
+  0% {
+    opacity: 0;
+    height: 0;
+  }
+  100% {
+    opacity: 1;
+    height: 100%;
+  }
+}
 /*-----------------------------
     Breadcrumb Style Three  
 ------------------------------*/
@@ -28722,3 +28773,18 @@ Course Sidebar
   border-radius: 18px;
   border: 1px solid #cfcece;
 }
+
+/* my */
+
+.select-custom {
+  font-size: 16px;
+  font-weight: 400;
+}
+.title.text-xl {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+/* .filter-sidebar {
+  transform: translateX(-120%);
+} */

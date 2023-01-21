@@ -45,10 +45,11 @@ function Search({ filters }) {
                 setPrices(data.props.prices);
                 setLevels(data.props.levels);
                 setLoading(false);
+              
             },
         });
     };
-    console.log(results);
+   
     useEffect(() => {
         filter();
        
@@ -57,6 +58,8 @@ function Search({ filters }) {
     // if savefilters change
     useEffect(() => {
         filter(saveFilters);
+      
+        window.scrollTo(0, 0);
     }, [saveFilters]);
 
     return (
@@ -86,15 +89,7 @@ function Search({ filters }) {
                                         </li>
                                     </ul>
                                     {/* End Breadcrumb Area  */}
-                                    <div className=" title-wrapper">
-                                        <h1 className="title mb--0">
-                                            {__("Semua Kursus")}
-                                        </h1>
-                                        <a href="#" className="rbt-badge-2">
-                                            <div className="image">🎉</div>{" "}
-                                            IMPROVE YOUR SKILLS
-                                        </a>
-                                    </div>
+                                 
                                 </div>
                             </div>
                         </div>
@@ -106,32 +101,7 @@ function Search({ filters }) {
                             <div className="row g-5 align-items-center">
                                 <div className="col-lg-5 col-md-12">
                                     <div className="rbt-sorting-list d-flex flex-wrap align-items-center">
-                                        <div className="rbt-short-item switch-layout-container">
-                                            <ul className="course-switch-layout">
-                                                {/* <li className="course-switch-item">
-                                                    <button
-                                                        className="rbt-grid-view active"
-                                                        title="Grid Layout"
-                                                    >
-                                                        <i className="feather-grid" />{" "}
-                                                        <span className="text">
-                                                            Grid
-                                                        </span>
-                                                    </button>
-                                                </li> */}
-                                                <li className="course-switch-item">
-                                                    <button
-                                                        className="rbt-list-view"
-                                                        title="List Layout"
-                                                    >
-                                                        <i className="feather-list" />{" "}
-                                                        <span className="text">
-                                                            Filter
-                                                        </span>
-                                                    </button>
-                                                </li>
-                                            </ul>
-                                        </div>
+                                       
                                         <div className="rbt-short-item">
                                             {!loading && (
                                                 <span className="course-index">
@@ -150,8 +120,8 @@ function Search({ filters }) {
                                                 <span className="select-label d-block">
                                                     Short By
                                                 </span>
-                                                <div className="filter-select rbt-modern-select search-by-category">
-                                                    <select data-size={7}>
+                                                <div className="filter-select rbt-modern-select search-by-category ">
+                                                    <select className="select-custom" data-size={7}>
                                                         <option>Default</option>
                                                         <option>Latest</option>
                                                         <option>
@@ -182,8 +152,8 @@ function Search({ filters }) {
             <div className="rbt-section-overlayping-top rbt-section-gapBottom">
                 <div className="container">
                     <div className="row row--30 gy-5">
-                        <div className="col-lg-3 order-2 order-lg-1">
-                            <FilterCourse
+                        <div className="col-lg-3 order-1 order-lg-1">
+                            <FilterCourse 
                                 setSaveFilters={setSaveFilters}
                                 saveFilters={saveFilters}
                                 categories={categories}

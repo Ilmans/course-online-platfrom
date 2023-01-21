@@ -93,9 +93,7 @@ function FilterCourse({
                     />
                 </div>
             )}
-
-            {/* Start Widget Area  */}
-            <div className="rbt-single-widget rbt-widget-search">
+            <div className="rbt-single-widget rbt-widget-search ">
                 <div className="inner">
                     <form
                         onSubmit={onSearchClick}
@@ -114,26 +112,36 @@ function FilterCourse({
                         </button>
                     </form>
                 </div>
-                <Link
-                    href={route("courses.search")}
-                    style={{
-                        textDecoration: "none",
-                        color: "black",
-                        fontWeight: "bold",
-                        fontSize: "12px",
-                        marginLeft: "2px",
-                        marginTop: "5px",
-                    }}
-                >
-                    Reset Filter
-                </Link>
+                <div className="my-4 filter-option">
+                    <Link
+                        href={route("courses.search")}
+                        style={{
+                            textDecoration: "none",
+                            color: "#001",
+                            
+                            fontWeight: "bold",
+                            fontSize: "12px",
+                            marginLeft: "2px",
+                            marginTop: "5px",
+                        }}
+                        
+                    >
+                        Reset Filter
+                    </Link>
+                    <div className="showfilterbutton">
+                        Show Filter
+                    </div>
+
+                </div>
             </div>
+            <div className="mobile-section-filter ">
+                {/* Start Widget Area  */}
 
-            {/* End Widget Area  */}
-            {/* Start Filter by category  */}
+                {/* End Widget Area  */}
+                {/* Start Filter by category  */}
 
-            <FilterSection title={"Categories"}>
-                 <ul
+                <FilterSection title={"Categories"}>
+                    <ul
                         className={`rbt-sidebar-list-wrapper categories-list-check ${
                             categories.length > 5 && !showAll
                                 ? "has-show-more-inner-content"
@@ -159,61 +167,78 @@ function FilterCourse({
                             </li>
                         ))}
                     </ul>
-            </FilterSection>
-            {/* end filter by category */}
-            <div
-                className={`rbt-single-widget rbt-widget-categories ${
-                    subcategorie.length > 5 && !showAll ? "has-show-more" : ""
-                }`}
-            >
-                <div className="inner">
-                    <h4 className="rbt-widget-title">Terkait</h4>
-                    <ul
-                        className={`rbt-sidebar-list-wrapper categories-list-check ${
-                            subcategorie.length > 5 && !showAll
-                                ? "has-show-more-inner-content"
-                                : ""
-                        }`}
-                    >
-                        {subcategorie.map((category, i) => (
-                            <li key={i} className="rbt-check-group">
-                                <input
-                                    id={category.id}
-                                    type="checkbox"
-                                    checked={checkedSubCategories.includes(
-                                        category.id.toString()
-                                    )}
-                                    onChange={handleCheckSubcategories}
-                                    value={category.id}
-                                    name={category.name}
-                                />
-                                <label htmlFor={category.id}>
-                                    {category.name}{" "}
-                                    <span className="rbt-lable count">
-                                        {category.courses_count}
-                                    </span>
-                                </label>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-                {subcategorie.length > 5 && (
-                    <div
-                        onClick={() => {
-                            setShowAll(!showAll);
-                        }}
-                        className={`rbt-show-more-btn ${
-                            showAll ? "active" : ""
-                        } `}
-                    >
-                        {showAll ? "Show Less" : "Show More"}
+                </FilterSection>
+                {/* end filter by category */}
+                <div
+                    className={`rbt-single-widget rbt-widget-categories ${
+                        subcategorie.length > 5 && !showAll
+                            ? "has-show-more"
+                            : ""
+                    }`}
+                >
+                    <div className="inner">
+                        <h4 className="rbt-widget-title">Terkait</h4>
+                        <ul
+                            className={`rbt-sidebar-list-wrapper categories-list-check ${
+                                subcategorie.length > 5 && !showAll
+                                    ? "has-show-more-inner-content"
+                                    : ""
+                            }`}
+                        >
+                            {subcategorie.map((category, i) => (
+                                <li key={i} className="rbt-check-group">
+                                    <input
+                                        id={category.id}
+                                        type="checkbox"
+                                        checked={checkedSubCategories.includes(
+                                            category.id.toString()
+                                        )}
+                                        onChange={handleCheckSubcategories}
+                                        value={category.id}
+                                        name={category.name}
+                                    />
+                                    <label htmlFor={category.id}>
+                                        {category.name}{" "}
+                                        <span className="rbt-lable count">
+                                            {category.courses_count}
+                                        </span>
+                                    </label>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
-                )}
-            </div>
+                    {subcategorie.length > 5 && (
+                        <div
+                            onClick={() => {
+                                setShowAll(!showAll);
+                            }}
+                            className={`rbt-show-more-btn ${
+                                showAll ? "active" : ""
+                            } `}
+                        >
+                            {showAll ? "Show Less" : "Show More"}
+                        </div>
+                    )}
+                </div>
 
-            <Rating rating={rating} saveFilters={saveFilters} setSaveFilters={setSaveFilters} />
-            <FilterByPrices prices={prices} saveFilters={saveFilters} setSaveFilters={setSaveFilters} loading={loading} />
-            <FilterByLevels levels={levels} saveFilters={saveFilters} setSaveFilters={setSaveFilters} loading={loading} />
+                <Rating
+                    rating={rating}
+                    saveFilters={saveFilters}
+                    setSaveFilters={setSaveFilters}
+                />
+                <FilterByPrices
+                    prices={prices}
+                    saveFilters={saveFilters}
+                    setSaveFilters={setSaveFilters}
+                    loading={loading}
+                />
+                <FilterByLevels
+                    levels={levels}
+                    saveFilters={saveFilters}
+                    setSaveFilters={setSaveFilters}
+                    loading={loading}
+                />
+            </div>
         </aside>
     );
 }
