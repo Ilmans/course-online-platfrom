@@ -20,10 +20,10 @@ class CourseRepository
             ->withCount(['reviews', 'videos', 'students'])
             ->withSum('videos', 'duration');
     }
-    public function popularCourses()
+    public function popularCourses($row = 6) 
     {
         return CoursesResource::collection(
-           self::relationsForList(Course::published())->popular()->take(6)->get()
+           self::relationsForList(Course::published())->popular()->take($row)->get()
         );
     }
 
