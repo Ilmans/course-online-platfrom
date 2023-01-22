@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\setLocale;
@@ -20,6 +21,14 @@ Route::get('/', [HomeController::class,'index'] )->name('home');
 
 Route::get('/course/{course:slug}', [CourseController::class,'show'] )->name('course.show');
 Route::get('/courses/search', [CourseController::class,'search'] )->name('courses.search')->middleware('filter');
+
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [App\Http\Controllers\Auth\LoginController::class,'index'])->name('login');
+    Route::post('/login', [LoginController::class,'authenticate'])->name('authenticate');
+    Route::get('/register', [AuthController::class,'register'])->name('register');
+    Route::post('/register', [AuthController::class,'store'])->name('store');
+});
 
 // locale
 Route::post('/locale', setLocale::class)->name('locale');

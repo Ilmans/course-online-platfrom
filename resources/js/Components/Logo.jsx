@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react';
 import React from 'react'
 
 function Logo() {
+    
   return (
       <div className="logo">
           <Link href={route('home')}>

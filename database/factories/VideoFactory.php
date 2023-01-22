@@ -16,17 +16,20 @@ class VideoFactory extends Factory
      */
     public function definition()
     {
+
+        // random second duration
+
         return [
            
             'title' => $this->faker->name,
             'slug' => $this->faker->slug,
-            'title' => $this->faker->title,
+            'title' => $this->faker->sentence(3),
             'description' => $this->faker->text,
             // video url from youtube
             'url' => 'http://course-online.lar/videos/test.mp4',
             'section' => $this->faker->word,
             'order_num' => $this->faker->randomNumber(),
-            'duration' => $this->faker->randomNumber(),
+            'duration' => $this->faker->randomNumber(3),
             'is_preview' => $this->faker->boolean,
         ];
     }
