@@ -4,6 +4,7 @@
 
 
 
+
 /*********************************************************************************
 
 	Template Name: Histudy - Online Courses & Education Bootstrap5 Template
@@ -8807,12 +8808,13 @@ hr {
 
 .rbt-alert-success.alert-success {
   color: var(--color-body);
-  background-color: var(--color-grey);
+  background-color: var(--color-da);
   border: 0 none;
   border-top: 5px solid var(--color-success);
   padding: 10px 0;
   text-align: center;
 }
+
 .rbt-alert-success.alert-success a {
   color: var(--color-heading);
 }
@@ -19714,6 +19716,7 @@ span.transparent-button:hover i {
   resize: none;
   min-height: 133px;
 }
+
 .form-group span.focus-border {
   position: absolute;
   bottom: 0;
@@ -19722,6 +19725,18 @@ span.transparent-button:hover i {
   height: 2px;
   background-color: var(--color-primary);
   transition: 0.4s;
+}
+
+ .invalid-message {
+  color: var(--color-danger);
+  font-size: 12px;
+  margin-top: -50px;
+ }
+.form-group span.focus-border.invalid {
+  background-color: var(--color-danger);
+}
+.form-group span.focus-border.invalid  {
+  background-color: transparent;
 }
 .form-group.focused label {
   top: -10px;
@@ -28798,3 +28813,5 @@ Course Sidebar
 /* .filter-sidebar {
   transform: translateX(-120%);
 } */
+
+/* alert not popup */

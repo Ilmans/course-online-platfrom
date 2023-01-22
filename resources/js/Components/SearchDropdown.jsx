@@ -55,7 +55,7 @@ function SearchDropdown({ showDropdownSearch, setShowDropdownSearch }) {
                     </div>
                     {/* Start Single Card  */}
                     {popularCoursesGlobal.data.map((course) => (
-                        <div className="col-lg-3 col-md-4 col-sm-6 col-12">
+                        <div key={course.id} className="col-lg-3 col-md-4 col-sm-6 col-12">
                             <div className="rbt-card variation-01 rbt-hover">
                                 <div className="rbt-card-img">
                                     <Link

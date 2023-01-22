@@ -15,7 +15,8 @@ const Header = () => {
     const [showMobileMenu, setShowMobileMenu] = useState(false);
     const [showMobileCategory, setShowMobileCategory] = useState(false);
     const [showDropdownSearch, setShowDropdownSearch] = useState(false);
-   
+    const { user } = usePage().props;
+
     return (
         <>
             <header className="rbt-header rbt-header-10 ">
@@ -64,8 +65,10 @@ const Header = () => {
                                         <Link
                                             onClick={(e) => {
                                                 e.preventDefault();
-                                               
-                                                setShowDropdownSearch((prev) => !prev);
+
+                                                setShowDropdownSearch(
+                                                    (prev) => !prev
+                                                );
                                             }}
                                             className="search-trigger-active rbt-round-btn"
                                         >
@@ -74,10 +77,12 @@ const Header = () => {
                                     </li>
 
                                     <li className="account-access rbt-user-wrapper d-none d-xl-block">
-                                        <Link href="#">
-                                            <i className="feather-user" />
-                                            Admin
-                                        </Link>
+                                        {user && (
+                                            <Link href="#">
+                                                <i className="feather-user" />
+                                                {user.username}
+                                            </Link>
+                                        )}
                                         <UserNavMenu />
                                     </li>
                                     <li className="access-icon rbt-user-wrapper d-block d-xl-none">
@@ -206,14 +211,14 @@ const Header = () => {
                                     </li>
                                 </ul>
                                 <div className="rbt-btn-wrapper d-none d-xl-block">
-                                    <a
-                                        className="rbt-btn rbt-marquee-btn marquee-auto btn-border-gradient radius-round btn-sm hover-transform-none"
+                                    <Link
+                                        className="a rbt-btn rbt-marquee-btn marquee-auto btn-border-gradient radius-round btn-sm hover-transform-none"
                                         href="#"
                                     >
                                         <span data-text="Enroll Now">
                                             Enroll Now
                                         </span>
-                                    </a>
+                                    </Link>
                                 </div>
                                 {/* Start Mobile-Menu-Bar */}
                                 <div className="mobile-menu-bar d-block d-xl-none">
