@@ -2,18 +2,23 @@ import React, { Children } from 'react'
 
 import Header from './Header'
 import Footer from './Footer'
-function App({children}) {
-  return (
-      <>
-          <Header />
+function App({ footer = true, children }) {
+    return (
+        <>
+            <Header />
 
-          {children}
-          <Footer />
+            {children}
+            <div className="rbt-separator-mid">
+                <div className="container">
+                    <hr className="rbt-separator m-0" />
+                </div>
+            </div>
 
-          {/* <Footer /> */}
-        
-      </>
-  );
+            {footer && <Footer />}
+
+            {/* <Footer /> */}
+        </>
+    );
 }
 
 export default App

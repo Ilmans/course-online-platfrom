@@ -126,27 +126,7 @@ class CourseRepository
 
     // content video group by section
 
-    public function content($course)
-    {
-       
-        return $course
-            ->videos()
-            ->select('section', 'id')
-            ->groupBy('section')
-            ->get()
-            ->each(function ($item) use ($course) {
-                $item->videos = $course
-                    ->videos()
-                    ->where('section', $item->section)
-                    ->get();
-                $item->duration = convertSecondsTohuman(
-                    $item->videos->sum('duration')
-                );
-                $item->videos->each(function ($video) {
-                    $video->duration = convertSecondsTohuman($video->duration);
-                });
-            });
-    }
+
 }
 
 ?>

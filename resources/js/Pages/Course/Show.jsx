@@ -12,7 +12,7 @@ import VideoPreview from "../../Components/VideoPreview";
 import App from "../../Layouts/App";
 import { __ } from "../../Libs/lang";
 import Breadcrumb from "./Breadcrumb";
-function Show({ course, content, instructor, moreCourse, reviews }) {
+function Show({ course, content, instructor, moreCourse, reviews,can }) {
     const { data } = course;
     const [similiarCourses, setSimiliarCourses] = useState([]);
 
@@ -72,7 +72,15 @@ function Show({ course, content, instructor, moreCourse, reviews }) {
                                     </nav>
                                 </div>
                                 <Overview data={data} />
-                                <ContentList content={content} data={data} />
+                                <div
+                                    className="course-content rbt-shadow-box coursecontent-wrapper mt--30"
+                                    id="coursecontent"
+                                >
+                                    <ContentList
+                                        content={content}
+                                        data={data}
+                                    />
+                                </div>
                                 {/* Start Course Feature Box  */}
                                 <div
                                     className="rbt-course-feature-box rbt-shadow-box details-wrapper mt--30"
@@ -169,7 +177,7 @@ function Show({ course, content, instructor, moreCourse, reviews }) {
                             </div>
                         </div>
                         <div className="col-lg-4">
-                            <CourseSidebar course={data} />
+                            <CourseSidebar can={can} course={data} />
                         </div>
 
                         {/* similiar courses */}
@@ -194,15 +202,13 @@ function Show({ course, content, instructor, moreCourse, reviews }) {
                                         </h4>
                                     </div>
                                     <div className="row g-5">
-                                        {similiarCourses.map(
-                                            (item, index) => (
-                                                <SingleCourse
-                                                    responsive="col-lg-3 col-md-6 col-sm-6 col-12"
-                                                    key={index}
-                                                    course={item}
-                                                />
-                                            )
-                                        )}
+                                        {similiarCourses.map((item, index) => (
+                                            <SingleCourse
+                                                responsive="col-lg-3 col-md-6 col-sm-6 col-12"
+                                                key={index}
+                                                course={item}
+                                            />
+                                        ))}
                                     </div>
                                 </div>
                             </div>

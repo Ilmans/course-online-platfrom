@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\setLocale;
+use App\Http\Controllers\User\CourseController as UserCourseController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,6 +22,10 @@ Route::get('/', [HomeController::class,'index'] )->name('home');
 
 Route::get('/course/{course:slug}', [CourseController::class,'show'] )->name('course.show');
 Route::get('/courses/search', [CourseController::class,'search'] )->name('courses.search')->middleware('filter');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/learn/{slug}/{ordervideo?}', [UserCourseController::class ,'learn'] )->name('course.learn');
+});
 
 
 Route::middleware('guest')->group(function () {

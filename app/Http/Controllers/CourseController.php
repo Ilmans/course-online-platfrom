@@ -19,22 +19,28 @@ class CourseController extends Controller
         $this->courseRepository = $courseRepository;
     }
 
-    public function show($slug)
+    public function show($slug, Request $request)
     {
         $course = $this->courseRepository->singleCourse($slug);
+        $can  = [
+            'learn' => $request->user()->can('learn', $course),
+        ];
         $similiarCourses = fn () => $this->courseRepository->similiarCourses($course);
-        $content = $this->courseRepository->content($course);
+        $content = (app()->make('App\Http\Repositories\VideoRepository')->formatVideosBySection($course->videos));
         $instructor = InstructorResource::make($course->instructor);
         $moreCourse = $this->courseRepository->moreCoursesByInstructor($course);
         $reviewsRepository = app(ReviewRepository::class);
         $reviews = [
-            'percentage' => $reviewsRepository->percentageRating($course),
+            'percentage' => [],
             'featured' => $reviewsRepository->featuredReviews($course),
         ];
         $course = CoursesResource::make($course);
+
+
+      
         return inertia(
             'Course/Show',
-            compact('course','similiarCourses', 'content', 'instructor', 'moreCourse', 'reviews')
+            compact('course','similiarCourses', 'content', 'instructor', 'moreCourse', 'reviews','can')
         );
     }
 

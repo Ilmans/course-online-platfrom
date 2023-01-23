@@ -26016,7 +26016,7 @@ blockquote.has-text-align-right cite,
 .rbt-course-main-content .course-content-right span {
   display: inline-block;
   margin: 0 5px;
-  margin-bottom: 10px;
+  margin-bottom: 20px;
 }
 .rbt-course-main-content .course-content-right .min-lable,
 .rbt-course-main-content .course-content-right .course-lock {
@@ -28815,3 +28815,28 @@ Course Sidebar
 } */
 
 /* alert not popup */
+
+
+.rbt-default-sidebar {
+  height: 100vh;
+  overflow-y: auto;
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 350px;
+ 
+  z-index: 9999;
+
+  transition: all 0.3s ease;
+  
+}
+
+.rbt-shadow-box2 {
+  border-radius: var(--radius);
+  background: var(--color-white);
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: var(--shadow-1);
+  padding: 30px;
+ 
+}

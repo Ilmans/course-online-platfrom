@@ -27,6 +27,8 @@ class Course extends Model
         'duration',
     ];
 
+  
+
    
    // protected $with = ['reviews', 'instructor', 'videos', 'students' , 'categories' , 'discount'];
    
@@ -72,6 +74,11 @@ class Course extends Model
     {
         return $this->belongsToMany(User::class, 'enrollments');
     
+    }
+    // enrollments
+    public function enrollments()
+    {
+        return $this->hasMany(Enrollment::class);
     }
 
     public function getUpdateAtAttribute()
