@@ -1,9 +1,17 @@
-import { Link } from "@inertiajs/react";
+import { Link, router } from "@inertiajs/react";
 import React from "react";
 import { __ } from "../../Libs/lang";
 import VideoPreview from "../VideoPreview";
 
 function CourseSidebar({ course, can }) {
+    const buyOrLearn = () => {
+        if (can.learn) {
+
+            router.visit(route("course.learn", course.slug));
+        } else {
+            // router.visit(route("course.buy", data.slug));
+        }
+    };
     return (
         <>
             <div className="course-sidebar sticky-top rbt-shadow-box course-sidebar-top rbt-gradient-border">
@@ -49,9 +57,12 @@ function CourseSidebar({ course, can }) {
                             )}
                         </div>
                         <div className="buy-now-btn mt--15">
-                            <Link
-                                className={`rbt-btn ${can.learn ? 'btn-gradient' : 'btn-border'}  icon-hover w-100 d-block text-center`}
-                                href="#"
+                            <button
+                              
+                                onClick={buyOrLearn}
+                                className={`rbt-btn ${
+                                    can.learn ? "btn-gradient" : "btn-border"
+                                }  icon-hover w-100 d-block text-center`}
                             >
                                 <span className="btn-text">
                                     {can.learn ? (
@@ -63,7 +74,7 @@ function CourseSidebar({ course, can }) {
                                 <span className="btn-icon">
                                     <i className="feather-arrow-right" />
                                 </span>
-                            </Link>
+                            </button>
                         </div>
                         <span className="subtitle">
                             {/* <i className="feather-rotate-ccw" /> 30-Day Money-Back
