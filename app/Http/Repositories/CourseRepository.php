@@ -90,6 +90,9 @@ class CourseRepository
         });
         // filter by level if exist
         $query->when($request->levels, function ($q) use ($request) {
+            if($request->levels == 'All') {
+               return $q;
+            }
             $q->where('level', $request->levels);
         });
 

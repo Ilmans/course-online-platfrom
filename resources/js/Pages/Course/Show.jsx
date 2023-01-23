@@ -1,4 +1,4 @@
-import { Head, Link, router, usePage } from "@inertiajs/react";
+import { Head, Link, router } from "@inertiajs/react";
 import React, { useEffect, useState } from "react";
 import ContentList from "../../Components/Course/ContentList";
 import CourseRating from "../../Components/Course/CourseRating";
@@ -7,24 +7,23 @@ import FeaturedReviews from "../../Components/Course/FeaturedReviews";
 import InstructorArea from "../../Components/Course/InstructorArea";
 import Overview from "../../Components/Course/Overview";
 import SingleCourse from "../../Components/SingleCourse";
-
 import VideoPreview from "../../Components/VideoPreview";
 import App from "../../Layouts/App";
 import { __ } from "../../Libs/lang";
 import Breadcrumb from "./Breadcrumb";
-function Show({ course, content, instructor, moreCourse, reviews,can }) {
+function Show({ course, content, instructor, moreCourse, reviews, can }) {
     const { data } = course;
     const [similiarCourses, setSimiliarCourses] = useState([]);
-
     useEffect(() => {
         router.reload({
             only: ["similiarCourses"],
             onSuccess: (data) => {
                 setSimiliarCourses(data.props.similiarCourses.data);
-
             },
         });
     }, []);
+
+
 
     return (
         <>
@@ -81,7 +80,7 @@ function Show({ course, content, instructor, moreCourse, reviews,can }) {
                                         data={data}
                                     />
                                 </div>
-                                {/* Start Course Feature Box  */}
+
                                 <div
                                     className="rbt-course-feature-box rbt-shadow-box details-wrapper mt--30"
                                     id="details"
@@ -125,17 +124,15 @@ function Show({ course, content, instructor, moreCourse, reviews,can }) {
                                         {/* End Feture Box  */}
                                     </div>
                                 </div>
-                                {/* End Course Feature Box  */}
+
                                 <InstructorArea instructor={instructor.data} />
-                                {/* Start Edu Review List  */}
+
                                 <CourseRating
                                     percentage={reviews.percentage}
                                     rating={data.rating}
                                 />
-                                {/* End Edu Review List  */}
-                                {/* featured review */}
+
                                 <FeaturedReviews reviews={reviews.featured} />
-                                {/* end featured review */}
                             </div>
                             <div className="related-course mt--60">
                                 <div className="row g-5 align-items-end mb--40">
