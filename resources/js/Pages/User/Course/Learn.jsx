@@ -9,6 +9,7 @@ import { router } from "@inertiajs/react";
 import InstructorArea from "../../../Components/Course/InstructorArea";
 import { __ } from "../../../Libs/lang";
 import PlayVideo from "./PlayVideo";
+import Popup from "reactjs-popup";
 function Learn({ content, video, course, next, instructor }) {
     const loading = useLoading([]);
 
@@ -44,7 +45,8 @@ function Learn({ content, video, course, next, instructor }) {
                                     <Skeleton height={500} />
                                 ) : (
                                     <>
-                                        <PlayVideo video={video} />
+                                       
+                                        <PlayVideo slug={course.data.slug} next={next} video={video} />
                                     </>
                                 )}
                             </div>

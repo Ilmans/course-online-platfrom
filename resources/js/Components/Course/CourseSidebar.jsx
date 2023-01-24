@@ -4,6 +4,7 @@ import { __ } from "../../Libs/lang";
 import VideoPreview from "../VideoPreview";
 
 function CourseSidebar({ course, can }) {
+    console.log(can);
     const buyOrLearn = () => {
         if (can.learn) {
 

@@ -23,7 +23,7 @@ class CourseController extends Controller
     {
         $course = $this->courseRepository->singleCourse($slug);
         $can = [
-            'learn' => $request->user ? $request->user()->can('learn', $course) : false,
+            'learn' =>  $request->user()->can('learn', $course),
         ];
         $similiarCourses = fn () => $this->courseRepository->similiarCourses($course);
         $content = (app()->make('App\Http\Repositories\VideoRepository')->formatVideosBySection($course->videos));
