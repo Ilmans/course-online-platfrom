@@ -25,8 +25,8 @@ class CourseRepository
     public function popularCourses($row = 6)
     {
        $courses = self::relationForShow(Course::published())
+       ->orderBy('students_count', 'desc')
             ->orderBy('reviews_count', 'desc')
-            ->orderBy('students_count', 'desc')
             ->take($row)->get();
         
         return CoursesResource::collection($courses);

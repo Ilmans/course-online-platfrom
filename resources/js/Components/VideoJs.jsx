@@ -3,7 +3,7 @@ import videojs from 'video.js'
 import 'video.js/dist/video-js.css'
 
 
-function VideoJs({ ontimeUpdate,updateProgress ,...props }) {
+function VideoJs({ ontimeUpdate,updateProgress,onEnded ,...props }) {
     const videoRef = useRef(null);
     const playerRef = useRef(null);
     const { options, onReady, onPause } = props;
@@ -13,6 +13,7 @@ function VideoJs({ ontimeUpdate,updateProgress ,...props }) {
         const player = videojs(videoRef.current, options, () => {
             //  console.log("onPlayerReady", this);
         });
+        player.on('ended', onEnded);
         playerRef.current = player;
         if (onReady) {
             onReady(player);
@@ -32,6 +33,7 @@ function VideoJs({ ontimeUpdate,updateProgress ,...props }) {
                 onPause={(e) => {
                    updateProgress(e.target.currentTime, e.target.duration);
                 }}
+                
                 style={{
                     borderRadius: "10px",
                 }}

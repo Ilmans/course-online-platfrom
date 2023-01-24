@@ -30,9 +30,9 @@ class CourseController extends Controller
        $video = $ordervideo == null ? $course->videos->first() : $course->videos->where('order_num', $ordervideo)->first();
        abort_if($video == null, 404);
        // create progress if not exist , user_id and video_id
-      $request->user()->progresVideos()->firstOrCreate(['video_id' => $video->id ]);
+       $request->user()->progresVideos()->firstOrCreate(['video_id' => $video->id ]);
        // next video in the same section
-       $next = $course->videos()->where('order_num', '>', $video->order_num)->whereSection($video->section)->first();   
+       $next = $this->videoRepository->nextVideo($content, $video);
        // course data
        $course = app()->make('App\Http\Repositories\CourseRepository')->singleCourse($slug);
        $course = CoursesResource::make($course);

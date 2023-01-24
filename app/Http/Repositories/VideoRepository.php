@@ -40,6 +40,30 @@ class VideoRepository {
         return $section;
 
   }
+
+  public function nextVideo($content, $video) 
+  {
+        $next = null;
+      // check in the content first, if last video in the section, check the next section
+        foreach($content as $key => $value){
+            if($value['section'] == $video->section){
+                $videos = $value['videos'];
+                foreach($videos as $k => $v){
+                    if($v->id == $video->id){
+                        if(isset($videos[$k+1])){
+                            $next = $videos[$k+1];
+                        }else{
+                            if(isset($content[$key+1])){
+                                $next = $content[$key+1]['videos'][0];
+                            }
+                        }
+                    }
+                }
+            }
+        }
+      
+        return $next;
+  }
   
 }
 ?>

@@ -1,6 +1,6 @@
 import { Head, Link, router } from "@inertiajs/react";
 import React, { useEffect, useState } from "react";
-import ContentList from "../../Components/Course/ContentList";
+import ContentList from "@/Components/Course/ContentList";
 import CourseRating from "../../Components/Course/CourseRating";
 import CourseSidebar from "../../Components/Course/CourseSidebar";
 import FeaturedReviews from "../../Components/Course/FeaturedReviews";

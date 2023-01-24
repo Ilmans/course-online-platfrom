@@ -1,14 +1,14 @@
 import { Link, usePage } from '@inertiajs/react'
 import React, { useState } from 'react';
-import Categories from '../Components/Header/Categories';
-import DropdownSearch from '../Components/Header/DropdownSearch';
-import HeaderTop from '../Components/Header/HeaderTop';
-import MobileCategory from '../Components/Header/MobileCategory';
-import MobileMenu from '../Components/Header/MobileMenu';
-import Nav from '../Components/Header/Nav';
-import UserNavMenu from '../Components/Header/UserNavMenu';
-import Logo from '../Components/Logo';
-import SearchDropdown from '../Components/SearchDropdown';
+import Categories from '@/Components/Header/Categories';
+import DropdownSearch from '@/Components/Header/DropdownSearch';
+import HeaderTop from '@/Components/Header/HeaderTop';
+import MobileCategory from '@/Components/Header/MobileCategory';
+import MobileMenu from '@/Components/Header/MobileMenu';
+import Nav from '@/Components/Header/Nav';
+import UserNavMenu from '@/Components/Header/UserNavMenu';
+import Logo from '@/Components/Logo';
+import SearchDropdown from '@/Components/SearchDropdown';
 
 const Header = () => {
     const {categoriesHeader} = usePage().props;
