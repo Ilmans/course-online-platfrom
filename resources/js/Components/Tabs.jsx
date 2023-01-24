@@ -10,7 +10,9 @@ function Tabs({ children, activeTab = 0 }) {
     return (
         <>
             <div class="col-lg-10 offset-lg-1">
+                
                 <div class="advance-tab-button">
+                    
                     <ul
                         class="nav nav-tabs tab-button-style-2"
                         id="myTab-4"
@@ -41,8 +43,8 @@ function Tabs({ children, activeTab = 0 }) {
                     </ul>
                 </div>
             </div>
-            <div class="col-lg-10 offset-lg-1">
-                <div class="tab-content advance-tab-content-style-2">
+            <div class="col-lg-12 ">
+                <div class="tab-content ">
                     {children.map((child, index) => (
                         <div
                             class={`tab-pane fade ${

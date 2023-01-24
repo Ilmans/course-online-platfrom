@@ -12,7 +12,7 @@ function useLoading({data = []}) {
       setTimeout(() => {
         setLoading(false)
       }
-      , 300)
+      , 500)
     }
 
   }, [data])

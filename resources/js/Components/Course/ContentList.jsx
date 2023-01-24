@@ -9,7 +9,7 @@ function ContentList({
     courseSlug = null,
 }) {
     const [showContent, setShowContent] = useState(activeSection);
-
+console.log(content);
     return (
         <>
             {/* Start Course Content  */}
@@ -108,7 +108,7 @@ function ContentList({
                                                                         }
                                                                     </span>
                                                                 )}
-                                                                {!onlyTitle && (
+                                                                {!onlyTitle ? (
                                                                     <>
                                                                         {video.is_preview ? (
                                                                             <>
@@ -122,6 +122,22 @@ function ContentList({
                                                                                 <i className="feather-lock" />
                                                                             </span>
                                                                         )}
+                                                                    </>
+                                                                ) : (
+                                                                    <>
+                                                                        {/* icon checklist */}
+                                                                    {video.progress.length != 0 && video.progress[0].completed && (
+                                                                         <span className="text-success">
+                                                                                <i
+                                                                                    className="feather-check-circle"
+                                                                                    style={{
+                                                                                        fontSize:
+                                                                                            "20px",
+                                                                                    }}
+                                                                                />
+                                                                            </span>
+                                                                    )}
+                                                                       
                                                                     </>
                                                                 )}
                                                             </div>

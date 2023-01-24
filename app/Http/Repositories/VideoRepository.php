@@ -7,9 +7,15 @@ class VideoRepository {
 
 
 
+    public function getVideosByCourse($course){
+        return $course->videos()->with(['progress' => function($q){
+            $q->where('user_id', auth()->user()->id)->first();
+        }])->get();
+    }
+
+
   public function formatVideosBySection($videos){
         $section = [];
-
         foreach($videos as $video){
                 if(!in_array($video->section, array_column($section, 'section'))){
                     $section[] = [
@@ -31,10 +37,6 @@ class VideoRepository {
             }
             $section[$key]['duration'] = convertSecondsTohuman($section[$key]['duration']);
         }
-
-       
-
-     
         return $section;
 
   }

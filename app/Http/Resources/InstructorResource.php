@@ -24,9 +24,9 @@ class InstructorResource extends JsonResource
             'email' => $this->email,
             'image' => $this->image,
             'rating' => $this->rating,
-            'total_reviews' => $this->reviews->count(),
-            'total_students' => $this->students->count(),
-            'total_courses' => $this->courses->count(),
+            'total_reviews' => $this->reviews_count ?? 0,
+            'total_students' => $this->students_count ?? 0,
+            'total_courses' => $this->courses_count ?? 0,
             'bio' => $this->bio,
             'work_as' => implode(', ', json_decode($this->work_as)),
 
