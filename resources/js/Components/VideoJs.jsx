@@ -3,11 +3,11 @@ import videojs from 'video.js'
 import 'video.js/dist/video-js.css'
 
 
-function VideoJs(props) {
-    const videoRef = useRef(null)
-    const playerRef = useRef(null)
+function VideoJs({ ontimeUpdate,updateProgress ,...props }) {
+    const videoRef = useRef(null);
+    const playerRef = useRef(null);
     const { options, onReady, onPause } = props;
-    const [duration , setDuration] = useState(0);
+    const [duration, setDuration] = useState(0);
 
     useEffect(() => {
         const player = videojs(videoRef.current, options, () => {
@@ -25,29 +25,24 @@ function VideoJs(props) {
         };
     }, [playerRef]);
 
-  
-   const ontimeUpdate = (e) => {
-         // currentTime is in seconds
-    
-    };
-  return (
-      <div ref={playerRef} data-vjs-player>
-          <video
-              onTimeUpdate={ontimeUpdate}
-              onPause={(e) => {
-                  console.log("onPause", e);
-              }}
-              style={{
-                  borderRadius: "10px",
-              }}
-              ref={videoRef}
-              className="video-js vjs-big-play-centered"
-          />
-          <div>
+    return (
+        <div ref={playerRef} data-vjs-player>
+            <video
+                onTimeUpdate={ontimeUpdate}
+                onPause={(e) => {
+                   updateProgress(e.target.currentTime, e.target.duration);
+                }}
+                style={{
+                    borderRadius: "10px",
+                }}
+                ref={videoRef}
+                className="video-js vjs-big-play-centered"
+            />
+            <div>
                 <p>Duration: {duration}</p>
-          </div>
-      </div>
-  );
+            </div>
+        </div>
+    );
 }
 
 export default VideoJs

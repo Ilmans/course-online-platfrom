@@ -87,7 +87,7 @@ console.log(content);
                                                                 }}
                                                             >
                                                                 <i
-                                                                    className="feather-play-circle"
+                                                                    className={`${!onlyTitle ? "feather-play-circle" : video.progress.length > 0 && video.progress[0].progress ? "feather-check-square " : "feather-square" }`}
                                                                     style={{
                                                                         fontSize:
                                                                             "20px",
@@ -108,7 +108,7 @@ console.log(content);
                                                                         }
                                                                     </span>
                                                                 )}
-                                                                {!onlyTitle ? (
+                                                                {!onlyTitle && (
                                                                     <>
                                                                         {video.is_preview ? (
                                                                             <>
@@ -123,23 +123,7 @@ console.log(content);
                                                                             </span>
                                                                         )}
                                                                     </>
-                                                                ) : (
-                                                                    <>
-                                                                        {/* icon checklist */}
-                                                                    {video.progress.length != 0 && video.progress[0].completed && (
-                                                                         <span className="text-success">
-                                                                                <i
-                                                                                    className="feather-check-circle"
-                                                                                    style={{
-                                                                                        fontSize:
-                                                                                            "20px",
-                                                                                    }}
-                                                                                />
-                                                                            </span>
-                                                                    )}
-                                                                       
-                                                                    </>
-                                                                )}
+                                                                ) }
                                                             </div>
                                                         </Link>
                                                     )

@@ -25,7 +25,6 @@ class CourseController extends Controller
         $can = [
             'learn' => $request->user ? $request->user()->can('learn', $course) : false,
         ];
-    
         $similiarCourses = fn () => $this->courseRepository->similiarCourses($course);
         $content = (app()->make('App\Http\Repositories\VideoRepository')->formatVideosBySection($course->videos));
         $instructor = InstructorResource::make($course->instructor);
@@ -45,7 +44,6 @@ class CourseController extends Controller
 
     public function search(Request $request,CourseCategoryRepository $courseCategoryRepository) : \Inertia\Response
     {
-      
         $filteredCourses = $this->courseRepository->filterCourses($request,Course::query());
         $categories = fn() => $courseCategoryRepository->getCategoriesByCourses($request);
         $subcategorie = $request->category ? fn() => $courseCategoryRepository->getSubCategoriesByCourses($request) : [];

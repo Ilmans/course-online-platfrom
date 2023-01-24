@@ -1,7 +1,8 @@
-import React from "react";
+import axios from "axios";
+import React, { useState } from "react";
 import VideoJs from "../../../Components/VideoJs";
 
-function PlayVideo(video) {
+function PlayVideo({ video }) {
     const videoJsOptions = {
         playing: false,
         controls: true,
@@ -20,9 +21,37 @@ function PlayVideo(video) {
         width: "100%",
         height: "100%",
     };
+    // const [duration, setDuration] = useState(null);
+
+    const updateProgress = async (currentTime, totalTime) => {
+      console.log(currentTime, totalTime);
+        const update = await axios.post(route("progress.update", video.id), {
+            currenttime: currentTime,
+            totaltime: totalTime,
+        });
+        try {
+          console.log(update.data);
+        } catch (error) {
+          console.log(error);
+        }
+    };
+    const ontimeUpdate = (e) => {
+        let currentime = e.target.currentTime;
+        let totaltime = e.target.duration;
+        // axios each 30 seconds
+        if (currentime.toFixed(0) % 30 === 0) {
+            updateProgress(currentime, totaltime);
+            return;
+        }
+    };
+
     return (
         <>
-            <VideoJs options={videoJsOptions} />
+            <VideoJs
+                ontimeUpdate={ontimeUpdate}
+                updateProgress={updateProgress}
+                options={videoJsOptions}
+            />
         </>
     );
 }

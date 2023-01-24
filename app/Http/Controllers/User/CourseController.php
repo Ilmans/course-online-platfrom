@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Repositories\VideoRepository;
 use App\Http\Resources\CoursesResource;
 use App\Models\Course;
-use App\Models\ProgresVideos;
 use Illuminate\Http\Request;
 
 class CourseController extends Controller
@@ -18,9 +17,10 @@ class CourseController extends Controller
     {
         $this->videoRepository = $videoRepository;
     }
-    public function learn($slug, $ordervideo = null)
+    public function learn(Request $request,$slug, $ordervideo = null)
     {
 
+       
         $course = Course::with(['videos' => function($q){
             $q->orderBy('order_num', 'asc');
         } ])->with('instructor')->where('slug', $slug)->firstOrFail();
@@ -30,16 +30,14 @@ class CourseController extends Controller
        $video = $ordervideo == null ? $course->videos->first() : $course->videos->where('order_num', $ordervideo)->first();
        abort_if($video == null, 404);
        // create progress if not exist , user_id and video_id
-       auth()->user()->progresVideos()->firstOrCreate(['video_id' => $video->id ],['course_id' => $course->id]);
+      $request->user()->progresVideos()->firstOrCreate(['video_id' => $video->id ]);
        // next video in the same section
        $next = $course->videos()->where('order_num', '>', $video->order_num)->whereSection($video->section)->first();   
        // course data
        $course = app()->make('App\Http\Repositories\CourseRepository')->singleCourse($slug);
        $course = CoursesResource::make($course);
-
        $instructor = $course->instructor;
-   
-        
+
         return inertia('User/Course/Learn',compact('course','content','video','next','instructor'));
     }
 }
