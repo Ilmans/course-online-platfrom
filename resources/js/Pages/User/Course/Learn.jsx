@@ -3,27 +3,17 @@ import App from "@/Layouts/App";
 import ContentList from "@/Components/Course/ContentList";
 import VideoJs from "../../../Components/VideoJs";
 import Tabs from "../../../Components/Tabs";
-
-function Learn({ content, video, course }) {
-    const videoJsOptions = {
-        playing: false,
-        controls: true,
-        responsive: true,
-        fluid: true,
-
-        autoplay: true,
-        sources: [
-            {
-                src: "/videos/test.mp4",
-                type: "video/mp4",
-            },
-        ],
-        poster: "https://buildwithangga.com/themes/front/images/landing-page/hero/belajar-design-code-untuk-bangun-karir-impian-buildwith-angga.webp",
-        preload: "auto",
-        width: "100%",
-        height: "100%",
-    };
-    const [key, setkey] = useState("home");
+import Skeleton from "react-loading-skeleton";
+import useLoading from "@/Hooks/useLoading";
+import AbsoluteLoad from "../../../Components/AbsoluteLoad";
+import { router } from "@inertiajs/react";
+import InstructorArea from "../../../Components/Course/InstructorArea";
+import { __ } from "../../../Libs/lang";
+import PlayVideo from "./PlayVideo";
+function Learn({ content, video, course, next, instructor }) {
+ 
+    const loading = useLoading([]);
+    console.log(course);
 
     return (
         <div className="rbt-style-guide-area ">
@@ -31,6 +21,7 @@ function Learn({ content, video, course }) {
                 <div className="col-lg-3">
                     <div className="rbt-default-sidebar sticky-top rbt-shadow-box2 ">
                         <div className="inner">
+                            {loading && <AbsoluteLoad />}
                             <ContentList
                                 content={content}
                                 onlyTitle={true}
@@ -50,9 +41,15 @@ function Learn({ content, video, course }) {
                         id="colorPalette"
                         className="rbt-elements-area bg-color-white rbt-shadow-box mb--60"
                     >
-                        <div className="wrapper">
+                        <div className="">
                             <div className="row g-5 ">
-                                <VideoJs options={videoJsOptions} />
+                                {loading ? (
+                                    <Skeleton height={500} />
+                                ) : (
+                                    <>
+                                     <PlayVideo video={video} />
+                                    </>
+                                )}
                             </div>
                             <div className="row g-5 mt-2">
                                 <div className="col-7 ">
@@ -60,23 +57,96 @@ function Learn({ content, video, course }) {
                                 </div>
                                 <div className="col-3 offset-2">
                                     <button
+                                        onClick={() => {
+                                            router.visit(
+                                                route("course.learn", [
+                                                    course.slug,
+                                                    next.order_num,
+                                                ])
+                                            );
+                                        }}
                                         type="submit"
                                         className="rbt-btn btn-md hover-icon-reverse   w-100"
                                     >
                                         <span className="icon-reverse-wrapper">
                                             <span className="btn-text">
-                                               Video Selanjutnya
+                                                {__("Vieo Selanjutnya")}
                                             </span>
                                             <span className="btn-icon">
                                                 <i className="feather-arrow-right" />
                                             </span>
-                                          
                                         </span>
                                     </button>
                                 </div>
                             </div>
                             <div class="row g-5 mt-5">
-                                <Tabs activeTab={"descriptionvideo"}>
+                                <Tabs activeTab={"aboutcourse"}>
+                                    <Tabs.Tab
+                                        title="Tentang Kursus"
+                                        id="aboutcourse"
+                                    >
+                                        <div>
+                                            <div className="row ">
+                                                <h2 className="title">
+                                                    {__("Tentang Kursus Ini")}
+                                                </h2>
+                                                <p className="mt-4 subtitle">
+                                                    {course.data.about}
+                                                </p>
+                                            </div>
+                                            <hr className="mt-5" />
+                                            <div className="row align-items-center py-4" >
+                                                <div className="col-4">
+                                                    <p>Menurut Angka : </p>
+                                                </div>
+                                                <div className="col-6">
+                                                    <p>
+                                                        <i className="feather-activity" />{" "}
+                                                        Tingkat Keahlian :{" "}
+                                                        {course.data.level}
+                                                    </p>
+                                                    <p>
+                                                        <i className="feather-users" />{" "}
+                                                        Peserta :{" "}
+                                                        {
+                                                            course.data.summary
+                                                                .total_students
+                                                        }{" "}
+                                                        Peserta
+                                                    </p>
+                                                    {/* language */}
+                                                    <p>
+                                                        <i className="feather-globe" />{" "}
+                                                        Bahasa :{" "}
+                                                        {course.data.language}
+                                                    </p>
+                                                    {/* duration */}
+                                                    <p>
+                                                        <i className="feather-clock" />{" "}
+                                                        Durasi :{" "}
+                                                        {
+                                                            course.data.summary
+                                                                .total_duration
+                                                        }
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                            <div className="row py-4">
+                                                <div className="col-4">
+                                                   <p>Deskripsi</p>
+                                                </div>
+                                                <div className="col-6">
+                                                    <div
+                                                        dangerouslySetInnerHTML={{
+                                                            __html: course.data
+                                                                .details,
+                                                        }}
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </Tabs.Tab>
                                     <Tabs.Tab
                                         title="Deskripsi Video"
                                         id="descriptionvideo"
@@ -84,7 +154,10 @@ function Learn({ content, video, course }) {
                                         <p>{video.description}</p>
                                     </Tabs.Tab>
                                     <Tabs.Tab title="Instructor" id="tes">
-                                        2
+                                        <InstructorArea
+                                            instructor={instructor}
+                                            withSummary={false}
+                                        />
                                     </Tabs.Tab>
                                 </Tabs>
                             </div>

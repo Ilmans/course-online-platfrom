@@ -1,5 +1,6 @@
 import { Link, router, usePage } from "@inertiajs/react";
 import React, { useEffect, useState } from "react";
+import AbsoluteLoad from "../AbsoluteLoad";
 import FilterSection from "../FilterSection";
 import FilterByLevels from "./FilterByLevels";
 import FilterByPrices from "./FilterByPrices";
@@ -67,31 +68,7 @@ function FilterCourse({
     return (
         <aside className="rbt-sidebar-widget-wrapper">
             {loading && (
-                <div
-                    style={{
-                        position: "absolute",
-                        display: "flex",
-                        top: "0",
-                        left: "0",
-                        width: "100%",
-                        height: "100%",
-                        zIndex: "999",
-                        backgroundColor: "rgba(0,0,0,0.2)",
-                    }}
-                >
-                    <i
-                        className="spinner-border"
-                        style={{
-                            position: "absolute",
-                            top: "20%",
-                            left: "20%",
-                            color: "#fff",
-                            fontWeight: "50px",
-                            width: "15rem",
-                            height: "15rem",
-                        }}
-                    />
-                </div>
+               <AbsoluteLoad />
             )}
             <div className="rbt-single-widget rbt-widget-search ">
                 <div className="inner">

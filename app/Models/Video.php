@@ -27,6 +27,13 @@ class Video extends Model
         return $this->belongsTo(Course::class);
     }
 
+    public function progress ()
+    {
+        return $this->hasMany(ProgresVideos::class);
+    }
+
+    
+
 
   
 }

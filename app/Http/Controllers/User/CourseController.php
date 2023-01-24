@@ -3,11 +3,21 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Http\Repositories\VideoRepository;
+use App\Http\Resources\CoursesResource;
 use App\Models\Course;
-use Illuminate\Support\Facades\Auth;
+use App\Models\ProgresVideos;
+use Illuminate\Http\Request;
 
 class CourseController extends Controller
 {
+
+    protected $videoRepository;
+
+    public function __construct(VideoRepository $videoRepository)
+    {
+        $this->videoRepository = $videoRepository;
+    }
     public function learn($slug, $ordervideo = null)
     {
 
@@ -15,14 +25,21 @@ class CourseController extends Controller
             $q->orderBy('order_num', 'asc');
         } ])->with('instructor')->where('slug', $slug)->firstOrFail();
        $this->authorize('learn', $course);
-       $course = app()->make('App\Http\Repositories\CourseRepository')->singleCourse($slug);
-       $content = (app()->make('App\Http\Repositories\VideoRepository')->formatVideosBySection($course->videos));
+       // course content
+       $content = $this->videoRepository->formatVideosBySection($this->videoRepository->getVideosByCourse($course));
        $video = $ordervideo == null ? $course->videos->first() : $course->videos->where('order_num', $ordervideo)->first();
        abort_if($video == null, 404);
+       // create progress if not exist , user_id and video_id
+       auth()->user()->progresVideos()->firstOrCreate(['video_id' => $video->id ],['course_id' => $course->id]);
+       // next video in the same section
+       $next = $course->videos()->where('order_num', '>', $video->order_num)->whereSection($video->section)->first();   
+       // course data
+       $course = app()->make('App\Http\Repositories\CourseRepository')->singleCourse($slug);
+       $course = CoursesResource::make($course);
 
-       $next = $course->videos()->where('order_num', '>', $video->order_num)->first();     
-     
+       $instructor = $course->instructor;
+   
         
-        return inertia('User/Course/Learn',compact('course','content','video'));
+        return inertia('User/Course/Learn',compact('course','content','video','next','instructor'));
     }
 }

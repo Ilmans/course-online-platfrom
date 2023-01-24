@@ -66,7 +66,11 @@ class User extends Authenticatable
         {
             return $this->morphMany(Review::class, 'reviewable');
         }
-    
+    // relation to progress video
+    public function progresVideos()
+    {
+        return $this->hasMany(ProgresVideos::class);
+    }
 
 
     public function getRatingAttribute()
