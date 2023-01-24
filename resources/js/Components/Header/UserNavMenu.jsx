@@ -1,18 +1,18 @@
 import React from 'react'
 
-function UserNavMenu() {
+function UserNavMenu({user}) {
   return (
       <div className="rbt-user-menu-list-wrapper">
           <div className="inner">
               <div className="rbt-admin-profile">
                   <div className="admin-thumbnail">
                       <img
-                          src="assets/images/team/avatar.jpg"
+                          src={user.image}
                           alt="User Images"
                       />
                   </div>
                   <div className="admin-info">
-                      <span className="name">Nipa Bali</span>
+                      <span className="name">{user.name}</span>
                       <a
                           className="rbt-btn-link color-primary"
                           href="profile.html"
@@ -28,12 +28,7 @@ function UserNavMenu() {
                           <span>My Dashboard</span>
                       </a>
                   </li>
-                  <li>
-                      <a href="#">
-                          <i className="feather-bookmark" />
-                          <span>Bookmark</span>
-                      </a>
-                  </li>
+                 
                   <li>
                       <a href="instructor-enrolled-courses.html">
                           <i className="feather-shopping-bag" />
@@ -46,30 +41,14 @@ function UserNavMenu() {
                           <span>Wishlist</span>
                       </a>
                   </li>
-                  <li>
-                      <a href="instructor-reviews.html">
-                          <i className="feather-star" />
-                          <span>Reviews</span>
-                      </a>
-                  </li>
-                  <li>
-                      <a href="instructor-my-quiz-attempts.html">
-                          <i className="feather-list" />
-                          <span>My Quiz Attempts</span>
-                      </a>
-                  </li>
+                
                   <li>
                       <a href="instructor-order-history.html">
                           <i className="feather-clock" />
                           <span>Order History</span>
                       </a>
                   </li>
-                  <li>
-                      <a href="instructor-quiz-attempts.html">
-                          <i className="feather-message-square" />
-                          <span>Question &amp; Answer</span>
-                      </a>
-                  </li>
+               
               </ul>
               <hr className="mt--10 mb--10" />
               <ul className="user-list-wrapper">
