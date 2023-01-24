@@ -9,7 +9,7 @@ class VideoRepository {
 
     public function getVideosByCourse($course){
         return $course->videos()->with(['progress' => function($q){
-            $q->where('user_id', auth()->user()->id)->first();
+            $q->where('user_id', auth()->user()->id);
         }])->get();
     }
 

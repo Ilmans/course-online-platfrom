@@ -69,7 +69,7 @@ class User extends Authenticatable
     // relation to progress video
     public function progresVideos()
     {
-        return $this->hasMany(ProgresVideos::class);
+        return $this->hasMany(ProgresVideos::class , 'user_id');
     }
 
 

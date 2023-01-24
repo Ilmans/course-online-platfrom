@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import App from "@/Layouts/App";
 import ContentList from "@/Components/Course/ContentList";
-import VideoJs from "../../../Components/VideoJs";
 import Tabs from "../../../Components/Tabs";
 import Skeleton from "react-loading-skeleton";
 import useLoading from "@/Hooks/useLoading";
@@ -11,9 +10,7 @@ import InstructorArea from "../../../Components/Course/InstructorArea";
 import { __ } from "../../../Libs/lang";
 import PlayVideo from "./PlayVideo";
 function Learn({ content, video, course, next, instructor }) {
- 
     const loading = useLoading([]);
-    console.log(course);
 
     return (
         <div className="rbt-style-guide-area ">
@@ -25,7 +22,7 @@ function Learn({ content, video, course, next, instructor }) {
                             <ContentList
                                 content={content}
                                 onlyTitle={true}
-                                courseSlug={course.slug}
+                                courseSlug={course.data.slug}
                                 activeSection={
                                     content.find(
                                         (item) => item.section == video.section
@@ -47,7 +44,7 @@ function Learn({ content, video, course, next, instructor }) {
                                     <Skeleton height={500} />
                                 ) : (
                                     <>
-                                     <PlayVideo video={video} />
+                                        <PlayVideo video={video} />
                                     </>
                                 )}
                             </div>
@@ -60,7 +57,7 @@ function Learn({ content, video, course, next, instructor }) {
                                         onClick={() => {
                                             router.visit(
                                                 route("course.learn", [
-                                                    course.slug,
+                                                    course.data.slug,
                                                     next.order_num,
                                                 ])
                                             );
@@ -70,7 +67,7 @@ function Learn({ content, video, course, next, instructor }) {
                                     >
                                         <span className="icon-reverse-wrapper">
                                             <span className="btn-text">
-                                                {__("Vieo Selanjutnya")}
+                                                {__("Video Selanjutnya")}
                                             </span>
                                             <span className="btn-icon">
                                                 <i className="feather-arrow-right" />
@@ -95,7 +92,7 @@ function Learn({ content, video, course, next, instructor }) {
                                                 </p>
                                             </div>
                                             <hr className="mt-5" />
-                                            <div className="row align-items-center py-4" >
+                                            <div className="row align-items-center py-4">
                                                 <div className="col-4">
                                                     <p>Menurut Angka : </p>
                                                 </div>
@@ -134,7 +131,7 @@ function Learn({ content, video, course, next, instructor }) {
                                             <hr />
                                             <div className="row py-4">
                                                 <div className="col-4">
-                                                   <p>Deskripsi</p>
+                                                    <p>Deskripsi</p>
                                                 </div>
                                                 <div className="col-6">
                                                     <div
