@@ -1,5 +1,6 @@
 import "./bootstrap";
-import "../css/app.css";
+// import "../css/app.css";
+// import "../scss/style.scss";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min";
 import "react-loading-skeleton/dist/skeleton.css";

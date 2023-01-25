@@ -23,7 +23,7 @@ function Home({courses}) {
                   height={600}
               />
           ) : (
-              <div className="rbt-banner-area rbt-banner-1 variation-2  bannerr height-250 ">
+              <div className="rbt-banner-area rbt-banner-1 variation-2  bannerr height-650 ">
                   <div className="container">
                       <div className="row justify-content-between align-items-center">
                           <div className="col-lg-8">
@@ -62,12 +62,12 @@ function Home({courses}) {
                               <span className="subtitle bg-pink-opacity">
                                   {__("Kursus Terlaris")}
                               </span>
-                              <h2 className="title text-xl">
+                              <h4 className="title text-xl">
                                   {__(
                                       "Tingkatkan kemampuan anda dengan mengikuti kursus yang banyak di pelajari oleh orang lain "
                                   )}
                                   <span className="color-primary"></span>
-                              </h2>
+                              </h4>
                           </div>
                       </div>
                       <div className="col-lg-6 col-md-6 col-12">

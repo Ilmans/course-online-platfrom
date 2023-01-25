@@ -50,7 +50,7 @@ function VideoPreview({ data }) {
                         </button>
                         <div className="header"></div>
                         <div className="content">
-                            <Videojs options={videoJsOptions} />
+                            <Videojs onEnded={()=>{}} ontimeUpdate={(()=> {})} options={videoJsOptions} />
                         </div>
                     </div>
                 )}

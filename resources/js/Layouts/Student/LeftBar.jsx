@@ -1,0 +1,89 @@
+import { Link, usePage } from "@inertiajs/react";
+import React from "react";
+import { __ } from "../../Libs/lang";
+
+function LeftBar() {
+    const { user } = usePage().props;
+    return (
+        <div className="col-lg-3">
+            {/* Start Dashboard Sidebar  */}
+            <div className="rbt-default-sidebar sticky-top rbt-shadow-box rbt-gradient-border">
+                <div className="inner">
+                    <div className="content-item-content">
+                        <div className="rbt-default-sidebar-wrapper">
+                            <div className="section-title mb--20">
+                                <h6 className="rbt-title-style-2">
+                                    Welcome, {user.name}
+                                </h6>
+                            </div>
+                            <nav className="mainmenu-nav">
+                                <ul className="dashboard-mainmenu rbt-default-sidebar-list">
+                                    <li>
+                                        <Link
+                                            className={`${
+                                                route().current() ==
+                                                "student.courses"
+                                                    ? "active"
+                                                    : ""
+                                            }`}
+                                            href={route("student.courses")}
+                                        >
+                                            <i className="feather-book-open" />
+                                            <span>{__("Daftar Kursus")}</span>
+                                        </Link>
+                                    </li>
+                                    <li>
+                                        <a href="student-wishlist.html">
+                                            <i className="feather-bookmark" />
+                                            <span>Wishlist</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="student-reviews.html">
+                                            <i className="feather-star" />
+                                            <span>Reviews</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="student-my-quiz-attempts.html">
+                                            <i className="feather-help-circle" />
+                                            <span>My Quiz Attempts</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="student-order-history.html">
+                                            <i className="feather-shopping-bag" />
+                                            <span>Order History</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </nav>
+                            <div className="section-title mt--40 mb--20">
+                                <h6 className="rbt-title-style-2">User</h6>
+                            </div>
+                            <nav className="mainmenu-nav">
+                                <ul className="dashboard-mainmenu rbt-default-sidebar-list">
+                                    <li>
+                                        <a href="student-settings.html">
+                                            <i className="feather-settings" />
+                                            <span>Settings</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="index.html">
+                                            <i className="feather-log-out" />
+                                            <span>Logout</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {/* End Dashboard Sidebar  */}
+        </div>
+    );
+}
+
+export default LeftBar;
