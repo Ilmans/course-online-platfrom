@@ -39,7 +39,7 @@ function SingleCourse({course,responsive,...props}) {
                       <div className="rbt-bookmark-btn">
                           <Link
                               className="rbt-round-btn a"
-                              style={{ transform: "scale(1.8)" }}
+                             
                               title="Bookmark"
                               href="#"
                           >

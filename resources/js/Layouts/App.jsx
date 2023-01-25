@@ -1,5 +1,5 @@
 import React, { Children } from 'react'
-
+import "../../scss/style.scss";
 import Header from './Header'
 import Footer from './Footer'
 function App({ footer = true, children }) {

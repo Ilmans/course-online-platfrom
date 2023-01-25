@@ -43,6 +43,8 @@ class HandleInertiaRequests extends Middleware
        // dd(app()->getLocale());
 
         $popularCourses = fn () => Cache::rememberForever('popularCoursesGlobal',fn () => app(CourseRepository::class)->popularCourses(4));
+        // get user in session
+        
         return array_merge(parent::share($request), [
              'ziggy' => function () use ($request) {
                 return array_merge((new Ziggy())->toArray(), [
@@ -50,7 +52,7 @@ class HandleInertiaRequests extends Middleware
                 ]);
             },
             'flash' => fn () => $request->session()->get('flash'),
-            'user' => fn () => $request->user() ? $request->user()->only('id', 'name','username', 'email', 'image', 'role') : null,
+            'user' => fn () => $request->user() ? $request->user()->only('id', 'name','username', 'email', 'image', 'role','cover') : null,
             'categoriesHeader' => Cache::rememberForever('categories', fn () => Category::category()->with(['children'])->get()),
             'subcategoriesHeader' => Cache::rememberForever('subcategories', fn () => Category::subCategory()->get()),
             'language' => fn () => translations(base_path('lang/' . app()->getLocale() . '.json')),

@@ -9,15 +9,13 @@ import { router } from "@inertiajs/react";
 import InstructorArea from "../../../Components/Course/InstructorArea";
 import { __ } from "../../../Libs/lang";
 import PlayVideo from "./PlayVideo";
-import Popup from "reactjs-popup";
 function Learn({ content, video, course, next, instructor }) {
     const loading = useLoading([]);
-
     return (
         <div className="rbt-style-guide-area ">
             <div className="row ">
                 <div className="col-lg-3">
-                    <div className="rbt-default-sidebar sticky-top rbt-shadow-box2 ">
+                    <div className="rbt-default-sidebar2 sticky-top rbt-shadow-box2 ">
                         <div className="inner">
                             {loading && <AbsoluteLoad />}
                             <ContentList
@@ -45,14 +43,17 @@ function Learn({ content, video, course, next, instructor }) {
                                     <Skeleton height={500} />
                                 ) : (
                                     <>
-                                       
-                                        <PlayVideo slug={course.data.slug} next={next} video={video} />
+                                        <PlayVideo
+                                            slug={course.data.slug}
+                                            next={next}
+                                            video={video}
+                                        />
                                     </>
                                 )}
                             </div>
                             <div className="row g-5 mt-2">
                                 <div className="col-7 ">
-                                    <h1>{video.title}</h1>
+                                    <h4>{video.title}</h4>
                                 </div>
                                 <div className="col-3 offset-2">
                                     <button
@@ -86,9 +87,9 @@ function Learn({ content, video, course, next, instructor }) {
                                     >
                                         <div>
                                             <div className="row ">
-                                                <h2 className="title">
+                                                <h4 className="title">
                                                     {__("Tentang Kursus Ini")}
-                                                </h2>
+                                                </h4>
                                                 <p className="mt-4 subtitle">
                                                     {course.data.about}
                                                 </p>
@@ -144,6 +145,14 @@ function Learn({ content, video, course, next, instructor }) {
                                                     />
                                                 </div>
                                             </div>
+                                            <div className="row py-4">
+                                                <div className="col-12">
+                                                    <InstructorArea
+                                                        instructor={instructor}
+                                                        withSummary={false}
+                                                    />
+                                                </div>
+                                            </div>
                                         </div>
                                     </Tabs.Tab>
                                     <Tabs.Tab
@@ -152,12 +161,7 @@ function Learn({ content, video, course, next, instructor }) {
                                     >
                                         <p>{video.description}</p>
                                     </Tabs.Tab>
-                                    <Tabs.Tab title="Instructor" id="tes">
-                                        <InstructorArea
-                                            instructor={instructor}
-                                            withSummary={false}
-                                        />
-                                    </Tabs.Tab>
+                              
                                 </Tabs>
                             </div>
                         </div>

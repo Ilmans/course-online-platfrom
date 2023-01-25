@@ -284,7 +284,7 @@ const Header = () => {
                             </div>
                         </div>
                     </div>
-                    >
+                    
                 </div>
                 <MobileCategory
                     show={showMobileCategory}

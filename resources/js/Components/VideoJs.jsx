@@ -40,9 +40,7 @@ function VideoJs({ ontimeUpdate,updateProgress,onEnded ,...props }) {
                 ref={videoRef}
                 className="video-js vjs-big-play-centered"
             />
-            <div>
-                <p>Duration: {duration}</p>
-            </div>
+          
         </div>
     );
 }

@@ -57,6 +57,11 @@ class User extends Authenticatable
         return $this->hasMany(Course::class);
     }
 
+    public function enrolledCourses()
+    {
+        return $this->belongsToMany(Course::class, 'enrollments')->withPivot(['progress','is_completed','created_at']);
+    }
+
   public function students()
     {
         return $this->belongsToMany(User::class, 'enrollments');

@@ -29,7 +29,14 @@ function InstructorArea({ instructor, withSummary = true }) {
                                         href="author.html"
                                     >
                                         {/* to capital */}
-                                        {(instructor.name || instructor.first_name + " " + instructor.last_name).replace(/\b\w/g, l => l.toUpperCase())}
+                                        {(
+                                            instructor.name ||
+                                            instructor.first_name +
+                                                " " +
+                                                instructor.last_name
+                                        ).replace(/\b\w/g, (l) =>
+                                            l.toUpperCase()
+                                        )}
                                     </a>
                                 </h5>
                                 <span className="b3 subtitle">
@@ -64,7 +71,10 @@ function InstructorArea({ instructor, withSummary = true }) {
                                 </p>
                                 <ul className="a social-icon social-default icon-naked justify-content-start">
                                     <li>
-                                        <a className='a' href="https://www.facebook.com/">
+                                        <a
+                                            className="a"
+                                            href="https://www.facebook.com/"
+                                        >
                                             <i className="feather-facebook" />
                                         </a>
                                     </li>
@@ -90,6 +100,8 @@ function InstructorArea({ instructor, withSummary = true }) {
                 </div>
             </div>
             {/* End Intructor Area  */}
+            {/* audantium vel velit et. Mollitia quo aliquid modi qui. Nisi nulla
+            non doloremque porro qui aliquid */}
         </>
     );
 }

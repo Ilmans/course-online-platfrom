@@ -4,51 +4,52 @@ namespace App\Http\Repositories;
 use App\Http\Resources\CoursesResource;
 use App\Models\Course;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Facades\DB;
 
 class CourseRepository
 {
-
-    public static function relationForShow($courseQuery)  : Builder
+    public static function relationForShow($courseQuery): Builder
     {
-        return $courseQuery->with(['reviews','discount','instructor','categories','videos',])
+        return $courseQuery
+            ->with(['reviews', 'discount', 'instructor', 'categories'])
             ->withCount(['reviews', 'videos', 'students'])
-            ->withSum('videos', 'duration');      
+            ->withSum('videos', 'duration');
     }
-    public static function relationsForList($courseQuery) : Builder
+    public static function relationsForList($courseQuery): Builder
     {
-        return $courseQuery->with(['reviews','discount','instructor','categories',])
+        return $courseQuery
+            ->with(['reviews', 'discount', 'instructor', 'categories'])
             ->withCount(['reviews', 'videos', 'students'])
             ->withSum('videos', 'duration');
     }
 
     public function popularCourses($row = 6)
     {
-       $courses = self::relationForShow(Course::published())
-       ->orderBy('students_count', 'desc')
+        $courses = self::relationForShow(Course::published())
+            ->orderBy('students_count', 'desc')
             ->orderBy('reviews_count', 'desc')
-            ->take($row)->get();
-        
+            ->take($row)
+            ->get();
         return CoursesResource::collection($courses);
-
     }
 
-    public function similiarCourses($course){
-        // by name
+    public function similiarCourses($course)
+    {
         $arrayTitle = explode(' ', $course->name);
         $courses = self::relationsForList(Course::published())
             ->where('id', '!=', $course->id)
             ->where(function ($q) use ($arrayTitle) {
                 foreach ($arrayTitle as $title) {
-                    $q->where('name', 'like', '%' . $title . '%')
+                    $q
+                        ->where('name', 'like', '%' . $title . '%')
                         ->orWhere('details', 'like', '%' . $title . '%');
                 }
-            })->whereHas('categories', function ($q) use ($course) {
+            })
+            ->whereHas('categories', function ($q) use ($course) {
                 $q->whereIn('category_id', $course->categories->pluck('id'));
-            })->take(4)->get();
-        
-           return CoursesResource::collection($courses);
-           
+            })
+            ->take(4)
+            ->get();
+        return CoursesResource::collection($courses);
     }
 
     public function filterCourses($request, $course = null)
@@ -86,23 +87,26 @@ class CourseRepository
         $query->when($request->prices, function ($q) use ($request) {
             $request->prices == 'Free'
                 ? $q->where('price', 0)
-                :( $request->prices == 'Paid' ? $q->where('price', '>', 0) : '');
+                : ($request->prices == 'Paid'
+                    ? $q->where('price', '>', 0)
+                    : '');
         });
         // filter by level if exist
         $query->when($request->levels, function ($q) use ($request) {
-            if($request->levels == 'All') {
-               return $q;
+            if ($request->levels == 'All') {
+                return $q;
             }
             $q->where('level', $request->levels);
         });
-
         return $query->published();
     }
 
     public function getDataFilters($request)
     {
         return CoursesResource::collection(
-            $this->filterCourses($request)->paginate(12)->withQueryString()
+            $this->filterCourses($request)
+                ->paginate(12)
+                ->withQueryString()
         );
     }
 
@@ -111,25 +115,23 @@ class CourseRepository
         return self::relationForShow(Course::query())
             ->published()
             ->where('slug', $slug)
-            ->firstOrFail();  
+            ->firstOrFail();
     }
 
     // more courses by instructor
     public function moreCoursesByInstructor($course)
     {
-        return CoursesResource::collection(self::relationsForList($course)
-            ->whereUserId($course->user_id)
-            ->where('id', '!=', $course->id)
-            ->published()
-            ->take(4)
-            ->get());
+        return CoursesResource::collection(
+            self::relationsForList($course)
+                ->whereUserId($course->user_id)
+                ->where('id', '!=', $course->id)
+                ->published()
+                ->take(4)
+                ->get()
+        );
     }
 
-   
-
     // content video group by section
-
-
 }
 
 ?>

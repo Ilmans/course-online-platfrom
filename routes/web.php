@@ -6,6 +6,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\setLocale;
 use App\Http\Controllers\User\CourseController as UserCourseController;
 use App\Http\Controllers\User\ProgressVideoController;
+use App\Http\Controllers\User\StudentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -27,6 +28,9 @@ Route::get('/courses/search', [CourseController::class,'search'] )->name('course
 Route::middleware('auth')->group(function () {
     Route::get('/learn/{slug}/{ordervideo?}', [UserCourseController::class ,'learn'] )->name('course.learn');
     Route::post('/update/watched/{video}', [ProgressVideoController::class ,'update'] )->name('progress.update');
+
+    //user
+    Route::get('/my_courses', [StudentController::class,'courses'] )->name('student.courses');
 });
 
 
