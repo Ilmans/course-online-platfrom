@@ -36,10 +36,7 @@ function FeaturedReviews({reviews}) {
                           </div>
                           <div className="content">
                               <p className="description">
-                                  At 29 years old, my favorite compliment is
-                                  being told that I look like my mom. Seeing
-                                  myself in her image, like this daughter up
-                                  top.
+                                    {review.review}
                               </p>
                               {/* <ul className="social-icon social-default transparent-with-border justify-content-start">
                                   <li>

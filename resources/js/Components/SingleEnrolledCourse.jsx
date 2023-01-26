@@ -2,7 +2,8 @@ import React from "react";
 import RatingStar from "@/Components/RatingStar";
 import { Link } from "@inertiajs/react";
 import { __ } from "../Libs/lang";
-function SingleEnrolledCourse({ course, ...props }) {
+import Popup from "reactjs-popup";
+function SingleEnrolledCourse({ course, onReviewClick, ...props }) {
     return (
         <div {...props} className="col-lg-4 col-md-6 col-12">
             <div className="rbt-card variation-01 rbt-hover">
@@ -14,9 +15,16 @@ function SingleEnrolledCourse({ course, ...props }) {
                 <div className="rbt-card-body">
                     <div className="rbt-card-top">
                         <div className="rbt-review">
-                            <div className="rating">
+                            <div
+                                className="rating"
+                                onClick={() => onReviewClick(course)}
+                            >
                                 <RatingStar
-                                    rating={course.reviews_sum_rating}
+                                    rating={
+                                        course.reviews.length > 0
+                                            ? course.reviews[0].rating
+                                            : 0
+                                    }
                                 />
                             </div>
                             <span className="rating-count text-muted">

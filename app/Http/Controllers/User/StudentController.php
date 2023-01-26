@@ -17,7 +17,7 @@ class StudentController extends Controller
     }
     public function courses(Request $request) 
     {
-      
+    
         // get active and completed courses
         $activeCourses = fn() => $this->studentCourseRepository->getEnrolledCourses(auth()->user(), 0);
         $completedCourses =  fn() => $this->studentCourseRepository->getEnrolledCourses(auth()->user(), 1);

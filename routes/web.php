@@ -7,6 +7,7 @@ use App\Http\Controllers\setLocale;
 use App\Http\Controllers\User\CourseController as UserCourseController;
 use App\Http\Controllers\User\ProgressVideoController;
 use App\Http\Controllers\User\StudentController;
+use App\Http\Controllers\User\UserReviewController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -31,6 +32,9 @@ Route::middleware('auth')->group(function () {
 
     //user
     Route::get('/my_courses', [StudentController::class,'courses'] )->name('student.courses');
+
+    // submit review
+    Route::post('/submit/review', [UserReviewController::class,'store'] )->name('review.store');
 });
 
 

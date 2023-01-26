@@ -2,18 +2,20 @@ import { usePage } from "@inertiajs/react";
 import React, { useState } from "react";
 import { Alert, Button } from "react-bootstrap";
 function AlertBootstrap({
-    variant,
+    variant = "danger",
     isShow = false,
     dismissable = true,
     children,
+    ...props
 }) {
     const [show, setShow] = useState(isShow);
 
     return (
         <>
             <Alert
+            {...props}
                 show={show}
-                variant="danger"
+                variant= {variant}
                 dismissible={dismissable}
                 onClose={() => setShow(!show)}
             >
