@@ -3,30 +3,66 @@ import App from "@/Layouts/App";
 import { __ } from "../../../Libs/lang";
 import { Link, router } from "@inertiajs/react";
 import SkeletonCourse from "@/Components/SkeletonCourse";
-import useLoading from "@/Hooks/useLoading";
 import SingleEnrolledCourse from "../../../Components/SingleEnrolledCourse";
 import NoData from "../../../Components/NoData";
 import LeftBar from "../../../Layouts/Student/LeftBar";
+import Popup from "reactjs-popup";
+import FormReview from "./FormReview";
 
 function Courses() {
     const [activeCourses, setActiveCourses] = useState([]);
     const [completedCourses, setCompletedCourses] = useState([]);
-    const loading = useLoading(activeCourses);
+    const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
+    // get data
+    const getData = () => {
+        setLoading(true);
         router.reload({
             only: ["activeCourses", "completedCourses"],
             onSuccess: (results) => {
                 setActiveCourses(results.props.activeCourses);
                 setCompletedCourses(results.props.completedCourses);
+                setLoading(false);
             },
         });
+    };
+    // get data on first render
+    useEffect(() => {
+        getData();
     }, []);
+
+    // popup review
+    const [showPopup, setShowPopup] = useState(false);
+    const [review, setReview] = useState({
+        rating: 0,
+        review: "",
+        course: null,
+        course_id: null,
+    });
+    
+
+    const onReviewClick = (course) => {
+        setReview({
+            rating: course.reviews.length > 0 ? course.reviews[0].rating : 0,
+            review: course.reviews.length > 0 ? course.reviews[0].review : "",
+            course: course.name,
+            course_id: course.id,
+        });
+        setShowPopup(true);
+    };
 
     return (
         <>
             <div>
-                {/* Start Card Style */}
+                {/* popup review */}
+                <FormReview
+                    review={review}
+                    showPopup={showPopup}
+                    setShowPopup={setShowPopup}
+                    getData={getData}
+                    setReview={setReview}
+                />
+                {/* end popup review */}
                 <div className="rbt-dashboard-area mt-4 t rbt-section-overlayping-top rbt-section-gapBottom">
                     <div className="container">
                         <div className="row">
@@ -57,7 +93,7 @@ function Courses() {
                                                         role="tablist"
                                                     >
                                                         <li role="presentation">
-                                                            <a
+                                                            <Link
                                                                 href="#"
                                                                 className="tab-button active"
                                                                 id="profile-tab-4"
@@ -68,12 +104,14 @@ function Courses() {
                                                                 aria-selected="true"
                                                             >
                                                                 <span className="title">
-                                                                  {__('Kursus Aktif')}
+                                                                    {__(
+                                                                        "Kursus Aktif"
+                                                                    )}
                                                                 </span>
-                                                            </a>
+                                                            </Link>
                                                         </li>
                                                         <li role="presentation">
-                                                            <a
+                                                            <Link
                                                                 href="#"
                                                                 className="tab-button"
                                                                 id="contact-tab-4"
@@ -84,9 +122,11 @@ function Courses() {
                                                                 aria-selected="false"
                                                             >
                                                                 <span className="title">
-                                                                    {__('Kursus Selesai')}
+                                                                    {__(
+                                                                        "Kursus Selesai"
+                                                                    )}
                                                                 </span>
-                                                            </a>
+                                                            </Link>
                                                         </li>
                                                     </ul>
                                                 </div>
@@ -116,6 +156,9 @@ function Courses() {
                                                                             i
                                                                         ) => (
                                                                             <SingleEnrolledCourse
+                                                                                onReviewClick={
+                                                                                    onReviewClick
+                                                                                }
                                                                                 course={
                                                                                     course
                                                                                 }
@@ -155,6 +198,9 @@ function Courses() {
                                                                             i
                                                                         ) => (
                                                                             <SingleEnrolledCourse
+                                                                                onReviewClick={
+                                                                                    onReviewClick
+                                                                                }
                                                                                 course={
                                                                                     course
                                                                                 }

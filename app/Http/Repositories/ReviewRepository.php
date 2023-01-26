@@ -26,14 +26,14 @@ class ReviewRepository
 
    public function featuredReviews($model) : array
    {
-      return $model->reviews()->orderBy('rating','desc')->take(5)->get()->map(function ($item){
+      return $model->reviews()->orderBy('rating','desc','review')->take(5)->get()->map(function ($item){
          return [
             'user' => [
                'name' => $item->user->name,
                'image' => $item->user->image,
             ],
             'rating' => $item->rating,
-            'comment' => $item->comment,
+            'review' => $item->review,
           //  'created_at' => $item->created_at->diffForHumans()
          ];
       })->toArray();

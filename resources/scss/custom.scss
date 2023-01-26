@@ -115,3 +115,17 @@
   border-radius: 18px;
   border: 1px solid #cfcece;
 }
+
+
+//  input
+ .invalid-message {
+  color: var(--color-danger);
+  font-size: 12px;
+  margin-top: -50px;
+ }
+.form-group span.focus-border.invalid {
+  background-color: var(--color-danger);
+}
+.form-group span.focus-border.invalid  {
+  background-color: transparent;
+}

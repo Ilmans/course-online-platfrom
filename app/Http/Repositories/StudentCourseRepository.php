@@ -14,9 +14,9 @@ class StudentCourseRepository
             ->enrolledCourses()
             ->select('courses.name', 'courses.user_id')
             ->withCount('videos')
-            ->withSum(['reviews' => function ($q) use ($user) {
-                $q->select('rating')->whereUserId($user->id);
-            }], 'rating')
+            ->with(['reviews' => function ($q) use ($user) {
+                $q->whereUserId($user->id);
+            }])
             ->with([
                 'instructor' => function ($q) {
                     $q->select('id', 'first_name','last_name');
