@@ -68,8 +68,7 @@ function Courses() {
                                                                 aria-selected="true"
                                                             >
                                                                 <span className="title">
-                                                                    Active
-                                                                    Courses
+                                                                  {__('Kursus Aktif')}
                                                                 </span>
                                                             </a>
                                                         </li>
@@ -85,8 +84,7 @@ function Courses() {
                                                                 aria-selected="false"
                                                             >
                                                                 <span className="title">
-                                                                    Completed
-                                                                    Courses
+                                                                    {__('Kursus Selesai')}
                                                                 </span>
                                                             </a>
                                                         </li>
@@ -110,7 +108,7 @@ function Courses() {
                                                                         .data
                                                                         .length ===
                                                                         0 && (
-                                                                        <NoData />
+                                                                        <NoData message="Tidak ada kursus aktif" />
                                                                     )}
                                                                     {activeCourses.data.map(
                                                                         (

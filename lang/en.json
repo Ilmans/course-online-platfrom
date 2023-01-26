@@ -21,5 +21,8 @@
     "Instruktur": "Instructor",
     "Kelas Saya": "My Class",
     "Kursus yang diikuti": "Enrolled courses",
-    "Daftar Kursus": "Course List"
+    "Daftar Kursus": "Course List",
+    "Tidak ada kursus aktif" : "No active courses",
+    "Kursus Aktif": "Active Courses",
+    "Kursus Selesai": "Completed Courses"
 }
