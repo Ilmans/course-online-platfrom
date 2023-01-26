@@ -19,6 +19,7 @@ class CoursesResource extends JsonResource
     
         return [
             'id' => $this->id,
+            'user_id' => $this->user_id,
             'title' => $this->title,
             'slug' => $this->slug,
             'name' => $this->name,

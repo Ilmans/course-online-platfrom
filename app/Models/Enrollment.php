@@ -8,4 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 class Enrollment extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'user_id',
+        'course_id',
+        'progress',
+        'is_completed',
+       
+    ];
 }

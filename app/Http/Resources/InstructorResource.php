@@ -27,8 +27,8 @@ class InstructorResource extends JsonResource
             'total_reviews' => $this->reviews_count ?? 0,
             'total_students' => $this->students_count ?? 0,
             'total_courses' => $this->courses_count ?? 0,
-            'bio' => $this->bio,
-            'work_as' => implode(', ', json_decode($this->work_as)),
+            'bio' => $this->bio ?? '',
+            'work_as' => $this->work_as ? implode(', ', json_decode($this->work_as)) : null,
 
 
 

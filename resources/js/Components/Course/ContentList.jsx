@@ -87,7 +87,19 @@ console.log(content);
                                                                 }}
                                                             >
                                                                 <i
-                                                                    className={`${!onlyTitle ? "feather-play-circle" : video.progress.length > 0 && video.progress[0].progress ? "feather-check-square " : "feather-square" }`}
+                                                                    className={`${
+                                                                        !onlyTitle
+                                                                            ? "feather-play-circle"
+                                                                            : video
+                                                                                  .progress
+                                                                                  .length >
+                                                                                  0 &&
+                                                                              video
+                                                                                  .progress[0]
+                                                                                  .completed
+                                                                            ? "feather-check-square "
+                                                                            : "feather-square"
+                                                                    }`}
                                                                     style={{
                                                                         fontSize:
                                                                             "20px",
@@ -123,7 +135,7 @@ console.log(content);
                                                                             </span>
                                                                         )}
                                                                     </>
-                                                                ) }
+                                                                )}
                                                             </div>
                                                         </Link>
                                                     )
