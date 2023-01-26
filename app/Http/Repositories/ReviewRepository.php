@@ -2,6 +2,8 @@
 
 namespace App\Http\Repositories;
 
+use App\Models\Review;
+
 class ReviewRepository 
 {
    
@@ -22,6 +24,22 @@ class ReviewRepository
 
       return $percentage;
      
+   }
+
+
+   public function storeReview($model,$id,$review,$rating)
+   {
+      Review::updateOrCreate(
+         [
+             'user_id' => auth()->user()->id,
+             'reviewable_id' => $id,
+             'reviewable_type' => $model,
+         ],
+         [
+             'review' => $review,
+             'rating' => $rating,
+         ]
+       );
    }
 
    public function featuredReviews($model) : array
