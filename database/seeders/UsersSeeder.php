@@ -16,23 +16,25 @@ class UsersSeeder extends Seeder
     public function run()
     {
         $user = [
-            'username' => 'admin',
-            'first_name' => 'Ilman',
-            'last_name' => 'Sunan',
-
-            'email' => 'ilmansunanuddin2@gmail.com',
-            'password' =>  bcrypt('12345678'),
-            'work_as' => json_encode(['UI/UX Designer', 'Web Developer']),
-            'role' => 'admin',
-            'bio' => 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.',
-            'skills' => json_encode(['PHP', 'Laravel', 'Vue', 'React', 'Tailwind']),
-            'image' => 'https://ui-avatars.com/api/?name=Ilman+Sunan&color=7F9CF5&background=EBF4FF',
-            'cover' => 'https://source.unsplash.com/random/1920x1080?sig=1',
-            'phone' => '081234567890',
-
-            
-
+            [
+                'username' => 'admin',
+                'first_name' => 'Ilman',
+                'last_name' => 'Sunan',
+              
+                'email' => 'ilmansunanuddin2@gmail.com',
+                //image inisial name
+                'image' => 'https://ui-avatars.com/api/?name=Ilman+Sunan&background=0D8ABC&color=fff',
+                'password' => bcrypt('12345678'),
+            ],
+            [
+                'username' => 'ijmalramdan',
+                'first_name' => 'Ijmal',
+                'last_name' => 'Ramdan',
+                'email' => 'ijmalramdan@gmail.com',
+                'image' => 'https://ui-avatars.com/api/?name=Ijmal+Ramdan&background=0D8ABC&color=fff',
+                'password' => bcrypt('12345678'),
+            ]
         ];
-       User::create($user);
+       User::insert($user);
     }
 }

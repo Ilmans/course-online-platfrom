@@ -1,9 +1,11 @@
-import { Link, router } from "@inertiajs/react";
+import { Link, router, usePage } from "@inertiajs/react";
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import VideoJs from "../../../Components/VideoJs";
 
-function PlayVideo({ video, next, slug }) {
+function PlayVideo({ video, next, course }) {
+    const { slug } = course;
+    const { user } = usePage().props;
     const videoJsOptions = {
         playing: false,
         controls: true,
@@ -22,20 +24,20 @@ function PlayVideo({ video, next, slug }) {
         width: "100%",
         height: "100%",
     };
-    // const [duration, setDuration] = useState(null);
 
     const updateProgress = async (currentTime, totalTime) => {
-       
+        if (user.id == course.user_id) return;
         const update = await axios.post(route("progress.update", video.id), {
             currenttime: currentTime,
             totaltime: totalTime,
+            instructorid: course.user_id,
+            courseid: course.id,
         });
-      
     };
     const ontimeUpdate = (e) => {
         let currentime = e.target.currentTime;
         let totaltime = e.target.duration;
-        // axios each 30 seconds
+        // update progress in each 30 second
         if (currentime.toFixed(0) % 30 === 0) {
             updateProgress(currentime, totaltime);
             return;
@@ -43,9 +45,10 @@ function PlayVideo({ video, next, slug }) {
     };
     const [ended, setEnded] = useState(false);
     const [seconds, setSeconds] = useState(5);
+    // add notif to user if video ended, notif next or replay
     const onEnded = () => {
         setEnded(true);
-       
+
         if (next != null) {
             let newSeconds = seconds;
             const interval = setInterval(() => {
@@ -107,7 +110,9 @@ function PlayVideo({ video, next, slug }) {
                                 </p>
                                 <button
                                     className="btn btn-primary"
-                                   onClick={() => router.visit(route("courses.search"))}
+                                    onClick={() =>
+                                        router.visit(route("courses.search"))
+                                    }
                                 >
                                     Cari kursus lainnya
                                 </button>

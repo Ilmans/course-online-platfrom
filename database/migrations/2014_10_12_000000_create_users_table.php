@@ -21,14 +21,14 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->string('phone');
+            $table->string('phone')->nullable();
           // this will fill like UI/ UX design,web developer
-          $table->json('work_as');
-            $table->text('bio');
-            $table->json('skills');
-            $table->enum('role',['admin','user','instructor']);
-            $table->string('image');
-            $table->string('cover');
+          $table->json('work_as')->nullable();
+            $table->text('bio')->nullable();
+            $table->json('skills')->nullable();
+            $table->enum('role',['admin','user','instructor'])->default('user');
+            $table->string('image')->nullable();
+            $table->string('cover')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

@@ -14,6 +14,7 @@ class ProgresVideos extends Model
         'video_id',
         'course_id',
         'progress',
+        'completed',
         'status',
     ];
 

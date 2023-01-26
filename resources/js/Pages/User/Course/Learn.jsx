@@ -44,7 +44,7 @@ function Learn({ content, video, course, next, instructor }) {
                                 ) : (
                                     <>
                                         <PlayVideo
-                                            slug={course.data.slug}
+                                            course={course.data}
                                             next={next}
                                             video={video}
                                         />
@@ -161,7 +161,6 @@ function Learn({ content, video, course, next, instructor }) {
                                     >
                                         <p>{video.description}</p>
                                     </Tabs.Tab>
-                              
                                 </Tabs>
                             </div>
                         </div>
