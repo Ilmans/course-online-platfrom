@@ -24,7 +24,7 @@ function ProfileForm({ user }) {
             preserveState: true,
         });
     };
-    console.log(errors);
+  
 
     return (
         <form
