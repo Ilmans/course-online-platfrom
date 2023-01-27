@@ -1,11 +1,14 @@
 import React from "react";
+import Toaster from "../../Components/Libs/Toaster";
 import LiTab from "../../Components/LiTab";
 import ProfileForm from "../../Components/User/ProfileForm";
 import App from "../../Layouts/App";
 import LeftBar from "../../Layouts/Student/LeftBar";
+
 function Settings({ user }) {
     return (
         <>
+               <Toaster />
             <div className="rbt-dashboard-area mt-4 t rbt-section-overlayping-top rbt-section-gapBottom">
                 <div className="container">
                     <div className="row">
@@ -45,7 +48,6 @@ function Settings({ user }) {
                                                         title="Social Media"
                                                         target="#social"
                                                     />
-                                                 
                                                 </ul>
                                             </div>
                                             <div className="tab-content">
