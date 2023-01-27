@@ -4,24 +4,36 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Http\Repositories\StudentCourseRepository;
+use App\Http\Requests\UpdateProfileInformationRequest;
 use Illuminate\Http\Request;
 
 class StudentController extends Controller
 {
-
     private $studentCourseRepository;
-
     public function __construct(StudentCourseRepository $studentCourseRepository)
     {
         $this->studentCourseRepository = $studentCourseRepository;
     }
+    // list of student courses page
     public function courses(Request $request) 
     {
-    
-        // get active and completed courses
         $activeCourses = fn() => $this->studentCourseRepository->getEnrolledCourses(auth()->user(), 0);
         $completedCourses =  fn() => $this->studentCourseRepository->getEnrolledCourses(auth()->user(), 1);
-     
         return inertia('User/Student/Courses' , compact('activeCourses', 'completedCourses'));
+    }
+    // profile settings page
+    public function settings(Request $request)
+    {
+        $user = $request->user();
+        return inertia('User/Settings',compact('user'));
+    }
+
+
+    // update profile information post request
+    public function updateProfileInformation(UpdateProfileInformationRequest $request){
+        $request['skills'] = json_encode(explode(',', $request->skills));
+        $request['work_as'] = json_encode(explode(',', $request->work_as));
+        $request->user()->update($request->all());
+        return back()->with(['alert' => ['type' => 'success', 'message' => 'Profile information updated successfully']]);
     }
 }

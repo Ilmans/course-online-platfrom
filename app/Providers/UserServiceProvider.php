@@ -16,7 +16,7 @@ class UserServiceProvider extends ServiceProvider implements DeferrableProvider
      */
 
      public array $singletons = [
-        AuthService::class => AuthServiceImpl::class,
+        AuthService::class => AuthServiceImpl::class
     ];
     public function provides()
     {

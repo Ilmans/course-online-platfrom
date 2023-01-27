@@ -1,14 +1,17 @@
+import { Link } from '@inertiajs/react';
 import React from 'react'
-
+import { __ } from '../../Libs/Lang';
 function Nav() {
+
   return (
       <div className="rbt-main-navigation d-none d-xl-block">
           <nav className="mainmenu-nav">
               <ul className="mainmenu">
-                  <li className="with-megamenu has-menu-child-item position-static">
-                      <a href="#">
-                          Home <i className="feather-chevron-down" />
-                      </a>
+                 
+                  <li className="with-megamenu  position-static">
+                      <Link href="#">
+                          {__('Instructor')} 
+                      </Link>
                   </li>
 
                   <li className="has-dropdown has-menu-child-item">

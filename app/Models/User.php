@@ -78,6 +78,8 @@ class User extends Authenticatable
     }
 
 
+
+    // getters
     public function getRatingAttribute()
     {
         $rating = $this->reviews->avg('rating');
@@ -94,5 +96,13 @@ class User extends Authenticatable
     public function getBioAttribute($value)
     {
         return $value ?? '-';
+    }
+    public function getSkillsAttribute($value)
+    {
+        return is_array(json_decode($value)) ? implode(', ', json_decode($value)) : $value;
+    }
+    public function getWorkAsAttribute($value)
+    {
+        return is_array(json_decode($value)) ? implode(', ', json_decode($value)) : $value;
     }
 }

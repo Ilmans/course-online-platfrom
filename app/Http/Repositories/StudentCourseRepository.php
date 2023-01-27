@@ -1,9 +1,7 @@
 <?php
 
 namespace App\Http\Repositories;
-
 use Illuminate\Pagination\LengthAwarePaginator;
-
 class StudentCourseRepository
 {
 
@@ -18,7 +16,7 @@ class StudentCourseRepository
                 $q->whereUserId($user->id);
             }])
             ->with([
-                'instructor' => function ($q) {
+                'instructorJi' => function ($q) {
                     $q->select('id', 'first_name','last_name');
                 },
             ])
