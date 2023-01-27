@@ -129,3 +129,67 @@
 .form-group span.focus-border.invalid  {
   background-color: transparent;
 }
+
+// instructor area
+.wrapper-ins {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin : 50px 50px;
+
+}
+.container-custom {
+  width: 100%;
+  max-width: 100%;
+  margin : 50px 50px;
+ 
+}
+.sidebar-wizard {
+ width : 350px;
+  height: 100vh;
+  
+ 
+
+}
+.sidebar-wizard .menu-wizard ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.wrapper-form {
+  border-radius: 10px;
+  height: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2);
+ 
+
+}
+.wrapper-form .wrapper-form-header {
+  border-bottom: 1px solid #e5e5e5;
+  padding: 20px 30px;
+  
+}
+.wrapper-form-body {
+  padding: 20px 30px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+// input invalid
+.rbt-form-group .invalid {
+  border-color: var(--color-danger);
+}
+// hover
+.rbt-form-group .invalid:hover {
+  border-color: var(--color-danger);
+}
+// focus
+.rbt-form-group .invalid:focus {
+  border-color: var(--color-danger);
+}
+.invalid-text {
+  color: var(--color-danger);
+  font-size: 12px;
+  margin-top: -15px;
+  
+}

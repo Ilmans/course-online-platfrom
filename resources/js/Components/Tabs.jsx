@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-function Tabs({ children, activeTab = 0 }) {
+function Tabs({ children, activeTab = 0, responsive ,mid = false }) {
     const [activeTabId, setActiveTabId] = useState(activeTab);
 
     const handleTabClick = (event) => {
@@ -9,19 +9,21 @@ function Tabs({ children, activeTab = 0 }) {
 
     return (
         <>
-            <div class="col-lg-10 offset-lg-1">
-                
-                <div class="advance-tab-button">
-                    
+            <div
+                className={`${
+                    responsive ? responsive : "col-lg-10 offset-lg-1"
+                } `}
+            >
+                <div className="advance-tab-button">
                     <ul
-                        class="nav nav-tabs tab-button-style-2"
+                        className="nav nav-tabs tab-button-style-2"
                         id="myTab-4"
                         role="tablist"
                     >
-                        {children.map((child, index) => (
-                            <li class="nav-item " role="presentation">
+                        {children.map((child, index) => ( 
+                            <li className="nav-item " role="presentation">
                                 <a
-                                    class={`tab-button ${
+                                    className={`tab-button ${
                                         activeTabId == child.props.id
                                             ? "active"
                                             : ""
@@ -43,11 +45,11 @@ function Tabs({ children, activeTab = 0 }) {
                     </ul>
                 </div>
             </div>
-            <div class="col-lg-12 ">
-                <div class="tab-content ">
+            <div className="col-lg-12 ">
+                <div className={`tab-content ${mid ? 'advance-tab-content-style-2' : ''} `}>
                     {children.map((child, index) => (
                         <div
-                            class={`tab-pane fade ${
+                            className={`tab-pane fade ${
                                 activeTabId == child.props.id
                                     ? "show active"
                                     : ""
@@ -56,7 +58,9 @@ function Tabs({ children, activeTab = 0 }) {
                             role="tabpanel"
                             aria-labelledby="home-tab-4"
                         >
-                            <div class="content">{child.props.children}</div>
+                            <div className="content">
+                                {child.props.children}
+                            </div>
                         </div>
                     ))}
                 </div>

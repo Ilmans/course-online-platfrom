@@ -3,6 +3,8 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Instructor\InstructorCourseController;
+use App\Http\Controllers\Instructor\RegistrationController;
 use App\Http\Controllers\setLocale;
 use App\Http\Controllers\User\CourseController as UserCourseController;
 use App\Http\Controllers\User\ProgressVideoController;
@@ -33,8 +35,14 @@ Route::middleware('auth')->group(function () {
     //user
     Route::get('/my_courses', [StudentController::class,'courses'] )->name('student.courses');
 
+    Route::get('/profile_settings', [StudentController::class,'settings'] )->name('user.settings');
+    Route::post('profile_information/update', [StudentController::class,'updateProfileInformation'] )->name('user.profile-information.update');
+
     // submit review
     Route::post('/submit/review', [UserReviewController::class,'store'] )->name('review.store');
+
+    
+
 });
 
 

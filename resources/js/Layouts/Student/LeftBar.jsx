@@ -64,10 +64,18 @@ function LeftBar() {
                             <nav className="mainmenu-nav">
                                 <ul className="dashboard-mainmenu rbt-default-sidebar-list">
                                     <li>
-                                        <a href="student-settings.html">
+                                        <Link
+                                            className={`${
+                                                route().current() ==
+                                                "user.settings"
+                                                    ? "active"
+                                                    : ""
+                                            }`}
+                                            href={route("user.settings")}
+                                        >
                                             <i className="feather-settings" />
-                                            <span>Settings</span>
-                                        </a>
+                                            <span>{__("Pengaturan")}</span>
+                                        </Link>
                                     </li>
                                     <li>
                                         <a href="index.html">

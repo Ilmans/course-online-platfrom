@@ -9,6 +9,7 @@ class CourseRepository
 {
     public static function relationForShow($courseQuery): Builder
     {
+      
         return $courseQuery
             ->with(['reviews', 'discount', 'instructor', 'categories'])
             ->withCount(['reviews', 'videos', 'students'])
@@ -21,7 +22,6 @@ class CourseRepository
             ->withCount(['reviews', 'videos', 'students'])
             ->withSum('videos', 'duration');
     }
-
     public function popularCourses($row = 6)
     {
         $courses = self::relationForShow(Course::published())
@@ -31,7 +31,6 @@ class CourseRepository
             ->get();
         return CoursesResource::collection($courses);
     }
-
     public function similiarCourses($course)
     {
         $arrayTitle = explode(' ', $course->name);
@@ -51,7 +50,6 @@ class CourseRepository
             ->get();
         return CoursesResource::collection($courses);
     }
-
     public function filterCourses($request, $course = null)
     {
         $query = $course ?? self::relationsForList(Course::published());
@@ -100,7 +98,6 @@ class CourseRepository
         });
         return $query->published();
     }
-
     public function getDataFilters($request)
     {
         return CoursesResource::collection(
@@ -109,7 +106,6 @@ class CourseRepository
                 ->withQueryString()
         );
     }
-
     public function singleCourse($slug)
     {
         return self::relationForShow(Course::query())
@@ -117,7 +113,6 @@ class CourseRepository
             ->where('slug', $slug)
             ->firstOrFail();
     }
-
     // more courses by instructor
     public function moreCoursesByInstructor($course)
     {

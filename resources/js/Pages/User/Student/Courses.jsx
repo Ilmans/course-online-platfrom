@@ -6,8 +6,8 @@ import SkeletonCourse from "@/Components/SkeletonCourse";
 import SingleEnrolledCourse from "../../../Components/SingleEnrolledCourse";
 import NoData from "../../../Components/NoData";
 import LeftBar from "../../../Layouts/Student/LeftBar";
-import Popup from "reactjs-popup";
 import FormReview from "./FormReview";
+import LiTab from "../../../Components/LiTab";
 
 function Courses() {
     const [activeCourses, setActiveCourses] = useState([]);
@@ -92,42 +92,23 @@ function Courses() {
                                                         id="myTab-4"
                                                         role="tablist"
                                                     >
-                                                        <li role="presentation">
-                                                            <Link
-                                                                href="#"
-                                                                className="tab-button active"
-                                                                id="profile-tab-4"
-                                                                data-bs-toggle="tab"
-                                                                data-bs-target="#profile-4"
-                                                                role="tab"
-                                                                aria-controls="profile-4"
-                                                                aria-selected="true"
-                                                            >
-                                                                <span className="title">
-                                                                    {__(
-                                                                        "Kursus Aktif"
-                                                                    )}
-                                                                </span>
-                                                            </Link>
-                                                        </li>
-                                                        <li role="presentation">
-                                                            <Link
-                                                                href="#"
-                                                                className="tab-button"
-                                                                id="contact-tab-4"
-                                                                data-bs-toggle="tab"
-                                                                data-bs-target="#contact-4"
-                                                                role="tab"
-                                                                aria-controls="contact-4"
-                                                                aria-selected="false"
-                                                            >
-                                                                <span className="title">
-                                                                    {__(
-                                                                        "Kursus Selesai"
-                                                                    )}
-                                                                </span>
-                                                            </Link>
-                                                        </li>
+                                                        <LiTab
+                                                            title={
+                                                                "Kursus Aktif"
+                                                            }
+                                                            active={true}
+                                                            target={
+                                                                "#profile-4"
+                                                            }
+                                                        />
+                                                        <LiTab
+                                                            title={
+                                                                "Kursus Selesai"
+                                                            }
+                                                            target={
+                                                                "#contact-4"
+                                                            }
+                                                        />
                                                     </ul>
                                                 </div>
                                                 <div className="tab-content">
