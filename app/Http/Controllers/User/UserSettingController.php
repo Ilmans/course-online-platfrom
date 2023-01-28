@@ -38,11 +38,9 @@ class UserSettingController extends Controller
             'current_password' => 'required',
             'password' => 'required|confirmed|min:8'
         ]);
-
         if (!$this->userSettingService->updateUserPassword($request)) {
             return back()->with(['flash' => ['type' => 'danger', 'message' => __('Kesalahan saat mengubah password, cek kembali inputan anda')]]);
         }
         return back()->with(['flash' => ['type' => 'success', 'message' => __("Password berhasil di perbarui")]]);
-
     }
 }
