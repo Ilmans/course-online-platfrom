@@ -1,6 +1,8 @@
-import React from 'react'
+import { Link } from "@inertiajs/react";
+import React from "react";
 
 function InstructorArea({ instructor, withSummary = true }) {
+    console.log(instructor);
     return (
         <>
             {/* Start Intructor Area  */}
@@ -73,24 +75,23 @@ function InstructorArea({ instructor, withSummary = true }) {
                                     <li>
                                         <a
                                             className="a"
-                                            href="https://www.facebook.com/"
+                                            href={
+                                                instructor.social_links
+                                                    .facebook || "#"
+                                            }
                                         >
                                             <i className="feather-facebook" />
                                         </a>
                                     </li>
+
                                     <li>
-                                        <a href="https://www.twitter.com">
-                                            <i className="feather-twitter" />
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="https://www.instagram.com/">
+                                        <a href={instructor.social_links.twitter || "#"}>
                                             <i className="feather-instagram" />
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="https://www.linkdin.com/">
-                                            <i className="feather-linkedin" />
+                                        <a href={instructor.social_links.twitter || "#"}>
+                                            <i className="feather-globe" />
                                         </a>
                                     </li>
                                 </ul>
@@ -106,4 +107,4 @@ function InstructorArea({ instructor, withSummary = true }) {
     );
 }
 
-export default InstructorArea
+export default InstructorArea;

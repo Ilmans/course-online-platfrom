@@ -29,6 +29,11 @@ class InstructorResource extends JsonResource
             'total_courses' => $this->courses_count ?? 0,
             'bio' => $this->bio ?? '',
             'work_as' => $this->work_as ?? '',
+            'social_links' => [
+                'facebook' => $this->social_links ? json_decode($this->social_links)->facebook : '',
+                'instagram' => $this->social_links ? json_decode($this->social_links)->instagram : '',
+                'website' => $this->social_links ? json_decode($this->social_links)->website : '',
+            ]
 
 
 
