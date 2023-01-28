@@ -28,7 +28,11 @@
     "Menjadi Instruktur": "Become an Instructor",
     "Pengaturan": "Settings",
     "Terjadi kesalahan saat mengunggah avatar": "There was an error uploading the avatar",
-    "Terjadi kesalahan saat mengunggah banner": "There was an error uploading the banner",
+    "Terjadi kesalahan saat mengunggah cover": "There was an error uploading the banner",
     "Avatar berhasil di perbarui": "Avatar successfully updated",
+    "Cover berhasil di perbarui": "Banner successfully updated",
+    "Kesalahan saat mengubah password, cek kembali inputan anda": "Error changing password, check your input again",
+    "Password berhasil di perbarui": "Password successfully updated",
+
     "Drag / Klik untuk mengunggah sampul": "Drag / Click to upload cover"
 }
