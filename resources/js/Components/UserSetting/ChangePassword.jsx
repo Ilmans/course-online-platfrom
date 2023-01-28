@@ -4,7 +4,7 @@ import { __ } from "../../Libs/Lang";
 import InputLabel from "../InputLabel";
 
 function ChangePassword() {
-    const { data, setData, processing, post, errors } = useForm({
+    const { data, setData, processing, post, errors, reset } = useForm({
         current_password: "",
         password: "",
         password_confirmation: "",
@@ -18,6 +18,7 @@ function ChangePassword() {
         post(route("user.password.update"), {
             preserveScroll: true,
             preserveState: true,
+            onSuccess: reset,
         });
     };
     return (
