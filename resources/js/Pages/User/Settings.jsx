@@ -2,13 +2,14 @@ import React from "react";
 import Toaster from "../../Components/Libs/Toaster";
 import LiTab from "../../Components/LiTab";
 import ProfileForm from "../../Components/User/ProfileForm";
+import UploadAvatar from "../../Components/User/UploadAvatar";
 import App from "../../Layouts/App";
 import LeftBar from "../../Layouts/Student/LeftBar";
 
 function Settings({ user }) {
     return (
         <>
-               <Toaster />
+            <Toaster />
             <div className="rbt-dashboard-area mt-4 t rbt-section-overlayping-top rbt-section-gapBottom">
                 <div className="container">
                     <div className="row">
@@ -62,20 +63,7 @@ function Settings({ user }) {
                                                         {/* Start Tutor Information  */}
                                                         <div className="rbt-tutor-information">
                                                             <div className="rbt-tutor-information-left">
-                                                                <div className="thumbnail rbt-avatars size-lg position-relative">
-                                                                    <img
-                                                                        src="assets/images/team/avatar.jpg"
-                                                                        alt="Instructor"
-                                                                    />
-                                                                    <div className="rbt-edit-photo-inner">
-                                                                        <button
-                                                                            className="rbt-edit-photo"
-                                                                            title="Upload Photo"
-                                                                        >
-                                                                            <i className="feather-camera" />
-                                                                        </button>
-                                                                    </div>
-                                                                </div>
+                                                                <UploadAvatar user={user} />
                                                             </div>
                                                             <div className="rbt-tutor-information-right">
                                                                 <div className="tutor-btn">

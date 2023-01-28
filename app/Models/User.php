@@ -6,8 +6,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
-
+use Intervention\Image\Facades\Image;
 class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
@@ -104,5 +105,12 @@ class User extends Authenticatable
     public function getWorkAsAttribute($value)
     {
         return is_array(json_decode($value)) ? implode(', ', json_decode($value)) : $value;
+    }
+    public function getImageAttribute($value)
+    {
+       if($value) {
+        return Image::make('uploads/avatars/' . $value)->encode('data-url')->encoded;
+       } 
+       return 'https://ui-avatars.com/api/?name=' . $this->name . '&color=7F9CF5&background=EBF4FF';
     }
 }

@@ -10,6 +10,7 @@ use App\Http\Controllers\User\CourseController as UserCourseController;
 use App\Http\Controllers\User\ProgressVideoController;
 use App\Http\Controllers\User\StudentController;
 use App\Http\Controllers\User\UserReviewController;
+use App\Http\Controllers\User\UserSettingController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -37,6 +38,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/profile_settings', [StudentController::class,'settings'] )->name('user.settings');
     Route::post('profile_information/update', [StudentController::class,'updateProfileInformation'] )->name('user.profile-information.update');
+    // update profile photo
+    Route::post('profile_photo/update', [UserSettingController::class,'updateAvatar'] )->name('user.avatar.update');
 
     // submit review
     Route::post('/submit/review', [UserReviewController::class,'store'] )->name('review.store');

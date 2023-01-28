@@ -19,7 +19,6 @@ class CourseController extends Controller
     }
     public function learn(Request $request,$slug, $ordervideo = null)
     {
-
        
         $course = Course::with(['videos' => function($q){
             $q->orderBy('order_num', 'asc');
