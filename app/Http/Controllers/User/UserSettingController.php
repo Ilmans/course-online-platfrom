@@ -43,4 +43,18 @@ class UserSettingController extends Controller
         }
         return back()->with(['flash' => ['type' => 'success', 'message' => __("Password berhasil di perbarui")]]);
     }
+
+    public function updateSocialLinks(Request $request) {
+        
+        $request->validate([
+            'facebook' => 'nullable|url',
+            'instagram' => 'nullable|url',
+            'website' => 'nullable|url',
+        ]);
+
+        if (!$this->userSettingService->updateUserSocialLinks($request)) {
+            return back()->with(['flash' => ['type' => 'danger', 'message' => __('Kesalahan saat mengubah link sosial media, cek kembali inputan anda')]]);
+        }
+        return back()->with(['flash' => ['type' => 'success', 'message' => __("Link sosial media berhasil di perbarui")]]);
+    }
 }

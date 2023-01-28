@@ -28,6 +28,7 @@ class User extends Authenticatable
         'phone',
         'skills',
         'image',
+        'social_links',
         'cover',
         'work_as',
         'role',
@@ -42,6 +43,7 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+
     ];
 
     /**
