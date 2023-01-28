@@ -15,8 +15,6 @@ class UserSettingController extends Controller
         $this->userSettingService = $userSettingService;
     }
 
-
-  
     public function updateAvatar (Request $request) {
         try {
             $this->userSettingService->updateUserImage($request, 'avatar');
@@ -33,5 +31,18 @@ class UserSettingController extends Controller
             return back()->with(['flash' => ['type' => 'danger', 'message' => __('Terjadi kesalahan saat mengunggah cover')]]);
         }
         return back()->with(['flash' => ['type' => 'success', 'message' => __("Cover berhasil di perbarui")]]);
+    }
+
+    public function updatePassword(Request $request) {
+        $request->validate([
+            'current_password' => 'required',
+            'password' => 'required|confirmed|min:8'
+        ]);
+
+        if (!$this->userSettingService->updateUserPassword($request)) {
+            return back()->with(['flash' => ['type' => 'danger', 'message' => __('Kesalahan saat mengubah password, cek kembali inputan anda')]]);
+        }
+        return back()->with(['flash' => ['type' => 'success', 'message' => __("Password berhasil di perbarui")]]);
+
     }
 }

@@ -2,17 +2,19 @@
 namespace App\Services\Impl;
 
 use App\Services\UserSettingService;
+use Illuminate\Support\Facades\Hash;
 use Intervention\Image\Facades\Image;
 class UserSettingServiceImpl implements UserSettingService
 {
 
 
-  public function updateUserImage($request, $type)
+  public function updateUserImage($request, $type) : void
   {
     $folder = $type == 'avatar' ? 'avatars' : 'covers';
     $file = $request->file($type);
     $column = $type == 'avatar' ? 'image' : 'cover';
     $oldImage = $request->user()->getAttributes()[$column];
+
     // delete old image
     if ($oldImage) {
      if(file_exists(public_path('uploads/' . $folder . '/' . $oldImage)))
@@ -26,6 +28,16 @@ class UserSettingServiceImpl implements UserSettingService
     $request->user()->update([$column => $fileName]);
 
 
+  }
+
+  public function updateUserPassword($request) : bool
+  {
+    // check if current password is correct
+    if (!Hash::check($request->current_password, $request->user()->password)) {
+      return false;
+    }
+     $request->user()->update(['password' => Hash::make($request->password)]);
+      return true;
   }
 }
 

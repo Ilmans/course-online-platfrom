@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import Toaster from "../../Components/Libs/Toaster";
 import LiTab from "../../Components/LiTab";
-import ProfileForm from "../../Components/User/ProfileForm";
-import UploadAvatar from "../../Components/User/UploadAvatar";
-import UploadCover from "../../Components/User/UploadCover";
+import ChangePassword from "../../Components/UserSetting/ChangePassword";
+import ProfileForm from "../../Components/UserSetting/ProfileForm";
+import UploadAvatar from "../../Components/UserSetting/UploadAvatar";
+import UploadCover from "../../Components/UserSetting/UploadCover";
 import App from "../../Layouts/App";
 import LeftBar from "../../Layouts/Student/LeftBar";
+import { __ } from "../../Libs/Lang";
 
 function Settings({ user }) {
     const [previewCover, setPreviewCover] = useState(null);
@@ -29,7 +31,7 @@ function Settings({ user }) {
                                         <div className="content">
                                             <div className="section-title">
                                                 <h4 className="rbt-title-style-3">
-                                                    Settings
+                                                    {__("Pengaturan")}
                                                 </h4>
                                             </div>
                                             <div className="advance-tab-button mb--30">
@@ -102,60 +104,7 @@ function Settings({ user }) {
                                                     aria-labelledby="password-tab"
                                                 >
                                                     {/* Start Profile Row  */}
-                                                    <form
-                                                        action="#"
-                                                        className="rbt-profile-row rbt-default-form row row--15"
-                                                    >
-                                                        <div className="col-12">
-                                                            <div className="rbt-form-group">
-                                                                <label htmlFor="currentpassword">
-                                                                    Current
-                                                                    Password
-                                                                </label>
-                                                                <input
-                                                                    id="currentpassword"
-                                                                    type="password"
-                                                                    placeholder="Current Password"
-                                                                />
-                                                            </div>
-                                                        </div>
-                                                        <div className="col-12">
-                                                            <div className="rbt-form-group">
-                                                                <label htmlFor="newpassword">
-                                                                    New Password
-                                                                </label>
-                                                                <input
-                                                                    id="newpassword"
-                                                                    type="password"
-                                                                    placeholder="New Password"
-                                                                />
-                                                            </div>
-                                                        </div>
-                                                        <div className="col-12">
-                                                            <div className="rbt-form-group">
-                                                                <label htmlFor="retypenewpassword">
-                                                                    Re-type New
-                                                                    Password
-                                                                </label>
-                                                                <input
-                                                                    id="retypenewpassword"
-                                                                    type="password"
-                                                                    placeholder="Re-type New Password"
-                                                                />
-                                                            </div>
-                                                        </div>
-                                                        <div className="col-12 mt--10">
-                                                            <div className="rbt-form-group">
-                                                                <a
-                                                                    className="rbt-btn btn-gradient"
-                                                                    href="#"
-                                                                >
-                                                                    Update
-                                                                    Password
-                                                                </a>
-                                                            </div>
-                                                        </div>
-                                                    </form>
+                                                    <ChangePassword />
                                                     {/* End Profile Row  */}
                                                 </div>
                                                 <div
