@@ -4,6 +4,7 @@ namespace App\Services\Impl;
 use App\Services\UserSettingService;
 use Illuminate\Support\Facades\Hash;
 use Intervention\Image\Facades\Image;
+
 class UserSettingServiceImpl implements UserSettingService
 {
 
@@ -38,6 +39,22 @@ class UserSettingServiceImpl implements UserSettingService
     }
      $request->user()->update(['password' => Hash::make($request->password)]);
       return true;
+  }
+
+  public function updateUserSocialLinks($request) : bool
+  {
+    $social_links = $request->user()->social_links ? json_decode($request->user()->social_links, true) : [];
+    if ($request->facebook) {
+      $social_links['facebook'] = $request->facebook;
+    }
+    if ($request->instagram) {
+      $social_links['instagram'] = $request->instagram;
+    }
+    if ($request->website) {
+      $social_links['website'] = $request->website;
+    }
+    $request->user()->update(['social_links' => $social_links]);
+    return true;
   }
 }
 

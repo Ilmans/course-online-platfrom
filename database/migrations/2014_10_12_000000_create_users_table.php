@@ -29,6 +29,7 @@ return new class extends Migration
             $table->enum('role',['admin','user','instructor'])->default('user');
             $table->string('image')->nullable();
             $table->string('cover')->nullable();
+            $table->json('social_links')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

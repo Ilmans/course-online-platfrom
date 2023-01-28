@@ -1,10 +1,21 @@
 import React from "react";
 import { __ } from "../Libs/Lang";
 
-function InputLabel({ label, type = "text", name, value, id, ...props }) {
+function InputLabel({
+    icon = false,
+    label,
+    type = "text",
+    name,
+    value,
+    id,
+    ...props
+}) {
     return (
         <div className="rbt-form-group">
-            <label htmlFor={id}>{__(label)}</label>
+            <label htmlFor={id}>
+                {icon && <i className={icon} />}
+                {__(label)}
+            </label>
             <input
                 {...props}
                 name={name}

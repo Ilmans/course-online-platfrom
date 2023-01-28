@@ -8,6 +8,8 @@ interface UserSettingService
 
     public function updateUserPassword($request) : bool;
 
+    public function updateUserSocialLinks($request) : bool;
+
    
 }
 ?>
