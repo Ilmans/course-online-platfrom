@@ -1,12 +1,14 @@
-import React from "react";
+import React, { useState } from "react";
 import Toaster from "../../Components/Libs/Toaster";
 import LiTab from "../../Components/LiTab";
 import ProfileForm from "../../Components/User/ProfileForm";
 import UploadAvatar from "../../Components/User/UploadAvatar";
+import UploadCover from "../../Components/User/UploadCover";
 import App from "../../Layouts/App";
 import LeftBar from "../../Layouts/Student/LeftBar";
 
 function Settings({ user }) {
+    const [previewCover, setPreviewCover] = useState(null);
     return (
         <>
             <Toaster />
@@ -59,24 +61,33 @@ function Settings({ user }) {
                                                     aria-labelledby="profile-tab"
                                                 >
                                                     <div className="rbt-dashboard-content-wrapper">
-                                                        <div className="tutor-bg-photo bg_image bg_image--22 height-245" />
+                                                        <div
+                                                            className="tutor-bg-photo bg_image  height-245"
+                                                            style={{
+                                                                backgroundImage: `url(${
+                                                                    previewCover !=
+                                                                    null
+                                                                        ? previewCover
+                                                                        : user.cover
+                                                                })`,
+                                                            }}
+                                                        />
                                                         {/* Start Tutor Information  */}
                                                         <div className="rbt-tutor-information">
                                                             <div className="rbt-tutor-information-left">
-                                                                <UploadAvatar user={user} />
+                                                                <UploadAvatar
+                                                                    user={user}
+                                                                />
                                                             </div>
-                                                            <div className="rbt-tutor-information-right">
-                                                                <div className="tutor-btn">
-                                                                    <a
-                                                                        className="rbt-btn btn-sm btn-border color-white radius-round-10"
-                                                                        href="#"
-                                                                    >
-                                                                        Edit
-                                                                        Cover
-                                                                        Photo
-                                                                    </a>
-                                                                </div>
-                                                            </div>
+                                                            <UploadCover
+                                                                previewCover={
+                                                                    previewCover
+                                                                }
+                                                                setPreviewCover={
+                                                                    setPreviewCover
+                                                                }
+                                                                user={user}
+                                                            />
                                                         </div>
                                                         {/* End Tutor Information  */}
                                                     </div>
