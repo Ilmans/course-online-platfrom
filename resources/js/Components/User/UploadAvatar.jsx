@@ -2,7 +2,6 @@ import { router } from "@inertiajs/react";
 import React, { useEffect, useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { toast } from "react-toastify";
-import imageValidation from "../../Libs/Helpers";
 
 function validation(file) {
     if (
@@ -48,7 +47,10 @@ function UploadAvatar({ user }) {
         if (avatar != null) {
             const formData = new FormData();
             formData.append("avatar", avatar);
-            router.post(route("user.avatar.update"), formData);
+            router.post(route("user.avatar.update"), formData, {
+                preserveScroll: true,
+                preserveState: true,
+            });
         }
     }, [avatar]);
 

@@ -40,6 +40,7 @@ Route::middleware('auth')->group(function () {
     Route::post('profile_information/update', [StudentController::class,'updateProfileInformation'] )->name('user.profile-information.update');
     // update profile photo
     Route::post('profile_photo/update', [UserSettingController::class,'updateAvatar'] )->name('user.avatar.update');
+    Route::post('cover/update', [UserSettingController::class,'updateCover'] )->name('user.cover.update');
 
     // submit review
     Route::post('/submit/review', [UserReviewController::class,'store'] )->name('review.store');

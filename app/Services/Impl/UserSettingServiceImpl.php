@@ -12,8 +12,7 @@ class UserSettingServiceImpl implements UserSettingService
     $folder = $type == 'avatar' ? 'avatars' : 'covers';
     $file = $request->file($type);
     $column = $type == 'avatar' ? 'image' : 'cover';
-    $oldImage = $request->user()->$column;
- 
+    $oldImage = $request->user()->getAttributes()[$column];
     // delete old image
     if ($oldImage) {
      if(file_exists(public_path('uploads/' . $folder . '/' . $oldImage)))

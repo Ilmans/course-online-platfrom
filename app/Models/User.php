@@ -108,9 +108,22 @@ class User extends Authenticatable
     }
     public function getImageAttribute($value)
     {
-       if($value) {
-        return Image::make('uploads/avatars/' . $value)->encode('data-url')->encoded;
+       try {
+           return Image::make('uploads/avatars/' . $value)->encode('data-url')->encoded;
+       } catch (\Exception $e) {
+           return 'https://ui-avatars.com/api/?name=' . $this->name . '&color=7F9CF5&background=EBF4FF';
+       }
+       
+     
+    }
+    public function getCoverAttribute($value)
+    {
+      try {
+
+          return Image::make('uploads/covers/' . $value)->encode('data-url')->encoded;
+      } catch (\Exception $e) {
+          return 'https://source.unsplash.com/1920x1080/?nature,water';
        } 
-       return 'https://ui-avatars.com/api/?name=' . $this->name . '&color=7F9CF5&background=EBF4FF';
+    
     }
 }
