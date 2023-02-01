@@ -8,7 +8,7 @@ function SingleCourse({course,responsive,...props}) {
       <div
           {...props}
           className={`${
-              responsive ? responsive : "col-lg- col-md-6 col-sm-12 col-12"
+              responsive ? responsive : "col-lg-4 col-md-6 col-sm-12 col-12"
           }`}
         
       >

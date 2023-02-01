@@ -100,19 +100,15 @@ function Home({courses}) {
 
                   <Slider
                       dots={true}
-                      slidesToShow={4}
-                      className="row g-5  "
+                    
+                      className="rbt-course-slider rbt-course-slider-1"
                       infinite={false}
                       accessibility={true}
                       centerPadding={0}
                       cssEase = "linear"
                       arrows={true}
-                      nextArrow={
-                          <button className="slick-next">
-                              <i className="feather-arrow-right" />
-                              aa
-                          </button>
-                      }
+                      slidesToShow={4}
+                     
                   >
                       {courseList.map((course, index) => (
                           <SingleCourse

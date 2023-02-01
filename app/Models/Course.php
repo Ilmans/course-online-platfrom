@@ -103,7 +103,7 @@ class Course extends Model
 
     public function scopePublished($query)
     {
-        return $query->where('is_published', true);
+        return $query->whereStatus('published');
     }
     public function scopeFree($query)
     {

@@ -24,7 +24,7 @@ function Settings({ user }) {
                             {/* End Dashboard Top  */}
                             <div className="row g-5">
                                 {/* leftbar */}
-                                <LeftBar />
+                                <LeftBar  />
                                 {/*  */}
 
                                 <div className="col-lg-9">

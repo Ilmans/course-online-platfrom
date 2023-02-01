@@ -1,5 +1,6 @@
 import React, { useRef } from 'react'
 import Logo from '../Logo';
+import Nav from "./Nav";
 
 function MobileMenu({showMobileMenu, setShowMobileMenu}) {
 
@@ -10,16 +11,18 @@ function MobileMenu({showMobileMenu, setShowMobileMenu}) {
 
   return (
       <div
-      ref={popupMenuRef}
-      className={`popup-mobile-menu  ${showMobileMenu  ? 'active' : ''}`}>
+          ref={popupMenuRef}
+          className={`popup-mobile-menu  ${showMobileMenu ? "active" : ""}`}
+      >
           <div className="inner-wrapper ">
               <div className="inner-top">
                   <div className="content">
-                    <Logo />
+                      <Logo />
                       <div className="rbt-btn-close">
-                          <button 
-                          onClick={() => setShowMobileMenu(false)}
-                          className="close-button rbt-round-btn">
+                          <button
+                              onClick={() => setShowMobileMenu(false)}
+                              className="close-button rbt-round-btn"
+                          >
                               <i className="feather-x" />
                           </button>
                       </div>
@@ -43,19 +46,7 @@ function MobileMenu({showMobileMenu, setShowMobileMenu}) {
                       </li>
                   </ul>
               </div>
-              <nav className="mainmenu-nav">
-                  <ul className="mainmenu">
-                      <li className="with-megamenu has-menu-child-item position-static">
-                          <a href="#">
-                              Home <i className="feather-chevron-down" />
-                          </a>
-                         
-                      </li>
-                    
-                    
-                    
-                  </ul>
-              </nav>
+              <Nav />
               <div className="mobile-menu-bottom">
                   <div className="rbt-btn-wrapper mb--20">
                       <a
