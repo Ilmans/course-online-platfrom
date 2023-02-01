@@ -53,10 +53,10 @@ function UserNavMenu({ user }) {
                 <hr className="mt--10 mb--10" />
                 <ul className="user-list-wrapper">
                     <li>
-                        <a href="instructor-settings.html">
+                        <Link href={route("user.settings")}>
                             <i className="feather-settings" />
                             <span>Settings</span>
-                        </a>
+                        </Link>
                     </li>
                     <li>
                         <a href="index.html">

@@ -4,7 +4,7 @@ import { __ } from '../../Libs/Lang';
 function Nav() {
 
   return (
-      <div className="rbt-main-navigation d-none d-xl-block">
+    
           <nav className="mainmenu-nav">
               <ul className="mainmenu">
                  
@@ -30,7 +30,7 @@ function Nav() {
                   </li>
               </ul>
           </nav>
-      </div>
+    
   );
 }
 

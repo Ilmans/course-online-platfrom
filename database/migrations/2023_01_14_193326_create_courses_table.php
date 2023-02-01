@@ -23,11 +23,11 @@ return new class extends Migration
             $table->string('about')->nullable();
             $table->text('details')->nullable();
             $table->json('will_learn')->nullable();
-            $table->text('requirements')->nullable();
+            $table->json('requirements')->nullable();
             $table->enum('level',['beginner','intermediate','expert']);
             $table->string('language')->nullable();
             $table->boolean('certificate')->default(false);
-            $table->boolean('is_published')->default(false);
+            $table->enum('status',['draft','published','unpublished','pending'])->default('draft');
             $table->integer('price')->default(0);
             $table->integer('duration')->default(0);
             $table->timestamps();

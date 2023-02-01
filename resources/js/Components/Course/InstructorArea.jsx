@@ -85,12 +85,12 @@ function InstructorArea({ instructor, withSummary = true }) {
                                     </li>
 
                                     <li>
-                                        <a href={instructor.social_links.twitter || "#"}>
+                                        <a href={instructor.social_links.instagram || "#"}>
                                             <i className="feather-instagram" />
                                         </a>
                                     </li>
                                     <li>
-                                        <a href={instructor.social_links.twitter || "#"}>
+                                        <a href={instructor.social_links.website || "#"}>
                                             <i className="feather-globe" />
                                         </a>
                                     </li>

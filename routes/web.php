@@ -3,8 +3,8 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\Instructor\InstructorCourseController;
-use App\Http\Controllers\Instructor\RegistrationController;
+use App\Http\Controllers\Instructor\InstructorController;
+use App\Http\Controllers\Instructor\ManageCourseController;
 use App\Http\Controllers\setLocale;
 use App\Http\Controllers\User\CourseController as UserCourseController;
 use App\Http\Controllers\User\ProgressVideoController;
@@ -44,9 +44,13 @@ Route::middleware('auth')->group(function () {
     Route::post('social_links/update', [UserSettingController::class,'updateSocialLinks'] )->name('user.social_links.update');
     // update password
     Route::post('password/update', [UserSettingController::class,'updatePassword'] )->name('user.password.update');
-
     // submit review
     Route::post('/submit/review', [UserReviewController::class,'store'] )->name('review.store');
+
+    // instructor
+    Route::get('/instructor/courses',[InstructorController::class,'courses'])->name('instructor.courses');
+    Route::post('/course/create',[ManageCourseController::class,'store'])->name('instructor.course.store');
+    Route::get('/course/{course:id}/manage/basics',[ManageCourseController::class,'basics'])->name('instructor.course.basics');
 
     
 
