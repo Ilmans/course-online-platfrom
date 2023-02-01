@@ -3,6 +3,7 @@ namespace App\Services\Impl;
 
 use App\Services\UserSettingService;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Intervention\Image\Facades\Image;
 
 class UserSettingServiceImpl implements UserSettingService
@@ -15,6 +16,7 @@ class UserSettingServiceImpl implements UserSettingService
     $file = $request->file($type);
     $column = $type == 'avatar' ? 'image' : 'cover';
     $oldImage = $request->user()->getAttributes()[$column];
+  
 
     // delete old image
     if ($oldImage) {

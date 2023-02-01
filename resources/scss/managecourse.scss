@@ -42,6 +42,21 @@ label {
   color: #484646;
   margin-bottom: 20px;
 }
+.input-form.has-error {
+  border: 2px solid red;
+  box-sizing: border-box;
+}
+.error {
+  color: red;
+  font-size: 10px;
+  margin-top : -17px;
+  margin-bottom: 10px;
+}
+.error.abs {
+  position: absolute;
+  top : 64px;
+  left: 1;
+}
 .input-form:focus {
   outline: none;
   border: 1px solid black;
@@ -251,4 +266,17 @@ header .left {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+}
+
+.spinnerwrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
