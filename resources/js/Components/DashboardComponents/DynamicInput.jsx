@@ -1,7 +1,15 @@
 import React, { useEffect, useState } from "react";
 
-function DynamicInput({ col, max = 4, min = 3, name, value = [""] }) {
-    
+function DynamicInput({
+    col,
+    errors,
+    max = 4,
+    min = 3,
+    name,
+    value = [""],
+    setData,
+    data,
+}) {
     const [values, setValues] = useState(value);
 
     useEffect(() => {
@@ -19,11 +27,13 @@ function DynamicInput({ col, max = 4, min = 3, name, value = [""] }) {
     const handleRemoveValue = (index) => {
         const newValues = values.filter((value, i) => i !== index);
         setValues(newValues);
+        setData({ ...data, [name]: newValues });
     };
 
     const handleValueChange = (index, value) => {
         const newValues = values.map((v, i) => (i === index ? value : v));
         setValues(newValues);
+        setData({ ...data, [name]: newValues });
     };
 
     return (
@@ -31,7 +41,9 @@ function DynamicInput({ col, max = 4, min = 3, name, value = [""] }) {
             {values.map((value, index) => (
                 <div className={`col-${col} dynamicinput`}>
                     <input
-                        className="input-form"
+                        className={`input-form ${
+                            errors[name + "." + index] && "has-error"
+                        }`}
                         placeholder={name + " " + (index + 1)}
                         type="text"
                         value={value}
@@ -39,6 +51,7 @@ function DynamicInput({ col, max = 4, min = 3, name, value = [""] }) {
                             handleValueChange(index, e.target.value)
                         }
                     />
+
                     {index > min - 1 && (
                         <button
                             className="btn-transparent btn-remove"
@@ -47,6 +60,12 @@ function DynamicInput({ col, max = 4, min = 3, name, value = [""] }) {
                             <i className="fas fa-times"></i>
                         </button>
                     )}
+                 
+
+                    {errors[name + "." + index] && (
+                        <p className="error abs">{errors[name + "." + index]}</p>
+                    )}
+                  
                 </div>
             ))}
 

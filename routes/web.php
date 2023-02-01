@@ -51,6 +51,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/instructor/courses',[InstructorController::class,'courses'])->name('instructor.courses');
     Route::post('/course/create',[ManageCourseController::class,'store'])->name('instructor.course.store');
     Route::get('/course/{course:id}/manage/basics',[ManageCourseController::class,'basics'])->name('instructor.course.basics');
+    Route::post('/course/{course:id}/update/basics',[ManageCourseController::class,'updateBasics'])->name('instructor.course.basics.update');
 
     
 
