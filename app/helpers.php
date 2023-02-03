@@ -6,7 +6,7 @@ function convertSecondsTohuman($seconds)
     // convert if $second = float to int
 
     if($seconds < 60){
-        return '0m';
+        return $seconds . 's';
     }
    
     $hours = floor($seconds / 3600);

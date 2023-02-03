@@ -19,6 +19,7 @@ class Video extends Model
         'course_id',
         'section',
         'order_num',
+        'is_preview',
         'duration',
     ];
 

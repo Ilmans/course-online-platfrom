@@ -11,6 +11,7 @@ import Logo from "../Components/Logo";
 import SearchDropdown from "../Components/SearchDropdown";
 import { __ } from "../Libs/lang";
 
+
 const Header = () => {
     const { categoriesHeader } = usePage().props;
     const [showMobileMenu, setShowMobileMenu] = useState(false);

@@ -1,7 +1,7 @@
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import React, { useEffect, useState } from "react";
-import "../../../../scss/managecourse.scss";
+
 import { Link, router, useForm } from "@inertiajs/react";
 import Categories from "./Categories";
 import DynamicInput from "../../../Components/DashboardComponents/DynamicInput";

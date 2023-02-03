@@ -37,12 +37,18 @@ function Aside({ course }) {
                         <i className="fas fa-check-circle"></i>
                     ) : (
                         <i className="far fa-circle"></i>
-                    )}
-                   {" "} Basic
+                    )}{" "}
+                    Basic
                 </li>
                 {/* uncheck */}
 
-                <li>
+                <li
+                    className={
+                        route().current() == "instructor.course.contents"
+                            ? "active"
+                            : ""
+                    }
+                >
                     <i className="far fa-circle"></i> Content
                 </li>
             </ul>
