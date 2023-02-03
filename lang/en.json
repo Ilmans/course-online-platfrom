@@ -33,7 +33,11 @@
     "Cover berhasil di perbarui": "Banner successfully updated",
     "Kesalahan saat mengubah password, cek kembali inputan anda": "Error changing password, check your input again",
     "Password berhasil di perbarui": "Password successfully updated",
-    "Simpan" : "Save",
+    "Simpan": "Save",
+    "Isi judul video terlebih dahulu": "Fill in the video title first",
+    "Ukuran maximal video adalah 2GB": "Maximum video size is 2GB",
+    "Format video harus mp4 atau mov": "Video format must be mp4 or mov",
+    "Tambah Video": "Add Video",
 
     "Drag / Klik untuk mengunggah sampul": "Drag / Click to upload cover"
 }

@@ -9,10 +9,12 @@
         "guzzlehttp/guzzle": "^7.2",
         "inertiajs/inertia-laravel": "^0.6.8",
         "intervention/image": "^2.7",
+        "james-heinrich/getid3": "^1.9",
         "laravel/framework": "^9.19",
         "laravel/sanctum": "^3.0",
         "laravel/tinker": "^2.7",
         "league/flysystem-aws-s3-v3": "^3.12",
+        "php-ffmpeg/php-ffmpeg": "^1.1",
         "tightenco/ziggy": "^1.5"
     },
     "require-dev": {

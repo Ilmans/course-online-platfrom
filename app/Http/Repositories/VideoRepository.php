@@ -10,7 +10,7 @@ class VideoRepository {
     public function getVideosByCourse($course){
         return $course->videos()->with(['progress' => function($q){
             $q->where('user_id', auth()->user()->id);
-        }])->get();
+        }])->orderBy('order_num')->get();
     }
 
 
@@ -23,12 +23,14 @@ class VideoRepository {
                         'section' => $video->section,
                         'duration' => 0,
                         'videos' => [],
+                       
                     ];
+                  
                 }
         }
         foreach($section as $key => $value){
             foreach($videos as $video){
-                if($value['section'] == $video->section){
+                if($value['section'] == $video->section && $video->url != null){
                     $durationNormal = $section[$key]['duration'] + $video->duration;
                     $video->duration = convertSecondsTohuman($video->duration);
                     $section[$key]['duration'] = $durationNormal;

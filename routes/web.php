@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Instructor\ContentController;
 use App\Http\Controllers\Instructor\InstructorController;
 use App\Http\Controllers\Instructor\ManageCourseController;
 use App\Http\Controllers\setLocale;
@@ -51,7 +52,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/instructor/courses',[InstructorController::class,'courses'])->name('instructor.courses');
     Route::post('/course/create',[ManageCourseController::class,'store'])->name('instructor.course.store');
     Route::get('/course/{course:id}/manage/basics',[ManageCourseController::class,'basics'])->name('instructor.course.basics');
+    Route::get('/course/{course:id}/manage/contents',[ManageCourseController::class,'contents'])->name('instructor.course.contents'); 
+    // 
     Route::post('/course/{course:id}/update/basics',[ManageCourseController::class,'updateBasics'])->name('instructor.course.basics.update');
+    Route::post('/course/{course:id}/store/section',[ContentController::class,'storeSection'])->name('instructor.course.section.store'); 
+    Route::post('/course/{course:id}/store/video',[ContentController::class,'storeVideo'])->name('instructor.course.video.store');
 
     
 

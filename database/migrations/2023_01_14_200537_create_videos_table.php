@@ -16,14 +16,14 @@ return new class extends Migration
         Schema::create('videos', function (Blueprint $table) {
             $table->id();
             $table->foreignId('course_id')->references('id')->on('courses');
-            $table->string('title');
-            $table->string('slug');
-            $table->text('description');
-            $table->string('url');
-            $table->string('section');
+            $table->string('title')->nullable();
+            $table->string('slug')->nullable();
+            $table->text('description')->nullable();
+            $table->string('url')->nullable();
+            $table->string('section')->nullable();
             $table->boolean('is_preview')->default(false);
-            $table->integer('order_num');
-            $table->integer('duration');
+            $table->integer('order_num')->default(1);
+            $table->integer('duration')->default(0);
             $table->timestamps();
         });
     }
