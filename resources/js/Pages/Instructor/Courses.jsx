@@ -120,7 +120,11 @@ function Courses() {
                             <div className="course-wrapper">
                                 <div className="course-info">
                                     <img
-                                        src="https://fastly.picsum.photos/id/7/640/480.jpg?hmac=l4w7VYmidtz4JdEW4PUw6-_ZpKuJlzgS62jgwR_JqV0"
+                                        src={
+                                            course.thumbnail
+                                                ? course.thumbnail
+                                                : "https://fastly.picsum.photos/id/7/640/480.jpg?hmac=l4w7VYmidtz4JdEW4PUw6-_ZpKuJlzgS62jgwR_JqV0"
+                                        }
                                         alt=""
                                     />
                                     <div className="title">

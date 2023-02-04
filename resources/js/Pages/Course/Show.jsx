@@ -11,7 +11,7 @@ import VideoPreview from "../../Components/VideoPreview";
 import App from "../../Layouts/App";
 import { __ } from "../../Libs/lang";
 import Breadcrumb from "./Breadcrumb";
-function Show({ course, content, instructor, moreCourse, reviews, can }) {
+function Show({ course, content, instructor, moreCourse, reviews, can,url_preview }) {
     const { data } = course;
     const [similiarCourses, setSimiliarCourses] = useState([]);
     useEffect(() => {
@@ -43,7 +43,10 @@ function Show({ course, content, instructor, moreCourse, reviews, can }) {
                                   />
                               </div> */}
                                 <div className="preview-video-mobile">
-                                    <VideoPreview data={data} />
+                                    <VideoPreview
+                                        url_preview={url_preview}
+                                        data={data}
+                                    />
                                 </div>
                                 <div className="rbt-inner-onepage-navigation sticky-top mt--30">
                                     <nav className="mainmenu-nav onepagenav">
@@ -174,7 +177,11 @@ function Show({ course, content, instructor, moreCourse, reviews, can }) {
                             </div>
                         </div>
                         <div className="col-lg-4">
-                            <CourseSidebar can={can} course={data} />
+                            <CourseSidebar
+                                url_preview={url_preview}
+                                can={can}
+                                course={data}
+                            />
                         </div>
 
                         {/* similiar courses */}

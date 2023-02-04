@@ -1,15 +1,17 @@
-import { router } from "@inertiajs/react";
 import React, { useEffect, useState } from "react";
 import Aside from "../../../Layouts/ManageCourse/Aside";
 import Header from "../../../Layouts/ManageCourse/Header";
 import { __ } from "../../../Libs/Lang";
-import AddSection from "./AddSection";
-import UploadVideo from "./UploadVideo";
-import Video from "./Video";
+import AddSection from "../../../Components/ManageCourse/AddSection";
+import UploadVideo from "../../../Components/ManageCourse/UploadVideo";
+import Video from "../../../Components/ManageCourse/Video";
+import { Link } from "@inertiajs/react";
+import { toast } from "react-toastify";
 
 function Content({ course, contents }) {
     const [addSectionShow, setAddSectionShow] = React.useState(false);
     const [sectionAndVideo, setSectionAndVideo] = useState(contents);
+    const [existsProgress, setExistsProgress] = useState(false);
 
     // add formvideo empty to each sectionAndVideo
     // array formvideo = 1 form
@@ -53,6 +55,25 @@ function Content({ course, contents }) {
         ].formvideo.filter((item) => item.order_num !== order_num);
         setSectionAndVideo(newSectionAndVideo);
     };
+
+    //  actoin when click preview, no allow if contens is empty or available one but null
+    const previewContent = () => {
+        if (sectionAndVideo.length === 0) {
+            toast.error("Upload setidaknya 1 video untuk preview");
+            return;
+        }
+        let isAvailable = false;
+        sectionAndVideo.forEach((item) => {
+            if (item.videos.length > 0) {
+                isAvailable = true;
+            }
+        });
+        if (!isAvailable) {
+            toast.error("Upload setidaknya 1 video untuk preview");
+            return;
+        }
+        window.location.href = route("course.learn", course.data.slug);
+    };
     return (
         <>
             <Header hideButton={true} course={course} />
@@ -64,19 +85,38 @@ function Content({ course, contents }) {
                 <Aside course={course.data} />
 
                 <div className="main-content">
-                    <div className="title">
+                    <div className="title d-flex align-items-center">
                         <h3>Konten Kursus</h3>
+                        {/* button proview,, show if no progress upload or anything in this page. */}
+                        {!existsProgress && (
+                            <button
+                                onClick={previewContent}
+                                className="badge badge-primary text-danger"
+                            >
+                                <i className="fas fa-eye"></i> Preview Konten
+                            </button>
+                        )}
+                        {/*  */}
                     </div>
                     <div className="contentt">
                         <p>
-                            Your course landing page is crucial to your success
-                            on Udemy. If it’s done right, it can also help you
-                            gain visibility in search engines like Google. As
-                            you complete this section, think about creating a
-                            compelling Course Landing Page that demonstrates why
-                            someone would want to enroll in your course. Learn
-                            more about creating your course landing page and
-                            course title standards.
+                            1. Unggahlah video yang berkualitas setidaknya 720p,
+                            kualitas video menentukan bagaimana kursus anda
+                            tampil di platform kami.<br></br>
+                            2. Kursus anda akan di tinjau ulang jika anda{" "}
+                            <span className="text-bold">
+                                menghapus atau menambah section dan video
+                            </span>{" "}
+                            , tetapi jika sudah ada yang mendaftar pada kursus
+                            anda, video yang di hapus atau di tambah akan tetap
+                            bisa di tonton oleh mereka dan tidak di perbarui di
+                            sisi mereka selama peninjauan ulang.
+                            <br />
+                            3. Untuk merubah susunan video di dalam
+                            section,silahkan drag video ke posisi yang di
+                            inginkan. <br />
+                            4. Maximal ukuran video yang dapat di unggah adalah
+                            2GB.
                         </p>
 
                         <div className="mt-4 row">
@@ -90,12 +130,19 @@ function Content({ course, contents }) {
                                         <button className="btn btn-transparent d-inline">
                                             <i className="fas fa-trash"></i>
                                         </button>
-                                        <Video videos={content.videos} />
+                                        <Video
+                                            existsProgress={existsProgress}
+                                            videos={content.videos}
+                                            courseId={course.data.id}
+                                        />
                                         {content.formvideo &&
                                             content.formvideo.map(
                                                 (formvideo, index) => (
                                                     <>
                                                         <UploadVideo
+                                                            setExistsProgress={
+                                                                setExistsProgress
+                                                            }
                                                             course={course.data}
                                                             index={index}
                                                             formvideo={

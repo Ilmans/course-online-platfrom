@@ -16,7 +16,7 @@ class StudentCourseRepository
                 $q->whereUserId($user->id);
             }])
             ->with([
-                'instructorJi' => function ($q) {
+                'instructor' => function ($q) {
                     $q->select('id', 'first_name','last_name');
                 },
             ])

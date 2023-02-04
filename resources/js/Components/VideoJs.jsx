@@ -13,6 +13,7 @@ function VideoJs({ ontimeUpdate,updateProgress,onEnded ,...props }) {
         const player = videojs(videoRef.current, options, () => {
             //  console.log("onPlayerReady", this);
         });
+      
         player.on('ended', onEnded);
         playerRef.current = player;
         if (onReady) {
@@ -27,7 +28,7 @@ function VideoJs({ ontimeUpdate,updateProgress,onEnded ,...props }) {
     }, [playerRef]);
 
     return (
-        <div ref={playerRef} data-vjs-player>
+        <div  ref={playerRef} data-vjs-player>
             <video
                 onTimeUpdate={ontimeUpdate}
                 onPause={(e) => {

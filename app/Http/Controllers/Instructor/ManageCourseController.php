@@ -10,6 +10,7 @@ use App\Models\Course;
 use App\Services\ManageCourseService;
 use App\Http\Requests\CourseValidationRules;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 class ManageCourseController extends Controller
@@ -55,9 +56,9 @@ class ManageCourseController extends Controller
         try {
             $store = $this->manageCourseService->storeThumbnail($request, $course);
             $data['thumbnail'] = $store ? $store : $course->thumbnail;
-        } catch (\Throwable $th) {
-               return back()->with(['flash' => ['type' => 'error', 'message' => __('Kesalahan saat mengunggah gambar,periksa kembali data yang anda masukkan')]]);
-        }
+       } catch (\Throwable $th) {
+              return back()->with(['flash' => ['type' => 'error', 'message' => __('Kesalahan saat mengunggah gambar,periksa kembali data yang anda masukkan')]]);
+       }
         $request['requirements'] = $request->requirements ? json_encode($request->requirements) : null;
         $request['will_learn'] = $request->will_learn ? json_encode($request->will_learn) : null;
         $this->manageCourseService->updateBasics($data, $course);

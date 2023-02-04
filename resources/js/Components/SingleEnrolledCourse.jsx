@@ -2,14 +2,14 @@ import React from "react";
 import RatingStar from "@/Components/RatingStar";
 import { Link } from "@inertiajs/react";
 import { __ } from "../Libs/lang";
-import Popup from "reactjs-popup";
 function SingleEnrolledCourse({ course, onReviewClick, ...props }) {
+  
     return (
         <div {...props} className="col-lg-4 col-md-6 col-12">
             <div className="rbt-card variation-01 rbt-hover">
                 <div className="rbt-card-img">
                     <Link href={route("course.learn", course.slug)}>
-                        <img src={course.thumbnail} alt="Card image" />
+                        <img src={course.thumbnail} alt={course.name} />
                     </Link>
                 </div>
                 <div className="rbt-card-body">

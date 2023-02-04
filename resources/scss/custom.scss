@@ -9,6 +9,10 @@
   transition: all 0.3s ease;
   
 }
+.no-outline {
+  outline: none;
+  border: none;
+}
 
 .rbt-shadow-box2 {
   border-radius: var(--radius);
@@ -22,14 +26,13 @@
 
 .video-wrapper {
   position: relative;
-  padding-bottom: 56.25%;
-  padding-top: 5px;
  
-  height: 0;
+  padding : 5px;
   overflow: hidden;
   background-color : #000;
   border-radius: 10px;
 }
+
 .video-wrapper .content {
   display: flex;
   flex-direction: column;
@@ -47,6 +50,22 @@
   height: 100%;
   transform: translateY(-50%);
 
+}
+.video {
+  position: relative;
+}
+.video .info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background-color: gray;
+  opacity: 0.8;
+  z-index: 999;
+  padding: 10px;
+}
+.video .info p {
+  margin: 0;
+  color: white;
 }
 
 .video-wrapper .content h2,h3{

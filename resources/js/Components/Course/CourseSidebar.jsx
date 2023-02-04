@@ -3,7 +3,7 @@ import React from "react";
 import { __ } from "../../Libs/lang";
 import VideoPreview from "../VideoPreview";
 
-function CourseSidebar({ course, can }) {
+function CourseSidebar({url_preview, course, can }) {
     console.log(can);
     const buyOrLearn = () => {
         if (can.learn) {
@@ -13,11 +13,12 @@ function CourseSidebar({ course, can }) {
             // router.visit(route("course.buy", data.slug));
         }
     };
+    
     return (
         <>
             <div className="course-sidebar sticky-top rbt-shadow-box course-sidebar-top rbt-gradient-border">
                 <div className="inner">
-                    <VideoPreview data={course} />
+                    <VideoPreview url_preview={url_preview} data={course} />
                     <div className="content-item-content">
                         <div className="rbt-price-wrapper d-flex flex-wrap align-items-center justify-content-between">
                             <div className="rbt-price">
@@ -59,7 +60,6 @@ function CourseSidebar({ course, can }) {
                         </div>
                         <div className="buy-now-btn mt--15">
                             <button
-                              
                                 onClick={buyOrLearn}
                                 className={`rbt-btn ${
                                     can.learn ? "btn-gradient" : "btn-border"

@@ -1,15 +1,13 @@
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import React, { useEffect, useState } from "react";
-
-import { Link, router, useForm } from "@inertiajs/react";
-import Categories from "./Categories";
+import Categories from "../../../Components/ManageCourse/Categories";
 import DynamicInput from "../../../Components/DashboardComponents/DynamicInput";
-import Thumbnail from "./Thumbnail";
-import Toaster from "../../../Components/Libs/Toaster";
+import Thumbnail from "../../../Components/ManageCourse/Thumbnail";
 import { __ } from "../../../Libs/Lang";
 import Aside from "../../../Layouts/ManageCourse/Aside";
 import Header from "../../../Layouts/ManageCourse/Header";
+import { useForm } from "@inertiajs/react";
 
 function Basic({ course, categories }) {
     const [loading, setLoading] = useState(true);

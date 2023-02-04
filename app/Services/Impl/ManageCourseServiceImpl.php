@@ -20,13 +20,11 @@ class ManageCourseServiceImpl implements ManageCourseService
         return true;
     }
 
-
-
     public function storeThumbnail($request, $course) :  string | null
     {
         if($request->hasFile('thumbnail')){
           $namefile = date('YmdHis').'-'.$request->thumbnail->getClientOriginalName();
-          $store = $request->file('thumbnail')->storeAs('thumbnail-course/'. $course->id,$namefile,'s3');
+          $store = $request->file('thumbnail')->storeAs('thumbnail-course/'. $course->id ,$namefile,'s3');
           if ($store) {
             return $namefile;
           }
@@ -54,6 +52,27 @@ class ManageCourseServiceImpl implements ManageCourseService
           array_push($data['categories'],$data['category']);
           $course->update($data);
           $course->categories()->sync($data['categories']);
+    }
+
+    // contents
+    public function storeVideo($request,$course) : array | bool
+    {
+        $video = $request->file('video');
+        $videoname = Str::slug($request->title) . '.' . $video->getClientOriginalExtension();
+        $video->storeAs('video-courses/' . $course->id , $videoname,'s3');
+        $is_preview = $request->order_num == 1 ? true : false;
+          $uploaded = $course->videos()->updateOrCreate([
+            'section' => $request->section,
+            'order_num' => $request->order_num,
+        ],[
+            'title' => $request->title,
+            'url' => $videoname,
+            'is_preview' => $is_preview,
+            'description' => $request->description,
+            'duration' => $request->duration,
+        ]);
+
+        return $uploaded;
     }
 
 

@@ -26,6 +26,9 @@ class CoursePolicy
     {
       
         // enrollments is a relation in Course model
+        if ($user->id == $course->user_id) {
+            return Response::allow();
+        }
         return $course->enrollments->contains('user_id', optional($user)->id) ;
           
        

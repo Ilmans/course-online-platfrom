@@ -11,5 +11,7 @@ interface ManageCourseService
     public function storeThumbnail($request, $course) : string | null;
 
     public function updateBasics($data, $course) : void;
+
+    public function storeVideo($request,$course) : array | bool;
 }
 ?>

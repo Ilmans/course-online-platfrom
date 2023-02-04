@@ -9,7 +9,9 @@ use App\Http\Resources\CoursesResource;
 use App\Http\Resources\InstructorResource;
 use App\Models\Course;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+
 
 class CourseController extends Controller
 {
@@ -25,8 +27,11 @@ class CourseController extends Controller
         $can = [
             'learn' =>  $request->user() ? $request->user()->can('learn', $course) : false,
         ];
+      
         $similiarCourses = fn () => $this->courseRepository->similiarCourses($course);
-        $content = (app()->make('App\Http\Repositories\VideoRepository')->formatVideosBySection($course->videos));
+        $content = Cache::rememberForever('content'.$course->id, function ()use($course){
+            return app()->make('App\Http\Repositories\VideoRepository')->formatVideosBySection($course->videos);
+        }) ;
         $instructor = InstructorResource::make($course->instructor);
         $moreCourse = $this->courseRepository->moreCoursesByInstructor($course);
         $reviewsRepository = app(ReviewRepository::class);
@@ -34,11 +39,13 @@ class CourseController extends Controller
             'percentage' => $reviewsRepository->percentageRating($course),
             'featured' => $reviewsRepository->featuredReviews($course),
         ];
+        $url_preview = $course->videos->where('is_preview', true)->first()->url;
+     
         $course = CoursesResource::make($course);
       
         return inertia(
             'Course/Show',
-            compact('course','similiarCourses', 'content', 'instructor', 'moreCourse', 'reviews','can')
+            compact('course','similiarCourses', 'content', 'instructor', 'moreCourse', 'reviews','can','url_preview')
         );
     }
 
