@@ -1,5 +1,7 @@
 import { Link } from '@inertiajs/react';
 import React, { useState } from 'react'
+import Popup from "reactjs-popup";
+import VideoJs from "../VideoJs";
 
 function ContentList({
     content,
@@ -9,11 +11,58 @@ function ContentList({
     courseSlug = null,
 }) {
     const [showContent, setShowContent] = useState(activeSection);
-console.log(content);
+    const [playing, setPlaying] = useState(false);
+    const [video, setVideo] = useState(null);
+    const videoJsOptions = {
+        playing: playing,
+        controls: true,
+        responsive: true,
+        fluid: true,
+
+        autoplay: true,
+        sources: [
+            {
+                src: video,
+                type: "video/mp4",
+            },
+        ],
+        poster: "data.thumbnail",
+        preload: "auto",
+        width: "100%",
+        height: "100%",
+    };
+    const previewVideo = (video) => {
+        setVideo(video);
+        setPlaying(true);
+    };
     return (
         <>
             {/* Start Course Content  */}
-
+            {!onlyTitle && (
+                <Popup open={playing} modal nested>
+                    {(close) => (
+                        <div
+                            onContextMenu={(e) => e.preventDefault()}
+                            className="modall"
+                        >
+                            <button
+                                className="close"
+                                onClick={() => setPlaying(false)}
+                            >
+                                &times;
+                            </button>
+                            <div className="header"></div>
+                            <div className="content">
+                                <VideoJs
+                                    onEnded={() => {}}
+                                    ontimeUpdate={() => {}}
+                                    options={videoJsOptions}
+                                />
+                            </div>
+                        </div>
+                    )}
+                </Popup>
+            )}
             <div className="rbt-course-feature-inner">
                 <div className="section-title">
                     <h4 className="rbt-title-style-3">Konten Kursus</h4>
@@ -124,10 +173,18 @@ console.log(content);
                                                                     <>
                                                                         {video.is_preview ? (
                                                                             <>
-                                                                                <span class="rbt-badge variation-03 bg-primary-opacity">
+                                                                                <button
+                                                                                    onClick={(e) => {
+                                                                                        e.preventDefault();
+                                                                                        previewVideo(
+                                                                                            video.url
+                                                                                        );
+                                                                                    }}
+                                                                                    class="rbt-badge no-outline  variation-03 bg-primary-opacity"
+                                                                                >
                                                                                     <i class="feather-eye"></i>{" "}
                                                                                     Preview
-                                                                                </span>
+                                                                                </button>
                                                                             </>
                                                                         ) : (
                                                                             <span className="course-lock">

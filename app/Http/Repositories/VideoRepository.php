@@ -2,6 +2,7 @@
 
 namespace App\Http\Repositories;
 
+use Illuminate\Support\Facades\Cache;
 
 class VideoRepository {
 
@@ -12,8 +13,6 @@ class VideoRepository {
             $q->where('user_id', auth()->user()->id);
         }])->orderBy('order_num')->get();
     }
-
-
   public function formatVideosBySection($videos){
         $section = [];
         foreach($videos as $video){
@@ -40,13 +39,11 @@ class VideoRepository {
             $section[$key]['duration'] = convertSecondsTohuman($section[$key]['duration']);
         }
         return $section;
-
   }
 
   public function nextVideo($content, $video) 
   {
         $next = null;
-      // check in the content first, if last video in the section, check the next section
         foreach($content as $key => $value){
             if($value['section'] == $video->section){
                 $videos = $value['videos'];

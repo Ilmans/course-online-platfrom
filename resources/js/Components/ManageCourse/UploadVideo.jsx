@@ -2,7 +2,7 @@ import { useForm } from "@inertiajs/react";
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { __ } from "../../../Libs/Lang";
+import { __ } from "../../Libs/Lang";
 const validationVideo = (video) => {
     const errors = {};
     //  max file size is 2gb
@@ -26,15 +26,8 @@ function UploadVideo({
     setSectionAndVideo,
     sectionAndVideo,
     removeFormVideo,
+    setExistsProgress,
 }) {
-    // const { data, setData, processing } = useForm({
-    //     section: content.section,
-    //     order_num: formvideo.order_num,
-    //     title: "",
-    //     description: "",
-    //     video: "",
-    //     duration: 0,
-    // });
     const [data, setData] = useState({
         section: content.section,
         order_num: formvideo.order_num,
@@ -90,6 +83,13 @@ function UploadVideo({
     };
     //  process upload
     const [progress, setProgress] = useState(0);
+    useEffect(() => {
+        if (progress > 0) {
+            setExistsProgress(true);
+        } else {
+            setExistsProgress(false);
+        }
+    }, [progress]);
     useEffect(async () => {
         if (formvideo.video) {
             const formData = new FormData();
@@ -165,6 +165,7 @@ function UploadVideo({
                 <div className="row mt-4">
                     <div className="col-6">
                         <input
+                            disabled={progress > 0}
                             value={formvideo.title}
                             onChange={(e) =>
                                 setData({ ...data, title: e.target.value })
@@ -187,6 +188,7 @@ function UploadVideo({
                 <div className="row">
                     <div className="col-12">
                         <textarea
+                            disabled={progress > 0}
                             value={formvideo.description}
                             onChange={(e) =>
                                 setData({

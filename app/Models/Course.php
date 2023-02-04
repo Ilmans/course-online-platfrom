@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Course extends Model
 {
@@ -39,6 +40,10 @@ class Course extends Model
         $rating = $this->reviews->avg('rating');
        return $rating != null ? round($rating) : 0;
 
+    }
+    public function getThumbnailAttribute($value)
+    {
+        return $value ? Storage::disk('s3')->temporaryUrl('thumbnail-course/' . $this->id . '/' . $value , now()->addMinutes(75)) : null;
     }
     // end acessor
 

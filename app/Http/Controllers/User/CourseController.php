@@ -25,7 +25,7 @@ class CourseController extends Controller
         } ])->with('instructor')->where('slug', $slug)->firstOrFail();
        $this->authorize('learn', $course);
        // course content
-       $content = $this->videoRepository->formatVideosBySection($this->videoRepository->getVideosByCourse($course));
+       $content =   $this->videoRepository->formatVideosBySection($this->videoRepository->getVideosByCourse($course));
        $video = $ordervideo == null ? $course->videos->first() : $course->videos->where('order_num', $ordervideo)->first();
        abort_if($video == null, 404);
        // create progress if not exist , user_id and video_id

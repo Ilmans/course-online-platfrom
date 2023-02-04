@@ -4,12 +4,20 @@ namespace App\Http\Controllers\Instructor;
 
 use App\Http\Controllers\Controller;
 use App\Models\Course;
-use Illuminate\Support\Str;
+use App\Models\Video;
+use App\Services\ManageCourseService;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Log;
 
 class ContentController extends Controller
 {
+
+    protected $manageCourseService;
+    public function __construct(ManageCourseService $manageCourseService)
+    {
+        $this->manageCourseService = $manageCourseService;
+    }
+
      public function storeSection(Course $course,Request $request){
         $request->validate(['section' => 'required|min:7']); 
         $checkSection = $course->videos()->whereNull('url')->whereNull('title')->exists();
@@ -22,34 +30,41 @@ class ContentController extends Controller
        
     }
 
-
     public function storeVideo(Course $course,Request $request){
-       
-
-        $video = $request->file('video');
-        $videoname = Str::slug($request->title) . '.' . $video->getClientOriginalExtension();
-        $video->storeAs('video-courses/' . $course->id , $videoname,'s3');
-
-        
-        $is_preview = $request->order_num == 1 ? true : false;
-          $uploaded = $course->videos()->updateOrCreate([
-            'section' => $request->section,
-            'order_num' => $request->order_num,
-        ],[
-            'title' => $request->title,
-            'url' => $videoname,
-            'is_preview' => $is_preview,
-            'description' => $request->description,
-            'duration' => $request->duration,
-        ]);
-    
-    
-        return response()->json([
-            'message' => 'Video ' . $request->title . ' berhasil diunggah',
-            'uploaded' => $uploaded,
-        ], 200);
+        try {
+            $newdata = $this->manageCourseService->storeVideo($request,$course);
+            return response()->json([
+                'message' => 'Video ' . $request->title . ' berhasil diunggah',
+                'uploaded' => $newdata
+            ], 200);
+        } catch (\Throwable $th) {
+            throw $th;
+        }
 
         
+    }
+
+    public function updateDetailsVideo (Course $course,Video $video,Request $request){
+    
+       $course->videos()->where('id',$video->id)->update($request->all());
+        return back()->with(['flash' => ['type' => 'success', 'message' => __('Video berhasil diperbarui')]]);
+    }
+
+    public function swipeVideo(Course $course,Request $request){
+     
+        try {
+            $dragged = $course->videos()->where('id',$request->dragged)->where('section',$request->section)->first();
+            $droped = $course->videos()->where('id',$request->dropped)->where('section',$request->section)->first();
+            $ordernum1 = $dragged->order_num;
+            $ordernum2 = $droped->order_num;
+            $dragged->update(['order_num' => $ordernum2]);
+            $droped->update(['order_num' => $ordernum1]);
+            
+            return back();
+        } catch (\Throwable $th) {
+            Log::error($th->getMessage());
+            return back();
+        }
     }
 
   

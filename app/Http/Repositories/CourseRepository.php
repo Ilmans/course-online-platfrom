@@ -4,6 +4,7 @@ namespace App\Http\Repositories;
 use App\Http\Resources\CoursesResource;
 use App\Models\Course;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Cache;
 
 class CourseRepository
 {
@@ -24,17 +25,27 @@ class CourseRepository
     }
     public function popularCourses($row = 6)
     {
-        $courses = self::relationForShow(Course::published())
-            ->orderBy('students_count', 'desc')
-            ->orderBy('reviews_count', 'desc')
-            ->take($row)
-            ->get();
-        return CoursesResource::collection($courses);
+
+        return Cache::rememberForever('popularCourses', function () use ($row) {
+            $courses = self::relationForShow(Course::published())
+                ->orderBy('students_count', 'desc')
+                ->orderBy('reviews_count', 'desc')
+                ->take($row)
+                ->get();
+            return CoursesResource::collection($courses);
+        });
+        // $courses = self::relationForShow(Course::published())
+        //     ->orderBy('students_count', 'desc')
+        //     ->orderBy('reviews_count', 'desc')
+        //     ->take($row)
+        //     ->get();
+        // return CoursesResource::collection($courses);
     }
     public function similiarCourses($course)
     {
         $arrayTitle = explode(' ', $course->name);
-        $courses = self::relationsForList(Course::published())
+      Cache::rememberForever('similiarCourses'.$course->id,function() use ($arrayTitle,$course){
+       return CoursesResource::collection(self::relationsForList(Course::published())
             ->where('id', '!=', $course->id)
             ->where(function ($q) use ($arrayTitle) {
                 foreach ($arrayTitle as $title) {
@@ -47,8 +58,9 @@ class CourseRepository
                 $q->whereIn('category_id', $course->categories->pluck('id'));
             })
             ->take(4)
-            ->get();
-        return CoursesResource::collection($courses);
+            ->get());
+        });
+      //  return CoursesResource::collection($courses);
     }
     public function filterCourses($request, $course = null)
     {
@@ -108,10 +120,13 @@ class CourseRepository
     }
     public function singleCourse($slug)
     {
-        return self::relationForShow(Course::query())
+      return  Cache::rememberForever('singleCourse'.$slug,function() use ($slug){
+           return   self::relationForShow(Course::query())
             ->published()
             ->where('slug', $slug)
             ->firstOrFail();
+        });
+     
     }
     // more courses by instructor
     public function moreCoursesByInstructor($course)

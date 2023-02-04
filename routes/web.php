@@ -57,6 +57,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/course/{course:id}/update/basics',[ManageCourseController::class,'updateBasics'])->name('instructor.course.basics.update');
     Route::post('/course/{course:id}/store/section',[ContentController::class,'storeSection'])->name('instructor.course.section.store'); 
     Route::post('/course/{course:id}/store/video',[ContentController::class,'storeVideo'])->name('instructor.course.video.store');
+    Route::post('/course/{course:id}/swipe/video',[ContentController::class,'swipeVideo'])->name('instructor.course.video.swipe');
+    Route::put('/course/{course:id}/{video:id}/update/details',[ContentController::class,'updateDetailsVideo'])->name('instructor.course.video.update');
 
     
 

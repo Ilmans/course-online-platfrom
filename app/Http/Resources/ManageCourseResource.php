@@ -30,7 +30,7 @@ class ManageCourseResource extends JsonResource
             'level' => $this->level,
             'requirements' => $this->requirements ? json_decode($this->requirements) : [],
             'will_learn' =>  $this->will_learn ? json_decode($this->will_learn) : [],
-            'thumbnail' => $this->thumbnail ? Storage::disk('s3')->temporaryUrl('thumbnail-course/'.$this->id.'/'.$this->thumbnail, now()->addMinutes(5))  : 'https://s.udemycdn.com/course/750x422/placeholder.jpg',
+            'thumbnail' => $this->thumbnail ? $this->thumbnail  : 'https://s.udemycdn.com/course/750x422/placeholder.jpg',
             'language' => $this->language,
             'duration' => $this->duration,
             'duration_type' => $this->duration_type,

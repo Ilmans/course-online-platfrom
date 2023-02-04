@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Popup from "reactjs-popup";
 import "reactjs-popup/dist/index.css";
 import Videojs from "./VideoJs";
-function VideoPreview({ data }) {
+function VideoPreview({ url_preview, data }) {
     const displayRef = useRef(null);
     const [previewHidden, setPreviewHidden] = useState(false);
     const [playing, setPlaying] = useState(false);
@@ -12,11 +12,11 @@ function VideoPreview({ data }) {
         controls: true,
         responsive: true,
         fluid: true,
-        
+
         autoplay: true,
         sources: [
             {
-                src: "/videos/test.mp4",
+                src: url_preview,
                 type: "video/mp4",
             },
         ],
@@ -42,28 +42,41 @@ function VideoPreview({ data }) {
     return (
         <>
             {/* video popup */}
-            <Popup open={playing}   modal nested>
+            <Popup open={playing} modal nested>
                 {(close) => (
-                    <div className="modall">
-                        <button className="close" onClick={()=> setPlaying(false)}>
+                    <div
+                        onContextMenu={(e) => e.preventDefault()}
+                        className="modall"
+                    >
+                        <button
+                            className="close"
+                            onClick={() => setPlaying(false)}
+                        >
                             &times;
                         </button>
                         <div className="header"></div>
                         <div className="content">
-                            <Videojs onEnded={()=>{}} ontimeUpdate={(()=> {})} options={videoJsOptions} />
+                            <Videojs
+                                onEnded={() => {}}
+                                ontimeUpdate={() => {}}
+                                options={videoJsOptions}
+                            />
                         </div>
                     </div>
                 )}
             </Popup>
             {/* video popup */}
-            <div ref={displayRef} className='video-wrap-preview'>
+            <div ref={displayRef} className="video-wrap-preview">
                 <div
                     className={`video-popup-with-text ${
                         previewHidden ? "hidden" : ""
                     }   mt-5 video-popup-wrapper text-center popup-video sidebar-video-hidden mb--15 `}
                     href="#"
                 >
-                    <div onClick={()=> setPlaying(true)} className="video-content ">
+                    <div
+                        onClick={() => setPlaying(true)}
+                        className="video-content "
+                    >
                         <img
                             className="w-100 rbt-radius"
                             src={data.thumbnail}

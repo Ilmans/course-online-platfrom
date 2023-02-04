@@ -4,7 +4,8 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\DB;
-
+use Illuminate\Support\Facades\Storage;
+use Intervention\Image\Facades\Image;
 class CoursesResource extends JsonResource
 {
     /**
@@ -36,6 +37,7 @@ class CoursesResource extends JsonResource
                 'total_students' => $this->students_count,
                 'total_duration' => convertSecondsTohuman($this->videos_sum_duration),
             ],
+            // get url in s3 bucket
             'thumbnail' => $this->thumbnail,
             'discount' => $this->discount
                 ? [
@@ -50,6 +52,7 @@ class CoursesResource extends JsonResource
                 'name' => $this->instructor->name,
                 'image' => $this->instructor->image,
             ],
+           
             'will_learn' => $this->will_learn,
             'requirements' => $this->requirements,
             'language' => $this->language,

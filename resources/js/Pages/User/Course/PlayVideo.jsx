@@ -4,6 +4,8 @@ import React, { useEffect, useState } from "react";
 import VideoJs from "../../../Components/VideoJs";
 
 function PlayVideo({ video, next, course }) {
+    // disable right click
+
     const { slug } = course;
     const { user } = usePage().props;
     const videoJsOptions = {
@@ -15,14 +17,12 @@ function PlayVideo({ video, next, course }) {
         autoplay: true,
         sources: [
             {
-                src: "/videos/test.mp4",
+                src: video.url,
                 type: "video/mp4",
             },
         ],
-        poster: "https://buildwithangga.com/themes/front/images/landing-page/hero/belajar-design-code-untuk-bangun-karir-impian-buildwith-angga.webp",
+        poster: course.thumbnail,
         preload: "auto",
-        width: "100%",
-        height: "100%",
     };
 
     const updateProgress = async (currentTime, totalTime) => {
@@ -71,7 +71,10 @@ function PlayVideo({ video, next, course }) {
 
     return (
         <>
-            <div className="row video-wrapper">
+            <div
+                onContextMenu={(e) => e.preventDefault()}
+                className="row video-wrapper"
+            >
                 {ended ? (
                     <div className="content">
                         <h2>{video.title} Selesai di putar.</h2>
@@ -120,12 +123,24 @@ function PlayVideo({ video, next, course }) {
                         )}
                     </div>
                 ) : (
-                    <VideoJs
-                        onEnded={onEnded}
-                        ontimeUpdate={ontimeUpdate}
-                        updateProgress={updateProgress}
-                        options={videoJsOptions}
-                    />
+                    <div className="video">
+                        {course.user_id == user.id && (
+                            <div className="info">
+                                <p>
+                                    <i className="fas fa-info-circle" /> Anda
+                                    adalah pemilik kursus ini, video di
+                                    tampilkan sebagai preview dan progress
+                                    menonton tidak akan di simpan.
+                                </p>
+                            </div>
+                        )}
+                        <VideoJs
+                            onEnded={onEnded}
+                            ontimeUpdate={ontimeUpdate}
+                            updateProgress={updateProgress}
+                            options={videoJsOptions}
+                        />
+                    </div>
                 )}
             </div>
         </>

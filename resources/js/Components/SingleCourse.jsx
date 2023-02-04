@@ -3,7 +3,7 @@ import React from 'react'
 import RatingStar from './RatingStar';
 
 function SingleCourse({course,responsive,...props}) {
-  
+  console.log(course);
   return (
       <div
           {...props}
