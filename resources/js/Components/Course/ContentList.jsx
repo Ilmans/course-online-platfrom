@@ -39,7 +39,11 @@ function ContentList({
         <>
             {/* Start Course Content  */}
             {!onlyTitle && (
-                <Popup open={playing} modal nested>
+                <Popup
+                    onClose={() => setPlaying(!playing)}
+                    open={playing}
+                    modal
+                >
                     {(close) => (
                         <div
                             onContextMenu={(e) => e.preventDefault()}
@@ -47,7 +51,7 @@ function ContentList({
                         >
                             <button
                                 className="close"
-                                onClick={() => setPlaying(false)}
+                                onClick={() => setPlaying(!playing)}
                             >
                                 &times;
                             </button>
@@ -117,7 +121,7 @@ function ContentList({
                                                                           "course.learn",
                                                                           [
                                                                               courseSlug,
-                                                                              video.order_num,
+                                                                              video.slug,
                                                                           ]
                                                                       )
                                                                     : "#"
@@ -174,7 +178,9 @@ function ContentList({
                                                                         {video.is_preview ? (
                                                                             <>
                                                                                 <button
-                                                                                    onClick={(e) => {
+                                                                                    onClick={(
+                                                                                        e
+                                                                                    ) => {
                                                                                         e.preventDefault();
                                                                                         previewVideo(
                                                                                             video.url

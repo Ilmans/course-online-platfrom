@@ -8,10 +8,19 @@ class VideoRepository {
 
 
 
-    public function getVideosByCourse($course){
-        return $course->videos()->with(['progress' => function($q){
+    public function getVideosByCourse($course,$instructor = false){
+
+        $videos = $course->videos()->with(['progress' => function($q){
             $q->where('user_id', auth()->user()->id);
-        }])->orderBy('order_num')->get();
+        }])->orderBy('order_num');
+
+        if($instructor){
+           $videos->whereIn('status', ['active', 'new']);
+        }else{
+             $videos->whereIn('status', ['active','deleted']);
+        }
+        return $videos->get();
+       
     }
   public function formatVideosBySection($videos){
         $section = [];

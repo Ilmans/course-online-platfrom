@@ -27,6 +27,7 @@ function UploadVideo({
     sectionAndVideo,
     removeFormVideo,
     setExistsProgress,
+    setTotalDuration,
 }) {
     const [data, setData] = useState({
         section: content.section,
@@ -132,6 +133,7 @@ function UploadVideo({
                         return item;
                     });
                     setSectionAndVideo(newSectionAndVideo);
+                    setTotalDuration(res.data.total_duration);
                     toast.success(res.data.message);
                 })
                 .catch((err) => {

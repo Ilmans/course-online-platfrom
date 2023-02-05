@@ -30,7 +30,7 @@ class CourseRepository
             $courses = self::relationForShow(Course::published())
                 ->orderBy('students_count', 'desc')
                 ->orderBy('reviews_count', 'desc')
-                ->take($row)
+                ->take($row)->published()
                 ->get();
             return CoursesResource::collection($courses);
         });

@@ -1,10 +1,10 @@
+import { Link } from "@inertiajs/react";
 import React, { useEffect } from "react";
 
 function Aside({ course }) {
     const [isBasicFilled, setIsBasicFilled] = React.useState(false);
 
     useEffect(() => {
-
         if (
             course.name &&
             course.details &&
@@ -33,12 +33,14 @@ function Aside({ course }) {
                             : ""
                     }
                 >
-                    {isBasicFilled ? (
-                        <i className="fas fa-check-circle"></i>
-                    ) : (
-                        <i className="far fa-circle"></i>
-                    )}{" "}
-                    Basic
+                    <Link href={route("instructor.course.basics", course.id)}>
+                        {isBasicFilled ? (
+                            <i className="fas fa-check-circle"></i>
+                        ) : (
+                            <i className="far fa-circle"></i>
+                        )}{" "}
+                        Basic
+                    </Link>
                 </li>
                 {/* uncheck */}
 
@@ -49,7 +51,9 @@ function Aside({ course }) {
                             : ""
                     }
                 >
-                    <i className="far fa-circle"></i> Content
+                    <Link href={route("instructor.course.contents", course.id)}>
+                        <i className="far fa-circle"></i> Content
+                    </Link>
                 </li>
             </ul>
         </aside>

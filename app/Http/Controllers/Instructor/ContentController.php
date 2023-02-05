@@ -8,7 +8,7 @@ use App\Models\Video;
 use App\Services\ManageCourseService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-
+use Illuminate\Support\Str;
 class ContentController extends Controller
 {
 
@@ -35,7 +35,8 @@ class ContentController extends Controller
             $newdata = $this->manageCourseService->storeVideo($request,$course);
             return response()->json([
                 'message' => 'Video ' . $request->title . ' berhasil diunggah',
-                'uploaded' => $newdata
+                'uploaded' => $newdata,
+                'total_duration' => convertSecondsTohuman($course->duration)
             ], 200);
         } catch (\Throwable $th) {
             throw $th;
@@ -45,8 +46,9 @@ class ContentController extends Controller
     }
 
     public function updateDetailsVideo (Course $course,Video $video,Request $request){
-    
-       $course->videos()->where('id',$video->id)->update($request->all());
+        $data = $request->all();
+        $data['slug'] = Str::slug($request->title);
+        $course->videos()->where('id',$video->id)->update($data);
         return back()->with(['flash' => ['type' => 'success', 'message' => __('Video berhasil diperbarui')]]);
     }
 
@@ -65,6 +67,19 @@ class ContentController extends Controller
             Log::error($th->getMessage());
             return back();
         }
+    }
+
+
+    public function deleteVideo(Course $course,Video $video){
+        $course->videos()->where('id',$video->id)->update(['status' => 'deleted']);
+        return back()->with(['flash' => ['type' => 'success', 'message' => __('Berhasil Menghapus Video')]]);
+    }
+
+    public function deleteVideoBySection(Course $course,Request $request){
+        // if only one video in section and the url and title is null deleted , else update status to deleted
+        $course->videos()->where('section',$request->section)->where('url',null)->where('title',null)->delete();
+        $course->videos()->where('section',$request->section)->where('status','!=','deleted')->update(['status' => 'deleted']);
+        return back()->with(['flash' => ['type' => 'success', 'message' => __('Berhasil Menghapus Section Beserta Video')]]);
     }
 
   

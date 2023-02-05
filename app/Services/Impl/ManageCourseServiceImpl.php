@@ -3,7 +3,9 @@
 
 namespace App\Services\Impl;
 
+use App\Models\Video;
 use App\Services\ManageCourseService;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 class ManageCourseServiceImpl implements ManageCourseService
@@ -23,6 +25,7 @@ class ManageCourseServiceImpl implements ManageCourseService
     public function storeThumbnail($request, $course) :  string | null
     {
         if($request->hasFile('thumbnail')){
+       
           $namefile = date('YmdHis').'-'.$request->thumbnail->getClientOriginalName();
           $store = $request->file('thumbnail')->storeAs('thumbnail-course/'. $course->id ,$namefile,'s3');
           if ($store) {
@@ -55,7 +58,7 @@ class ManageCourseServiceImpl implements ManageCourseService
     }
 
     // contents
-    public function storeVideo($request,$course) : array | bool
+    public function storeVideo($request,$course) : Video
     {
         $video = $request->file('video');
         $videoname = Str::slug($request->title) . '.' . $video->getClientOriginalExtension();
@@ -66,11 +69,15 @@ class ManageCourseServiceImpl implements ManageCourseService
             'order_num' => $request->order_num,
         ],[
             'title' => $request->title,
+            'slug' => Str::slug($request->title),
             'url' => $videoname,
             'is_preview' => $is_preview,
             'description' => $request->description,
             'duration' => $request->duration,
         ]);
+
+        $course->duration += $request->duration;
+        $course->save();
 
         return $uploaded;
     }

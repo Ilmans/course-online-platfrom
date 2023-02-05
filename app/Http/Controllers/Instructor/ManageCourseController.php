@@ -19,6 +19,7 @@ class ManageCourseController extends Controller
     private $manageCourseService;
     public function __construct(ManageCourseService $manageCourseService)
     {
+        
         $this->manageCourseService = $manageCourseService;
     }
     //  store temporary course
@@ -40,7 +41,7 @@ class ManageCourseController extends Controller
 
     public function contents (Course $course)
     {
-        $contents = app()->make(VideoRepository::class)->formatVideosBySection(app()->make(VideoRepository::class)->getVideosByCourse($course->load(['videos'])));
+        $contents = fn () => app()->make(VideoRepository::class)->formatVideosBySection(app()->make(VideoRepository::class)->getVideosByCourse($course->load(['videos']),true));
         $course = fn () => ManageCourseResource::make($course->load(['categories','discount']));
           return inertia('Instructor/ManageCourse/Content' ,compact('course','contents'));
     }
@@ -48,6 +49,7 @@ class ManageCourseController extends Controller
     // action update basics
     public function updateBasics (Course $course,Request $request) 
     {
+     
         $validator = Validator::make($request->all(),CourseValidationRules::rules());
         if($validator->fails()){
             return back()->with(['flash' => ['type' => 'error', 'message' => __('Gagal menyimpan data,periksa kembali data yang anda masukkan')]])->withErrors($validator)->withInput();
@@ -55,7 +57,9 @@ class ManageCourseController extends Controller
         $data = $request->all();
         try {
             $store = $this->manageCourseService->storeThumbnail($request, $course);
-            $data['thumbnail'] = $store ? $store : $course->thumbnail;
+          
+            $data['thumbnail'] = $store != null ? $store : $course->getRawOriginal('thumbnail');
+         
        } catch (\Throwable $th) {
               return back()->with(['flash' => ['type' => 'error', 'message' => __('Kesalahan saat mengunggah gambar,periksa kembali data yang anda masukkan')]]);
        }
