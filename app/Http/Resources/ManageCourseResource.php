@@ -32,7 +32,7 @@ class ManageCourseResource extends JsonResource
             'will_learn' =>  $this->will_learn ? json_decode($this->will_learn) : [],
             'thumbnail' => $this->thumbnail ? $this->thumbnail  : 'https://s.udemycdn.com/course/750x422/placeholder.jpg',
             'language' => $this->language,
-            'duration' => $this->duration,
+            'duration' => convertSecondsTohuman($this->duration),
             'duration_type' => $this->duration_type,
             'discount' => $this->discount ? $this->discount->percentage : null,
             'discount_end' => $this->discount ? $this->discount->getAttributes()['discount_end'] : null,

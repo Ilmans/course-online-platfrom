@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Video;
 use Illuminate\Http\RedirectResponse;
 
 interface ManageCourseService
@@ -12,6 +13,6 @@ interface ManageCourseService
 
     public function updateBasics($data, $course) : void;
 
-    public function storeVideo($request,$course) : array | bool;
+    public function storeVideo($request,$course) : Video;
 }
 ?>

@@ -2,6 +2,9 @@ import { router } from "@inertiajs/react";
 import React, { useState } from "react";
 import Draggable from "react-draggable";
 import { toast } from "react-toastify";
+import Popup from "reactjs-popup";
+import { __ } from "../../Libs/Lang";
+import ButtonWithConfirm from "../ButtonWithConfirm";
 import EditDetailVideo from "./EditDetailVideo";
 
 function Video({ videos, courseId, existsProgress }) {
@@ -79,6 +82,28 @@ function Video({ videos, courseId, existsProgress }) {
                                     <i className="fas fa-eye"></i>
                                 )}
                             </button>
+                            <ButtonWithConfirm
+                                title="Hapus Video"
+                                disabled={existsProgress}
+                                text={`Apakah anda yakin ingin menghapus video ${video.title}`}
+                                onConfirm={() => {
+                                    router.delete(
+                                        route(
+                                            "instructor.course.video.delete",
+                                            {
+                                                course: courseId,
+                                                video: video.id,
+                                            }
+                                        ),
+                                        {
+                                            preserveScroll: true,
+                                            preserveState: true,
+                                        }
+                                    );
+                                }}
+                            >
+                                <i className="fas fa-trash"></i>
+                            </ButtonWithConfirm>
                         </div>
                     </div>
                     <table

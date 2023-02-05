@@ -61,7 +61,7 @@ function Learn({ content, video, course, next, instructor }) {
                                             router.visit(
                                                 route("course.learn", [
                                                     course.data.slug,
-                                                    next.order_num,
+                                                    next.slug,
                                                 ])
                                             );
                                         }}

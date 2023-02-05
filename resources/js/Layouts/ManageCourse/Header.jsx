@@ -7,6 +7,7 @@ function Header({
     course,
     processing,
     submit,
+    duration,
     data,
     oldData,
     hideButton = false,
@@ -21,7 +22,7 @@ function Header({
                 </Link>
                 <p className="course-title">{course.data.name}</p>
                 <button className="status">{course.data.status}</button>
-                <p className="duration">0m of video uploadd</p>
+                <p className="duration">{duration} {__('Video telah di unggah')}</p>
             </div>
             <div className="right">
                 {!hideButton && (

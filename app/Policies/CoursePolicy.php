@@ -33,4 +33,9 @@ class CoursePolicy
           
        
     }
+
+    public function manage (?User $user, Course $course)
+    {
+        return $user->id == $course->user_id;
+    }
 }

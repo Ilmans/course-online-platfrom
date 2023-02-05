@@ -38,6 +38,9 @@
     "Ukuran maximal video adalah 2GB": "Maximum video size is 2GB",
     "Format video harus mp4 atau mov": "Video format must be mp4 or mov",
     "Tambah Video": "Add Video",
-
-    "Drag / Klik untuk mengunggah sampul": "Drag / Click to upload cover"
+    "Berhasil menghapus video": "Successfully deleted video",
+    "Silahkan lengkapi data kursus terlebih dahulu sebelum melanjutkan ke bagian lain": "Please complete the course data first before continuing to the next section",
+    "Video telah di unggah": "Video has been uploaded",
+    "Berhasil Menghapus Section Beserta Video": "Successfully Deleted Section and Video",
+    "Drag / Klik untuk mengunggah sampul": "Drag / Click/ to upload cover"
 }

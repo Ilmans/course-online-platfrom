@@ -5,13 +5,15 @@ import { __ } from "../../../Libs/Lang";
 import AddSection from "../../../Components/ManageCourse/AddSection";
 import UploadVideo from "../../../Components/ManageCourse/UploadVideo";
 import Video from "../../../Components/ManageCourse/Video";
-import { Link } from "@inertiajs/react";
+import { Link, router } from "@inertiajs/react";
 import { toast } from "react-toastify";
+import ButtonWithConfirm from "../../../Components/ButtonWithConfirm";
 
 function Content({ course, contents }) {
     const [addSectionShow, setAddSectionShow] = React.useState(false);
     const [sectionAndVideo, setSectionAndVideo] = useState(contents);
     const [existsProgress, setExistsProgress] = useState(false);
+    const [totalDuration, setTotalDuration] = useState(course.data.duration);
 
     // add formvideo empty to each sectionAndVideo
     // array formvideo = 1 form
@@ -76,7 +78,11 @@ function Content({ course, contents }) {
     };
     return (
         <>
-            <Header hideButton={true} course={course} />
+            <Header
+                hideButton={true}
+                duration={totalDuration}
+                course={course}
+            />
             <div className="content">
                 <button className="toggle-menu">
                     {/* menu icon */}
@@ -127,9 +133,31 @@ function Content({ course, contents }) {
                                             {content.section}{" "}
                                         </h5>
                                         {/*  button trash */}
-                                        <button className="btn btn-transparent d-inline">
+                                        <ButtonWithConfirm
+                                            text={`Anda yakin ingin menghapus section ${content.section}
+                                                Section ini memiliki ${content.videos.length} video, dan akan di hapus juga
+                                            ?`}
+                                            title={`Hapus Section`}
+                                            onConfirm={() => {
+                                                router.delete(
+                                                    route(
+                                                        "instructor.course.section.delete",
+                                                        course.data.id
+                                                    ),
+                                                    {
+                                                        data: {
+                                                            section:
+                                                                content.section,
+                                                        },
+                                                        preserveScroll: true,
+                                                        preserveState: true,
+                                                    }
+                                                );
+                                            }}
+                                        >
                                             <i className="fas fa-trash"></i>
-                                        </button>
+                                        </ButtonWithConfirm>
+
                                         <Video
                                             existsProgress={existsProgress}
                                             videos={content.videos}
@@ -140,6 +168,9 @@ function Content({ course, contents }) {
                                                 (formvideo, index) => (
                                                     <>
                                                         <UploadVideo
+                                                            setTotalDuration={
+                                                                setTotalDuration
+                                                            }
                                                             setExistsProgress={
                                                                 setExistsProgress
                                                             }

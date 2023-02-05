@@ -9,6 +9,8 @@ const AddSection = ({ addSectionShow, setAddSectionShow, course }) => {
     const submit = (e) => {
         e.preventDefault();
         post(route("instructor.course.section.store", course.id), {
+            preserveScroll: true,
+            preserveState: true,
             onSuccess: () => {
                 setAddSectionShow(false);
                 setData("section", "");

@@ -17,7 +17,7 @@ class CourseController extends Controller
     {
         $this->videoRepository = $videoRepository;
     }
-    public function learn(Request $request,$slug, $ordervideo = null)
+    public function learn(Request $request,$slug, $slugvideo = null)
     {
        
         $course = Course::with(['videos' => function($q){
@@ -26,7 +26,7 @@ class CourseController extends Controller
        $this->authorize('learn', $course);
        // course content
        $content =   $this->videoRepository->formatVideosBySection($this->videoRepository->getVideosByCourse($course));
-       $video = $ordervideo == null ? $course->videos->first() : $course->videos->where('order_num', $ordervideo)->first();
+       $video = $slugvideo == null ? $course->videos->first() : $course->videos->where('slug', $slugvideo)->first();
        abort_if($video == null, 404);
        // create progress if not exist , user_id and video_id
        $request->user()->progresVideos()->firstOrCreate(['video_id' => $video->id , 'course_id' => $course->id]);

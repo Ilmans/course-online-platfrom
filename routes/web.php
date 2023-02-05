@@ -31,7 +31,7 @@ Route::get('/course/{course:slug}', [CourseController::class,'show'] )->name('co
 Route::get('/courses/search', [CourseController::class,'search'] )->name('courses.search')->middleware('filter');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/learn/{slug}/{ordervideo?}', [UserCourseController::class ,'learn'] )->name('course.learn');
+    Route::get('/learn/{slug}/{slugvideo?}', [UserCourseController::class ,'learn'] )->name('course.learn');
     Route::post('/update/watched/{video}', [ProgressVideoController::class ,'update'] )->name('progress.update');
 
     //user
@@ -50,15 +50,22 @@ Route::middleware('auth')->group(function () {
 
     // instructor
     Route::get('/instructor/courses',[InstructorController::class,'courses'])->name('instructor.courses');
-    Route::post('/course/create',[ManageCourseController::class,'store'])->name('instructor.course.store');
-    Route::get('/course/{course:id}/manage/basics',[ManageCourseController::class,'basics'])->name('instructor.course.basics');
-    Route::get('/course/{course:id}/manage/contents',[ManageCourseController::class,'contents'])->name('instructor.course.contents'); 
-    // 
-    Route::post('/course/{course:id}/update/basics',[ManageCourseController::class,'updateBasics'])->name('instructor.course.basics.update');
-    Route::post('/course/{course:id}/store/section',[ContentController::class,'storeSection'])->name('instructor.course.section.store'); 
-    Route::post('/course/{course:id}/store/video',[ContentController::class,'storeVideo'])->name('instructor.course.video.store');
-    Route::post('/course/{course:id}/swipe/video',[ContentController::class,'swipeVideo'])->name('instructor.course.video.swipe');
-    Route::put('/course/{course:id}/{video:id}/update/details',[ContentController::class,'updateDetailsVideo'])->name('instructor.course.video.update');
+    Route::post('instructor/course/create',[ManageCourseController::class,'store'])->name('instructor.course.store');
+
+
+    Route::middleware('manage.contents')->group(function (
+    ) {
+         Route::get('instructor/course/{course:id}/manage/basics',[ManageCourseController::class,'basics'])->name('instructor.course.basics');
+    Route::get('instructor/course/{course:id}/manage/contents',[ManageCourseController::class,'contents'])->name('instructor.course.contents');
+    Route::post('instructor/course/{course:id}/update/basics',[ManageCourseController::class,'updateBasics'])->name('instructor.course.basics.update');
+    Route::post('instructor/course/{course:id}/store/section',[ContentController::class,'storeSection'])->name('instructor.course.section.store'); 
+    Route::delete('instructor/course/{course:id}/section/delete',[ContentController::class,'deleteVideoBySection'])->name('instructor.course.section.delete');
+    Route::post('instructor/course/{course:id}/store/video',[ContentController::class,'storeVideo'])->name('instructor.course.video.store');
+    Route::post('instructor/course/{course:id}/swipe/video',[ContentController::class,'swipeVideo'])->name('instructor.course.video.swipe');
+    Route::put('instructor/course/{course:id}/{video:id}/update/details',[ContentController::class,'updateDetailsVideo'])->name('instructor.course.video.update');
+    Route::delete('instructor/course/{course:id}/{video:id}/delete',[ContentController::class,'deleteVideo'])->name('instructor.course.video.delete');
+    });
+  
 
     
 
