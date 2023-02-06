@@ -41,6 +41,7 @@ class CoursesResource extends JsonResource
             'thumbnail' => $this->thumbnail,
             'discount' => $this->discount
                 ? [
+                   
                     'discount_end' => $this->discount->discount_end,
                     'percentage' => $this->discount->percentage,
                     'price' =>

@@ -52,8 +52,11 @@ class HandleInertiaRequests extends Middleware
                     'location' => $request->url(),
                 ]);
             },
+            'config' => fn () => [
+                'MIDTRANS_CLIENT_KEY' => env('MIDTRANS_CLIENT_KEY'),
+            ],
             'flash' => fn () => $request->session()->get('flash'),
-            'user' => fn () => $request->user() ? $request->user()->only('id', 'name','username', 'email', 'image', 'role','cover') : null,
+            'user' => fn () => $request->user() ? $request->user()->only('id', 'name','username', 'email', 'image', 'role','cover','first_name','last_name') : null,
             'categoriesHeader' => Cache::rememberForever('categories', fn () => Category::category()->with(['children'])->get()),
             'subcategoriesHeader' => Cache::rememberForever('subcategories', fn () => Category::subCategory()->get()),
             'language' => fn () => translations(base_path('lang/' . app()->getLocale() . '.json')),

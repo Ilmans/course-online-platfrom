@@ -4,6 +4,8 @@
     "Konten Kursus": "Course Content",
     "Beli Sekarang": "Buy Now",
     "Total Video": "Total Video",
+    "Nama Depan": "First Name",
+    "Nama Belakang": "Last Name",
     "Durasi": "Duration",
     "Bahasa": "Language",
     "Semua Kursus": "All Courses",
@@ -41,6 +43,17 @@
     "Berhasil menghapus video": "Successfully deleted video",
     "Silahkan lengkapi data kursus terlebih dahulu sebelum melanjutkan ke bagian lain": "Please complete the course data first before continuing to the next section",
     "Video telah di unggah": "Video has been uploaded",
+
+    "Informasi Penagihan": "Billing Information",
+    "Tipe Pembayaran": "Payment Type",
+    "Diskon": "Discount",
+    "Pajak": "Tax",
+    "Jumlah Total": "Total Amount",
+    "Alamat Email": "Email Address",
+    "Pembayaran Pending": "Pending Payment",
+    "Kursus berhasil di daftarkan. Selamat Belajar!": "Courses has been registered. Happy learn!",
+    "Tidak bisa menggunakan metode pembayaran otomatis untuk kursus gratis": "Cannot use automatic payment method for free courses",
+
     "Berhasil Menghapus Section Beserta Video": "Successfully Deleted Section and Video",
     "Drag / Klik untuk mengunggah sampul": "Drag / Click/ to upload cover"
 }

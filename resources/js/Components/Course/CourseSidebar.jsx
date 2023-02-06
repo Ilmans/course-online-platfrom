@@ -7,13 +7,12 @@ function CourseSidebar({url_preview, course, can }) {
     console.log(can);
     const buyOrLearn = () => {
         if (can.learn) {
-
             router.visit(route("course.learn", course.slug));
         } else {
-            // router.visit(route("course.buy", data.slug));
+            router.visit(route("course.checkout", course.slug));
         }
     };
-    
+
     return (
         <>
             <div className="course-sidebar sticky-top rbt-shadow-box course-sidebar-top rbt-gradient-border">
@@ -44,19 +43,20 @@ function CourseSidebar({url_preview, course, can }) {
                             </div>
                         </div>
                         <div className="add-to-card-button mt--15">
-                            {!can.learn && (
-                                <Link
-                                    className="rbt-btn btn-gradient icon-hover w-100 d-block text-center"
-                                    href="#"
-                                >
-                                    <span className="btn-text">
-                                        {__("Whistlist")}
-                                    </span>
-                                    <span className="btn-icon">
-                                        <i className="feather-arrow-right" />
-                                    </span>
-                                </Link>
-                            )}
+                            {!can.learn ||
+                                (course.price == 0 && (
+                                    <Link
+                                        className="rbt-btn btn-gradient icon-hover w-100 d-block text-center"
+                                        href="#"
+                                    >
+                                        <span className="btn-text">
+                                            {__("Whistlist")}
+                                        </span>
+                                        <span className="btn-icon">
+                                            <i className="feather-arrow-right" />
+                                        </span>
+                                    </Link>
+                                ))}
                         </div>
                         <div className="buy-now-btn mt--15">
                             <button
@@ -69,7 +69,13 @@ function CourseSidebar({url_preview, course, can }) {
                                     {can.learn ? (
                                         <>{__("Pelajari Sekarang")}</>
                                     ) : (
-                                        __("Beli sekarang")
+                                        <>
+                                            {course.price === 0 ? (
+                                                <>{__("Pelajari Gratis")}</>
+                                            ) : (
+                                                <> {__("Beli Sekarang")}</>
+                                            )}
+                                        </>
                                     )}
                                 </span>
                                 <span className="btn-icon">

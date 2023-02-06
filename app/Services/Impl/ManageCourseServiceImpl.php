@@ -5,7 +5,6 @@ namespace App\Services\Impl;
 
 use App\Models\Video;
 use App\Services\ManageCourseService;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 class ManageCourseServiceImpl implements ManageCourseService
@@ -57,6 +56,7 @@ class ManageCourseServiceImpl implements ManageCourseService
           $course->categories()->sync($data['categories']);
     }
 
+    
     // contents
     public function storeVideo($request,$course) : Video
     {

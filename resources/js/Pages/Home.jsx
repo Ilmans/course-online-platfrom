@@ -8,6 +8,7 @@ import { __ } from '../Libs/lang';
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import Toaster from "../Components/Libs/Toaster";
 
 function Home({courses}) {
   const {data : courseList} = courses;
@@ -24,12 +25,12 @@ function Home({courses}) {
               />
           ) : (
               <div className="rbt-banner-area rbt-banner-1 variation-2  bannerr height-650 ">
+                  <Toaster />
                   <div className="container">
                       <div className="row justify-content-between align-items-center">
                           <div className="col-lg-8">
                               <div className="content">
                                   <div className="inner">
-                                     
                                       <h1 className="title">
                                           The Largest{" "}
                                           <span className="color-primary">
@@ -37,8 +38,6 @@ function Home({courses}) {
                                           </span>{" "}
                                           Platform for Drive Your Career.
                                       </h1>
-                                     
-                                    
                                   </div>
                               </div>
                           </div>
@@ -97,27 +96,24 @@ function Home({courses}) {
                                   role="tabpanel"
                                   aria-labelledby="all"
                               >
-
-                  <Slider
-                      dots={true}
-                    
-                      className="rbt-course-slider rbt-course-slider-1"
-                      infinite={false}
-                      accessibility={true}
-                      centerPadding={0}
-                      cssEase = "linear"
-                      arrows={true}
-                      slidesToShow={4}
-                     
-                  >
-                      {courseList.map((course, index) => (
-                          <SingleCourse
-                              className={"m-4"}
-                              course={course}
-                              key={index}
-                          />
-                      ))}
-                  </Slider>
+                                  <Slider
+                                      dots={true}
+                                      className="rbt-course-slider rbt-course-slider-1"
+                                      infinite={false}
+                                      accessibility={true}
+                                      centerPadding={0}
+                                      cssEase="linear"
+                                      arrows={true}
+                                      slidesToShow={4}
+                                  >
+                                      {courseList.map((course, index) => (
+                                          <SingleCourse
+                                              className={"m-4"}
+                                              course={course}
+                                              key={index}
+                                          />
+                                      ))}
+                                  </Slider>
                               </div>
                           </div>
                       </div>

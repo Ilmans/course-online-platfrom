@@ -23,6 +23,8 @@ class StudentCourseRepository
             ->whereIsCompleted($iscompleted)
             ->orderBy('enrollments.created_at', 'desc')
             ->paginate(12);
+
+         
            
         return $courses;
     }
