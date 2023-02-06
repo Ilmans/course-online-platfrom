@@ -17,8 +17,9 @@ class StudentController extends Controller
     // list of student courses page
     public function courses(Request $request) 
     {
-        $activeCourses = fn() => $this->studentCourseRepository->getEnrolledCourses(auth()->user(), 0);
-        $completedCourses =  fn() => $this->studentCourseRepository->getEnrolledCourses(auth()->user(), 1);
+        $activeCourses = fn() => $this->studentCourseRepository->getEnrolledCourses($request->user(), 0);
+        $completedCourses =  fn() => $this->studentCourseRepository->getEnrolledCourses($request->user(), 1);
+     
         return inertia('User/Student/Courses' , compact('activeCourses', 'completedCourses'));
     }
     // profile settings page

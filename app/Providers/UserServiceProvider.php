@@ -3,7 +3,9 @@
 namespace App\Providers;
 
 use App\Services\AuthService;
+use App\Services\CheckoutService;
 use App\Services\Impl\AuthServiceImpl;
+use App\Services\Impl\CheckoutServiceImpl;
 use App\Services\Impl\ManageCourseServiceImpl;
 use App\Services\Impl\UserSettingServiceImpl;
 use App\Services\ManageCourseService;
@@ -26,7 +28,8 @@ class UserServiceProvider extends ServiceProvider implements DeferrableProvider
     {
         return [AuthService::class,
         UserSettingService::class,
-        ManageCourseService::class
+        ManageCourseService::class,
+        CheckoutService::class
     ];
     }
     public function register()
@@ -34,6 +37,7 @@ class UserServiceProvider extends ServiceProvider implements DeferrableProvider
        $this->app->bind(AuthService::class, AuthServiceImpl::class);
          $this->app->bind(UserSettingService::class, UserSettingServiceImpl::class);
          $this->app->bind(ManageCourseService::class, ManageCourseServiceImpl::class);
+            $this->app->bind(CheckoutService::class, CheckoutServiceImpl::class);
        
     }
 

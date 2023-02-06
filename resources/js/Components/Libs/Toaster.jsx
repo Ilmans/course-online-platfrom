@@ -13,10 +13,9 @@ function Toaster({
 }) {
     const { flash } = usePage().props;
     useEffect(() => {
-        console.log(flash);
         if (flash != null) {
-          
             let type = flash.type == "danger" ? "error" : flash.type;
+
             toast[type](flash.message);
         }
     }, [flash]);

@@ -8,6 +8,7 @@ import NoData from "../../../Components/NoData";
 import LeftBar from "../../../Layouts/Student/LeftBar";
 import FormReview from "./FormReview";
 import LiTab from "../../../Components/LiTab";
+import Toaster from "../../../Components/Libs/Toaster";
 
 function Courses() {
     const [activeCourses, setActiveCourses] = useState([]);
@@ -22,6 +23,7 @@ function Courses() {
             onSuccess: (results) => {
                 setActiveCourses(results.props.activeCourses);
                 setCompletedCourses(results.props.completedCourses);
+                console.log(results.props);
                 setLoading(false);
             },
         });
@@ -39,7 +41,6 @@ function Courses() {
         course: null,
         course_id: null,
     });
-    
 
     const onReviewClick = (course) => {
         setReview({
@@ -53,6 +54,7 @@ function Courses() {
 
     return (
         <>
+            <Toaster />
             <div>
                 {/* popup review */}
                 <FormReview

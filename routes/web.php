@@ -1,11 +1,13 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Instructor\ContentController;
 use App\Http\Controllers\Instructor\InstructorController;
 use App\Http\Controllers\Instructor\ManageCourseController;
+use App\Http\Controllers\MidtransCallbackController;
 use App\Http\Controllers\setLocale;
 use App\Http\Controllers\User\CourseController as UserCourseController;
 use App\Http\Controllers\User\ProgressVideoController;
@@ -29,13 +31,18 @@ Route::get('/', [HomeController::class,'index'] )->name('home');
 
 Route::get('/course/{course:slug}', [CourseController::class,'show'] )->name('course.show');
 Route::get('/courses/search', [CourseController::class,'search'] )->name('courses.search')->middleware('filter');
+Route::post('/midtrans/callback',[MidtransCallbackController::class,'index']);
 
 Route::middleware('auth')->group(function () {
     Route::get('/learn/{slug}/{slugvideo?}', [UserCourseController::class ,'learn'] )->name('course.learn');
     Route::post('/update/watched/{video}', [ProgressVideoController::class ,'update'] )->name('progress.update');
 
-    //user
+    //user & student
     Route::get('/my_courses', [StudentController::class,'courses'] )->name('student.courses');
+    Route::get('/checkout/{course:slug}', [CheckoutController::class,'index'] )->name('course.checkout');
+    Route::post('/checkout/do_payment', [CheckoutController::class,'doPayment'] )->name('course.do_payment');
+    Route::delete('/cancel_payment/{order_history:id}', [CheckoutController::class,'cancelPayment'] )->name('course.cancel_payment');
+    Route::get('/checkout/success/{OrderID}', [CheckoutController::class,'success'] )->name('course.checkout.success');
 
     Route::get('/profile_settings', [StudentController::class,'settings'] )->name('user.settings');
     Route::post('profile_information/update', [StudentController::class,'updateProfileInformation'] )->name('user.profile-information.update');

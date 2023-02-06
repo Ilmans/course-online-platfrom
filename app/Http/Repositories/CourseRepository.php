@@ -34,12 +34,7 @@ class CourseRepository
                 ->get();
             return CoursesResource::collection($courses);
         });
-        // $courses = self::relationForShow(Course::published())
-        //     ->orderBy('students_count', 'desc')
-        //     ->orderBy('reviews_count', 'desc')
-        //     ->take($row)
-        //     ->get();
-        // return CoursesResource::collection($courses);
+    
     }
     public function similiarCourses($course)
     {
