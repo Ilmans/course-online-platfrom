@@ -16,10 +16,14 @@ class MidtransCallbackController extends Controller
 
         $orderId = $notif->order_id;
         $transaction_status = $notif->transaction_status;
-        try {
+    //    try {
            
-            $orderHistory = OrderHistory::whereOrderReference($orderId)->first();
-    
+            $orderHistory = OrderHistory::where('order_reference',$orderId)->first();
+         
+        
+            if(!$orderHistory){
+                return;
+            }
             if($orderHistory->status == 'success'){
                 return;
             }
@@ -28,9 +32,9 @@ class MidtransCallbackController extends Controller
             } else if ($transaction_status == 'deny' || $transaction_status == 'expire' || $transaction_status == 'cancel' || $transaction_status == 'failed'){
                 $orderHistory->delete();
             }
-        } catch (\Throwable $th) {
-            //throw $th;
-        }
+        // } catch (\Throwable $th) {
+        //     Log::error($th);
+        // }
        
     }
 }
