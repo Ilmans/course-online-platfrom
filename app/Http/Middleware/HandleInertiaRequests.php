@@ -4,6 +4,8 @@ namespace App\Http\Middleware;
 
 use App\Http\Repositories\CourseRepository;
 use App\Models\Category;
+use App\Models\Page;
+use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Inertia\Middleware;
@@ -44,7 +46,13 @@ class HandleInertiaRequests extends Middleware
        // dd(app()->getLocale());
 
         $popularCourses = fn () => Cache::rememberForever('popularCoursesGlobal',fn () => app(CourseRepository::class)->popularCourses(4));
-        // get user in session
+        $config = fn () => Cache::rememberForever('config', function () {
+            $settings = Setting::whereIn('group',['contact','general','social'])->get()->mapWithKeys(fn ($item) => [$item->key => $item->value])->toArray();
+            return array_merge($settings, [
+                'MIDTRANS_CLIENT_KEY' => env('MIDTRANS_CLIENT_KEY'),
+            ]);
+        
+        });
         
         return array_merge(parent::share($request), [
              'ziggy' => function () use ($request) {
@@ -52,9 +60,9 @@ class HandleInertiaRequests extends Middleware
                     'location' => $request->url(),
                 ]);
             },
-            'config' => fn () => [
-                'MIDTRANS_CLIENT_KEY' => env('MIDTRANS_CLIENT_KEY'),
-            ],
+           
+            'config' => $config,
+            'pages' => fn () => Cache::rememberForever('pages', fn () => Page::all() ),
             'flash' => fn () => $request->session()->get('flash'),
             'user' => fn () => $request->user() ? $request->user()->only('id', 'name','username', 'email', 'image', 'role','cover','first_name','last_name','sign') : null,
             'categoriesHeader' => Cache::rememberForever('categories', fn () => Category::category()->with(['children'])->get()),

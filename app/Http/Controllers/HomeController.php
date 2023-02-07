@@ -12,4 +12,9 @@ class HomeController extends Controller
             'courses' => app(\App\Http\Repositories\CourseRepository::class)->popularCourses(),
         ]);
     }
+
+
+   
+
+    
 }
