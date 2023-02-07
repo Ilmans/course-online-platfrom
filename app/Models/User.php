@@ -33,6 +33,7 @@ class User extends Authenticatable
         'work_as',
         'role',
         'password',
+        'sign'
     ];
 
     /**
