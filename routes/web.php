@@ -43,6 +43,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/order_histories',[StudentController::class,'orderHistories'])->name('student.order.histories');
 
     route::get('/invoice/{order_history:id}', [DownloadablePageController::class,'invoice'] )->name('invoice');
+    route::get('/certificate/{enrollment:id}', [DownloadablePageController::class,'certificate'] )->name('certificate');
 
     Route::get('/checkout/{course:slug}', [CheckoutController::class,'index'] )->name('course.checkout');
     Route::post('/checkout/do_payment', [CheckoutController::class,'doPayment'] )->name('course.do_payment');
