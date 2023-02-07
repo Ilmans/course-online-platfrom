@@ -39,6 +39,7 @@ Route::middleware('auth')->group(function () {
 
     //user & student
     Route::get('/my_courses', [StudentController::class,'courses'] )->name('student.courses');
+    Route::get('/order_histories',[StudentController::class,'orderHistories'])->name('student.order.histories');
     Route::get('/checkout/{course:slug}', [CheckoutController::class,'index'] )->name('course.checkout');
     Route::post('/checkout/do_payment', [CheckoutController::class,'doPayment'] )->name('course.do_payment');
     Route::delete('/cancel_payment/{order_history:id}', [CheckoutController::class,'cancelPayment'] )->name('course.cancel_payment');

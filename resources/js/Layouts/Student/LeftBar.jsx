@@ -5,7 +5,6 @@ import { __ } from "../../Libs/lang";
 function LeftBar() {
     const { user } = usePage().props;
     return (
-
         <div className="col-lg-3 d-non leftbar">
             {/* Start Dashboard Sidebar  */}
             <div className="rbt-default-sidebar sticky-top rbt-shadow-box rbt-gradient-border d-none d-lg-block">
@@ -16,7 +15,6 @@ function LeftBar() {
                                 <h6 className="rbt-title-style-2">
                                     Welcome, {user.first_name}
                                 </h6>
-                                
                             </div>
                             <nav className="mainmenu-nav">
                                 <ul className="dashboard-mainmenu rbt-default-sidebar-list">
@@ -46,17 +44,24 @@ function LeftBar() {
                                             <span>Reviews</span>
                                         </a>
                                     </li>
+
                                     <li>
-                                        <a href="student-my-quiz-attempts.html">
-                                            <i className="feather-help-circle" />
-                                            <span>My Quiz Attempts</span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="student-order-history.html">
+                                        <Link
+                                            className={`${
+                                                route().current() ==
+                                                "student.order.histories"
+                                                    ? "active"
+                                                    : ""
+                                            }`}
+                                            href={route(
+                                                "student.order.histories"
+                                            )}
+                                        >
                                             <i className="feather-shopping-bag" />
-                                            <span>Order History</span>
-                                        </a>
+                                            <span>
+                                                {__("Riwayat Transaksi")}
+                                            </span>
+                                        </Link>
                                     </li>
                                 </ul>
                             </nav>

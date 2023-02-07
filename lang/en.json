@@ -54,6 +54,10 @@
     "Kursus berhasil di daftarkan. Selamat Belajar!": "Courses has been registered. Happy learn!",
     "Tidak bisa menggunakan metode pembayaran otomatis untuk kursus gratis": "Cannot use automatic payment method for free courses",
 
+    "Riwayat Transaksi": "Transaction History",
+    "Tanggal": "Date",
+    "Harga": "Price",
+
     "Berhasil Menghapus Section Beserta Video": "Successfully Deleted Section and Video",
     "Drag / Klik untuk mengunggah sampul": "Drag / Click/ to upload cover"
 }

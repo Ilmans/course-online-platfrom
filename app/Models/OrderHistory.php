@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -18,4 +19,14 @@ class OrderHistory extends Model
         'price',
         'status',
     ];
+
+
+    public function course (){
+        return $this->belongsTo(Course::class)->select(['name','slug','id']);
+    }
+
+    public function getCreatedAtAttribute($value){
+
+    return Carbon::parse($value)->format('F d, Y');
+    }
 }
