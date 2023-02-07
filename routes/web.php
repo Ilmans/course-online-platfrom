@@ -9,6 +9,7 @@ use App\Http\Controllers\Instructor\ContentController;
 use App\Http\Controllers\Instructor\InstructorController;
 use App\Http\Controllers\Instructor\ManageCourseController;
 use App\Http\Controllers\MidtransCallbackController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\setLocale;
 use App\Http\Controllers\User\CourseController as UserCourseController;
 use App\Http\Controllers\User\ProgressVideoController;
@@ -29,7 +30,8 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [HomeController::class,'index'] )->name('home');
-
+Route::get('/contact_us', [PageController::class,'contactUs'] )->name('contact_us');
+Route::get('/{page:slug}', [PageController::class,'index'] )->name('page');
 Route::get('/course/{course:slug}', [CourseController::class,'show'] )->name('course.show');
 Route::get('/courses/search', [CourseController::class,'search'] )->name('courses.search')->middleware('filter');
 Route::post('/midtrans/callback',[MidtransCallbackController::class,'index']);

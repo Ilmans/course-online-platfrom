@@ -2,7 +2,7 @@ import { Link, router, usePage } from "@inertiajs/react";
 import React from "react";
 
 function HeaderTop() {
-    const { locale } = usePage().props;
+    const { locale, config } = usePage().props;
 
     const setLocale = (locale) => {
         router.post(route("locale"), { locale });
@@ -21,26 +21,14 @@ function HeaderTop() {
                                         <ul className="rbt-information-list">
                                             <li>
                                                 <a href="#">
-                                                    <i className="fab fa-instagram" />
-                                                    100k{" "}
-                                                    <span className="d-none d-xxl-block">
-                                                        Followers
-                                                    </span>
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <a href="#">
-                                                    <i className="fab fa-facebook-square" />
-                                                    500k{" "}
-                                                    <span className="d-none d-xxl-block">
-                                                        Followers
-                                                    </span>
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <a href="#">
                                                     <i className="feather-phone" />
-                                                    +1-202-555-0174
+                                                    {config.site_phone}
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="#">
+                                                    <i className="feather-mail" />
+                                                    {config.site_email}
                                                 </a>
                                             </li>
                                         </ul>
@@ -62,8 +50,9 @@ function HeaderTop() {
                                                             src="/images/icons/hand-emojji.svg"
                                                             alt="Hand Emojji Images"
                                                         />{" "}
-                                                        Intro price. Get Histudy
-                                                        for Big Sale -95% off.
+                                                        Intro price. Get{" "}
+                                                        {config.site_name} for
+                                                        Big Sale -95% off.
                                                     </span>
                                                 </div>
                                             </div>
@@ -76,22 +65,22 @@ function HeaderTop() {
                                     <div className="header-info d-none d-xl-block">
                                         <ul className="social-share-transparent">
                                             <li>
-                                                <a href="#">
+                                                <a href={config.facebook}>
                                                     <i className="fab fa-facebook-f" />
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="#">
+                                                <a href={config.twitter}>
                                                     <i className="fab fa-twitter" />
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="#">
+                                                <a href={config.linkedin}>
                                                     <i className="fab fa-linkedin-in" />
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="#">
+                                                <a href={config.instagram}>
                                                     <i className="fab fa-instagram" />
                                                 </a>
                                             </li>

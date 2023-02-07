@@ -10,12 +10,16 @@ function SingleCourse({course,responsive,...props}) {
           className={`${
               responsive ? responsive : "col-lg-4 col-md-6 col-sm-12 col-12"
           }`}
-        
       >
           <div className="rbt-card variation-01 rbt-hover">
               <div className="rbt-card-img">
                   <Link href={route("course.show", course.slug)}>
-                      <img src={course.thumbnail} alt={course.name} width="100px"  height="100px"/>
+                      <img
+                          src={course.thumbnail}
+                          alt={course.name}
+                          width="100px"
+                          height="100px"
+                      />
                   </Link>
 
                   {course.discount != null ? (
@@ -39,7 +43,6 @@ function SingleCourse({course,responsive,...props}) {
                       <div className="rbt-bookmark-btn">
                           <Link
                               className="rbt-round-btn a"
-                             
                               title="Bookmark"
                               href="#"
                           >
@@ -48,7 +51,10 @@ function SingleCourse({course,responsive,...props}) {
                       </div>
                   </div>
                   <h4 className="rbt-card-title">
-                      <Link className='a' href={route("course.show", course.slug)}>
+                      <Link
+                          className="a"
+                          href={route("course.show", course.slug)}
+                      >
                           {course.name}
                       </Link>
                   </h4>
@@ -62,7 +68,9 @@ function SingleCourse({course,responsive,...props}) {
                           {course.summary.total_students} Pelajar
                       </li>
                   </ul>
-                  <p className="rbt-card-text">{course.about}</p>
+                  <p className="rbt-card-text">
+                      {course.about.substring(0, 50)}...
+                  </p>
                   <div className="rbt-author-meta mb--10">
                       <div className="rbt-avater">
                           <a href="#">
@@ -73,15 +81,23 @@ function SingleCourse({course,responsive,...props}) {
                           </a>
                       </div>
                       <div className="rbt-author-info">
-                          By <Link className='a' href="profile.html">{course.instructor.name}</Link>{" "}
-                          In <Link className='a' href="#">{course.category}</Link>
+                          By{" "}
+                          <Link className="a" href="profile.html">
+                              {course.instructor.name}
+                          </Link>{" "}
+                          In{" "}
+                          <Link className="a" href="#">
+                              {course.category}
+                          </Link>
                       </div>
                   </div>
                   <div className="rbt-card-bottom">
                       <div className="rbt-price">
                           Rp.{" "}
                           <span className="current-price">
-                              {course.discount != null ? course.discount.price.toLocaleString() : course.price.toLocaleString()}
+                              {course.discount != null
+                                  ? course.discount.price.toLocaleString()
+                                  : course.price.toLocaleString()}
                           </span>
                           <span className="off-price">
                               {course.discount != null
