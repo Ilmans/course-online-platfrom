@@ -55,6 +55,7 @@ Route::middleware('auth')->group(function () {
     Route::post('profile_photo/update', [UserSettingController::class,'updateAvatar'] )->name('user.avatar.update');
     Route::post('cover/update', [UserSettingController::class,'updateCover'] )->name('user.cover.update');
     Route::post('social_links/update', [UserSettingController::class,'updateSocialLinks'] )->name('user.social_links.update');
+    Route::post('sign/update', [UserSettingController::class,'updateSign'] )->name('user.sign.update');
     // update password
     Route::post('password/update', [UserSettingController::class,'updatePassword'] )->name('user.password.update');
     // submit review

@@ -3,6 +3,7 @@ import Toaster from "../../Components/Libs/Toaster";
 import LiTab from "../../Components/LiTab";
 import ChangePassword from "../../Components/UserSetting/ChangePassword";
 import ProfileForm from "../../Components/UserSetting/ProfileForm";
+import Signature from "../../Components/UserSetting/Signature";
 import SocialLinks from "../../Components/UserSetting/SocialLinks";
 import UploadAvatar from "../../Components/UserSetting/UploadAvatar";
 import UploadCover from "../../Components/UserSetting/UploadCover";
@@ -24,7 +25,7 @@ function Settings({ user }) {
                             {/* End Dashboard Top  */}
                             <div className="row g-5">
                                 {/* leftbar */}
-                                <LeftBar  />
+                                <LeftBar />
                                 {/*  */}
 
                                 <div className="col-lg-9">
@@ -53,6 +54,10 @@ function Settings({ user }) {
                                                     <LiTab
                                                         title="Social Media"
                                                         target="#social"
+                                                    />
+                                                    <LiTab
+                                                        title="Tanda Tangan"
+                                                        target="#sign"
                                                     />
                                                 </ul>
                                             </div>
@@ -120,6 +125,16 @@ function Settings({ user }) {
                                                             user.social_links
                                                         }
                                                     />
+                                                    {/* End Profile Row  */}
+                                                </div>
+                                                <div
+                                                    className="tab-pane fade"
+                                                    id="sign"
+                                                    role="tabpanel"
+                                                    aria-labelledby="social-tab"
+                                                >
+                                                    {/* Start Profile Row  */}
+                                                    <Signature />
                                                     {/* End Profile Row  */}
                                                 </div>
                                             </div>

@@ -1,6 +1,7 @@
 import { useForm } from "@inertiajs/react";
 import React from "react";
 import InputLabel from "../InputLabel";
+import Signature from "./Signature";
 
 function ProfileForm({ user }) {
     const { data, setData, processing, post, errors } = useForm({
@@ -132,7 +133,7 @@ function ProfileForm({ user }) {
                 </div>
                 {errors.bio && <p className="invalid-text">{errors.bio}</p>}
             </div>
-
+           
             <div className="col-12 mt--20">
                 <div className="rbt-form-group">
                     <button type="submit" className="rbt-btn btn-gradient">
