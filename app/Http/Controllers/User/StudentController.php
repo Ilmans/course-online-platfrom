@@ -19,7 +19,6 @@ class StudentController extends Controller
     {
         $activeCourses = fn() => $this->studentCourseRepository->getEnrolledCourses($request->user(), 0);
         $completedCourses =  fn() => $this->studentCourseRepository->getEnrolledCourses($request->user(), 1);
-     
         return inertia('User/Student/Courses' , compact('activeCourses', 'completedCourses'));
     }
     // profile settings page
@@ -36,5 +35,12 @@ class StudentController extends Controller
         $request['work_as'] = json_encode(explode(',', $request->work_as));
         $request->user()->update($request->all());
         return back()->with(['flash' => ['type' => 'success', 'message' => 'Profile information updated successfully']]);
+    }
+
+    //  history transaksi /pembayaran
+    public function orderHistories(Request $request){
+
+        $orderHistories = $request->user()->orderHistories()->with('course')->get();
+        return inertia('User/Student/OrderHistories',compact('orderHistories'));
     }
 }
