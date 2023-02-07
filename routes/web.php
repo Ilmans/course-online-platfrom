@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\DownloadablePageController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Instructor\ContentController;
 use App\Http\Controllers\Instructor\InstructorController;
@@ -40,6 +41,9 @@ Route::middleware('auth')->group(function () {
     //user & student
     Route::get('/my_courses', [StudentController::class,'courses'] )->name('student.courses');
     Route::get('/order_histories',[StudentController::class,'orderHistories'])->name('student.order.histories');
+
+    route::get('/invoice/{order_history:id}', [DownloadablePageController::class,'invoice'] )->name('invoice');
+
     Route::get('/checkout/{course:slug}', [CheckoutController::class,'index'] )->name('course.checkout');
     Route::post('/checkout/do_payment', [CheckoutController::class,'doPayment'] )->name('course.do_payment');
     Route::delete('/cancel_payment/{order_history:id}', [CheckoutController::class,'cancelPayment'] )->name('course.cancel_payment');

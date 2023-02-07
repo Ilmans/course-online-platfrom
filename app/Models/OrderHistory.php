@@ -25,6 +25,10 @@ class OrderHistory extends Model
         return $this->belongsTo(Course::class)->select(['name','slug','id']);
     }
 
+    public function user (){
+        return $this->belongsTo(User::class)->select(['last_name','id','first_name','email','phone']);
+    }
+
     public function getCreatedAtAttribute($value){
 
     return Carbon::parse($value)->format('F d, Y');
