@@ -1,0 +1,93 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+
+    color: #333;
+    background: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body .invoice-wrapper {
+    width: 800px;
+    margin-top: 20px;
+    border-radius: 5px;
+    background: #fff;
+    padding: 30px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+}
+
+body .invoice-wrapper .invoice-header {
+    display: flex;
+    margin-top: 30px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.invoice-wrapper .invoice-header .invoice-info {
+    line-height: 0.5;
+}
+.invoice-info h1 {
+    font-size: 30px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+}
+.invoice-info p {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.invoice-wrapper hr {
+    margin: 30px 0;
+    border: 1px solid #ddd;
+}
+
+.invoice-body .invoice-body-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    line-height: 0.5;
+}
+
+
+.invoice-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+.invoice-body table thead tr {
+    background: #f4f4f4;
+}
+.invoice-body table tbody tr td {
+  
+    padding: 10px 0;
+    margin-top: 10px;
+}
+.invoice-body table thead tr th {
+    padding: 10px 0;
+
+    text-align: left;
+    font-size: 14px;
+    color: #333;
+    border-bottom: 1px solid #ddd;
+    
+}
+
+.invoice-wrapper .footer {
+  height: 100px;
+  display: flex;
+align-items: end;
+ 
+}
+.footer .footer-color {
+  height: 40px;
+  width: 100%;
+  background: #f4f4f4;
+}

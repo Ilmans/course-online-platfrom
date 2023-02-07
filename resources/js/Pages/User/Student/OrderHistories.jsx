@@ -54,6 +54,7 @@ function OrderHistories({ orderHistories }) {
                                                                     )}
                                                                 </th>
                                                                 <th>Status</th>
+                                                                <th></th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -86,6 +87,7 @@ function OrderHistories({ orderHistories }) {
                                                                                 history.created_at
                                                                             }
                                                                         </td>
+
                                                                         <td>
                                                                             {history.price.toLocaleString()}
                                                                         </td>
@@ -107,6 +109,53 @@ function OrderHistories({ orderHistories }) {
                                                                                     history.status
                                                                                 }
                                                                             </span>
+                                                                        </td>
+                                                                        <td>
+                                                                            {history.status ==
+                                                                            "success" ? (
+                                                                                <>
+                                                                                    <button
+                                                                                        onClick={() => {
+                                                                                            // go to new tab
+                                                                                            window.open(
+                                                                                                route(
+                                                                                                    "invoice",
+                                                                                                    history.id
+                                                                                                ),
+                                                                                                "_blank"
+                                                                                            );
+                                                                                        }}
+                                                                                        className="btn btn-sm  btn-primary"
+                                                                                    >
+                                                                                        {__(
+                                                                                            "Faktur"
+                                                                                        )}{" "}
+                                                                                        <i className="fas fa-eye"></i>
+                                                                                    </button>
+                                                                                </>
+                                                                            ) : (
+                                                                                <>
+                                                                                    {history.payment_details !=
+                                                                                        null && (
+                                                                                        <button
+                                                                                            onClick={() => {
+                                                                                                window.open(
+                                                                                                    JSON.parse(
+                                                                                                        history.payment_details
+                                                                                                    )
+                                                                                                        .pdf_url,
+                                                                                                    "_blank"
+                                                                                                );
+                                                                                            }}
+                                                                                            className="btn btn-sm btn-secondary"
+                                                                                        >
+                                                                                            {__(
+                                                                                                "Download"
+                                                                                            )}
+                                                                                        </button>
+                                                                                    )}
+                                                                                </>
+                                                                            )}
                                                                         </td>
                                                                     </tr>
                                                                 )
