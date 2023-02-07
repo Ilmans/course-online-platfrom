@@ -66,6 +66,9 @@ class CheckoutController extends Controller
 
     public function cancelPayment(OrderHistory $orderHistory,Request $request){
       
+        if($orderHistory->status == 'success'){
+              return redirect()->route('student.courses')->with(['flash' => ['type' => 'success' , 'message' => __("Pembayaran berhasil di konfirmasi, tidak bisa dihapus!")]]);
+        }
         $orderHistory->delete();
         return redirect()->route('home')->with(['flash' => [
             'type' => 'success',

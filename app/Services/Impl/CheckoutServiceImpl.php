@@ -7,6 +7,7 @@ use App\Models\Enrollment;
 use App\Models\OrderHistory;
 use App\Services\CheckoutService;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Log;
 
 class CheckoutServiceImpl implements CheckoutService {
 
@@ -40,12 +41,12 @@ class CheckoutServiceImpl implements CheckoutService {
 
       public function successPayment($userId,$orderId): void
        {
-          $orderHistory = OrderHistory::whereOrderReference($orderId)->first();
-         
-            $orderHistory->update(['status','success']);
+            $history = OrderHistory::whereOrderReference($orderId)->first();
+            $history->status = 'success';
+            $history->save();
             Enrollment::create([
                 'user_id' => $userId,
-                'course_id' => $orderHistory->course_id,
+                'course_id' => $history->course_id,
                 'progress' => 0,
                 'is_completed' => false,
             ]);

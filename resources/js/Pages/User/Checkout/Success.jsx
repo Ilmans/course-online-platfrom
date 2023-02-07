@@ -57,6 +57,22 @@ function Success({ order_history, bank_list }) {
                                             </p>
                                         </p>
                                     )}
+                                    {order_history.payment_details != null && (
+                                        <>
+                                            <button
+                                                onClick={() => {
+                                                    window.location.href =
+                                                        JSON.parse(
+                                                            order_history.payment_details
+                                                        ).pdf_url;
+                                                }}
+                                                className="btn  btn-dark"
+                                            >
+                                                {__("Unduh")}
+                                            </button>{" "}
+                                            <br />
+                                        </>
+                                    )}
                                     <button className="btn  btn-primary">
                                         Hubungi Admin
                                     </button>{" "}
