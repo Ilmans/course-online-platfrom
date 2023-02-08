@@ -1,5 +1,6 @@
+import { Link } from "@inertiajs/react";
 import React from "react";
-
+import { __ } from "../../Libs/Lang";
 function Aside({
     setSidebarHovered,
     setSidebarToggled,
@@ -35,37 +36,44 @@ function Aside({
             {/*navigation*/}
             <ul className="metismenu " id="menu">
                 <li
-                    onClick={(e) => {
-                        // find ul inside this li
-                        const ul = e.target.closest("li").querySelector("ul");
-                        // if ul is not null
-                        if (ul) {
-                            // toggle d-none class
-                            ul.classList.toggle("d-none");
-                        }
-                    }}
-                    className=" "
+                    className={
+                        route().current("admin.dashboard") ? "mm-active" : ""
+                    }
                 >
-                    <a href="javascript:;" className="has-arrow">
+                    <Link href={route("admin.dashboard")}>
                         <div className="parent-icon">
                             <i className="bi bi-house-fill" />
                         </div>
                         <div className="menu-title">Dashboard</div>
-                    </a>
+                    </Link>
+                </li>
+                <li
+                    onClick={(e) => {
+                        const ul = e.target.closest("li").querySelector("ul");
+                        if (ul) {
+                            ul.classList.toggle("d-none");
+                        }
+                    }}
+                >
+                    <Link href="javascript:;" className="has-arrow">
+                        <div className="parent-icon">
+                            <i className="bi  bi-book-half" />
+                        </div>
+                        <div className="menu-title">{__("Kursus")}</div>
+                    </Link>
                     <ul className="d-none">
-                        <li>
+                        <li
+                            className={
+                                route().current("admin.courses.categories")
+                                    ? "mm-active"
+                                    : ""
+                            }
+                        >
                             {" "}
-                            <a href="index.html">
+                            <Link href={route("admin.courses.categories")}>
                                 <i className="bi bi-circle" />
-                                Default
-                            </a>
-                        </li>
-                        <li>
-                            {" "}
-                            <a href="index2.html">
-                                <i className="bi bi-circle" />
-                                Alternate
-                            </a>
+                                {__("Kategori")}
+                            </Link>
                         </li>
                     </ul>
                 </li>

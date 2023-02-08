@@ -25,7 +25,8 @@ function Admin({ children }) {
                 sidebarHovered={sidebarHovered}
                 sidebarToggled={sidebarToggled}
             />
-            {children}
+
+            <main className="page-content">{children}</main>
         </div>
     );
 }
