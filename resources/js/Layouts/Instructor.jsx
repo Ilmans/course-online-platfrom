@@ -1,43 +1,32 @@
+import { usePage } from "@inertiajs/react";
+import "../css/admin.css";
+import "../css/admin-light-theme.css";
+import "../css/admin-header-colors.css";
+import "../css/admin-dark-theme.css";
+import "../css/bootstrap-extended.css";
+import React from "react";
+import AsideInstructor from "./Dashboard/AsideInstructor";
+import Header from "./Dashboard/Header";
 
-import React, { useState } from "react";
-import "../../scss/instructor.scss";
 function Instructor({ children }) {
-    const [toggled, setToggled] = useState(false);
+    const [sidebarHovered, setSidebarHovered] = React.useState(false);
+    const [sidebarToggled, setSidebarToggled] = React.useState(false);
     return (
-        <>
-            <div id="wrapper" className={toggled ? "toggled" : ""}>
-                <aside id="sidebar-wrapper">
-                    <div className="sidebar-brand">
-                        <h2>Logo</h2>
-                    </div>
-                    <ul className="sidebar-nav">
-                        <li className="active">
-                            <a href="#">
-                                <i className="fa fa-home" />
-                                Home
-                            </a>
-                        </li>
-                    </ul>
-                </aside>
-                <div id="navbar-wrapper">
-                    <nav className="navbar navbar-inverse">
-                        <div className="container-fluid">
-                            <div className="navbar-header">
-                                <button
-                                    href="#"
-                                    onClick={() => setToggled(!toggled)}
-                                    className="navbar-brand"
-                                    id="sidebar-toggle"
-                                >
-                                    <i className="fa fa-bars" />
-                                </button>
-                            </div>
-                        </div>
-                    </nav>
-                </div>
-                <section id="content-wrapper">{children}</section>
-            </div>
-        </>
+        <div
+            className={`wrapper ${sidebarToggled ? "toggled" : ""} ${
+                sidebarHovered ? "sidebar-hovered" : ""
+            }`}
+        >
+            <Header />
+
+            <AsideInstructor
+                setSidebarHovered={setSidebarHovered}
+                setSidebarToggled={setSidebarToggled}
+                sidebarHovered={sidebarHovered}
+                sidebarToggled={sidebarToggled}
+            />
+            <main className="page-content">{children}</main>
+        </div>
     );
 }
 

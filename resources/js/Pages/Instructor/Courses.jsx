@@ -3,6 +3,8 @@ import React, { useEffect } from "react";
 import { Modal } from "react-bootstrap";
 import Instructor from "../../Layouts/Instructor";
 import useLoading from "../../Hooks/useLoading";
+import BreadCrumb from "../../Components/Dashboard/BreadCrumb";
+import AbsoluteLoad from "../../Components/AbsoluteLoad";
 function Courses() {
     const [courses, setCourses] = React.useState([]);
     const loading = useLoading(courses);
@@ -79,77 +81,158 @@ function Courses() {
                     </Modal.Footer>
                 </form>
             </Modal>
-            <div className="breadcrumb mt-4 p-4">
-                <h2>Kursus</h2>
-            </div>
-            <div className="row mt-4 p-4 justify-content-between align-items-center">
-                <div className="col-5">
-                    <div className="input-group">
-                        <input
-                            type="text"
-                            className="form-control "
-                            placeholder="Search"
-                        />
-                        <div className="input-group-btn">
-                            <button className="btn btn-default" type="submit">
-                                <i className="fa fa-search" />
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                <div className="col-2 ">
-                    <button
-                        onClick={() => {
-                            setShowPopup(true);
-                        }}
-                        className="btn btn-dark"
-                    >
-                        New Course
-                    </button>
-                </div>
-            </div>
-            {/* spinner */}
-            {loading ? (
-                <div className="row mt-4 p-4">
-                    <i className="fa fa-spinner fa-spin fa-3x fa-fw" />
-                </div>
-            ) : (
-                <>
-                    {courses.map((course, i) => (
-                        <div key={i} className="p-4 ">
-                            <div className="course-wrapper">
-                                <div className="course-info">
-                                    <img
-                                        src={
-                                            course.thumbnail
-                                                ? course.thumbnail
-                                                : "https://fastly.picsum.photos/id/7/640/480.jpg?hmac=l4w7VYmidtz4JdEW4PUw6-_ZpKuJlzgS62jgwR_JqV0"
-                                        }
-                                        alt=""
-                                    />
-                                    <div className="title">
-                                        <h3>{course.name}</h3>
-                                        <p>{course.status}</p>
-                                    </div>
-                                </div>
-                                <div className="information">
-                                    {/* <div className="indicator">
-                                        <div className="filler" />
-                                    </div> */}
-                                    <Link
-                                        href={route(
-                                            "instructor.course.basics",
-                                            course.id
-                                        )}
+            <BreadCrumb page="Courses" subpage="Semua Kursus" />
+
+            {/*end breadcrumb*/}
+            <div className="card">
+                <div className="card-header py-3">
+                    <div className="row align-items-center m-0">
+                        <div className="col-md-3 col-12 me-auto mb-md-0 mb-3">
+                            <div className="input-group">
+                                <input
+                                    type="text"
+                                    className="form-control "
+                                    placeholder="Search"
+                                />
+                                <div className="input-group-btn">
+                                    <button
+                                        className="btn btn-default"
+                                        type="submit"
                                     >
-                                        Manage/Edit
-                                    </Link>
+                                        <i className="bi bi-search" />
+                                    </button>
                                 </div>
                             </div>
                         </div>
-                    ))}
-                </>
-            )}
+                        <div className="col-md-2 col-6">
+                            <button
+                                onClick={() => {
+                                    setShowPopup(true);
+                                }}
+                                style={{
+                                    width: "100%",
+                                }}
+                                className="btn  btn-sm btn-dark"
+                            >
+                                New Course
+                            </button>
+                        </div>
+                        <div className="col-md-2 col-6">
+                            <select className="form-select">
+                                <option>Status</option>
+                                <option>Active</option>
+                                <option>Disabled</option>
+                                <option>Show all</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div className="card-body">
+                    <div className="table-responsive">
+                        {loading ? (
+                            <>
+                                <div className="row mt-4 p-4 spinnerwrapper">
+                                    <i className="fa fa-spinner fa-spin fa-3x fa-fw" />
+                                </div>
+                            </>
+                        ) : (
+                            <table className="table align-middle table-striped">
+                                <tbody>
+                                    {courses.map((course, i) => (
+                                        <tr keu={i}>
+                                            <td className="productlist">
+                                                <a
+                                                    className="d-flex align-items-center gap-2"
+                                                    href="#"
+                                                >
+                                                    <div className="product-box">
+                                                        <img
+                                                            src={
+                                                                course.thumbnail
+                                                                    ? course.thumbnail
+                                                                    : "https://fastly.picsum.photos/id/7/640/480.jpg?hmac=l4w7VYmidtz4JdEW4PUw6-_ZpKuJlzgS62jgwR_JqV0"
+                                                            }
+                                                            alt=""
+                                                        />
+                                                    </div>
+                                                    <div>
+                                                        <h6 className="mb-0 product-title">
+                                                            {course.name}
+                                                        </h6>
+                                                    </div>
+                                                </a>
+                                            </td>
+
+                                            <td>
+                                                <span
+                                                    className={`badge rounded-pill bg-${
+                                                        course.status ==
+                                                        "published"
+                                                            ? "success"
+                                                            : "warning"
+                                                    }`}
+                                                >
+                                                    {course.status}
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                <div className="d-flex align-items-center gap-3 fs-6">
+                                                    {/* <div className="indicator">
+                                        <div className="filler" />
+                                    </div> */}
+                                                    <Link
+                                                        className="text-primary"
+                                                        href={route(
+                                                            "instructor.course.basics",
+                                                            course.id
+                                                        )}
+                                                    >
+                                                        <i className="bi bi-eye-fill" />{" "}
+                                                        Manage/Edit
+                                                    </Link>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        )}
+                    </div>
+                    {/* <nav
+                        className="float-end mt-4"
+                        aria-label="Page navigation"
+                    >
+                        <ul className="pagination">
+                            <li className="page-item disabled">
+                                <a className="page-link" href="#">
+                                    Previous
+                                </a>
+                            </li>
+                            <li className="page-item active">
+                                <a className="page-link" href="#">
+                                    1
+                                </a>
+                            </li>
+                            <li className="page-item">
+                                <a className="page-link" href="#">
+                                    2
+                                </a>
+                            </li>
+                            <li className="page-item">
+                                <a className="page-link" href="#">
+                                    3
+                                </a>
+                            </li>
+                            <li className="page-item">
+                                <a className="page-link" href="#">
+                                    Next
+                                </a>
+                            </li>
+                        </ul>
+                    </nav> */}
+                </div>
+            </div>
         </>
     );
 }
