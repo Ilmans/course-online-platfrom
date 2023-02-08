@@ -60,7 +60,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/cancel_payment/{order_history:id}', [CheckoutController::class,'cancelPayment'] )->name('course.cancel_payment');
     Route::get('/checkout/success/{OrderID}', [CheckoutController::class,'success'] )->name('course.checkout.success');
 
-    Route::get('/profile_settings', [StudentController::class,'settings'] )->name('user.settings');
+    Route::get('/_/profile_settings', [StudentController::class,'settings'] )->name('user.settings');
     Route::post('profile_information/update', [StudentController::class,'updateProfileInformation'] )->name('user.profile-information.update');
     // update profile photo
     Route::post('profile_photo/update', [UserSettingController::class,'updateAvatar'] )->name('user.avatar.update');
@@ -73,8 +73,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/submit/review', [UserReviewController::class,'store'] )->name('review.store');
 
     // instructor
-    Route::get('/instructor/courses',[InstructorController::class,'courses'])->name('instructor.courses');
-    Route::post('instructor/course/create',[ManageCourseController::class,'store'])->name('instructor.course.store');
+    Route::get('/instructor/courses',[InstructorController::class,'courses'])->name('instructor.courses')->middleware('instructor');
+    Route::post('instructor/course/create',[ManageCourseController::class,'store'])->name('instructor.course.store')->middleware('instructor');
 
 
     Route::middleware('manage.contents')->group(function (

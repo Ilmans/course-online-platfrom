@@ -67,5 +67,6 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'filter' => \App\Http\Middleware\FilterMiddleware::class,
         'manage.contents' => \App\Http\Middleware\ManageContentsMiddleware::class,
+        'instructor' => \App\Http\Middleware\InstructorMiddleware::class,
     ];
 }

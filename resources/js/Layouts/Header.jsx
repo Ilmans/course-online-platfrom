@@ -57,7 +57,7 @@ const Header = () => {
                                                 />
                                             </div>
                                             <span className="category-text d-none d-xl-block">
-                                                Alur Belajar
+                                                {__("Topik")}
                                             </span>
                                         </div>
                                         <Categories />
