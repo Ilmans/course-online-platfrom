@@ -41,6 +41,12 @@ function Topic({ category, filters }) {
             preserveScroll: true,
             preserveState: true,
             onSuccess: (data) => {
+                if (saveFilters.page || saveFilters.subcategorie) {
+                    //    scrill to #filter
+                    document
+                        .querySelector("#filtercourse")
+                        .scrollIntoView({ behavior: "smooth" });
+                }
                 setResults(data.props.filtered);
                 setSubCategories(data.props.subcategories);
                 setRating(data.props.rating);

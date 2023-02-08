@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 function Categories() {
     const { categoriesHeader } = usePage().props;
     const [activeTab, setActiveTab] = useState(0);
+    const [activeCategory, setActiveCategory] = useState(0);
     const [subcategories, setSubcategories] = useState([]);
 
     useEffect(() => {
@@ -12,6 +13,7 @@ function Categories() {
                 (category) => category.id == activeTab
             );
             setSubcategories(categoriesHeader[findindex].children);
+            setActiveCategory(categoriesHeader[findindex]);
         }
     }, [activeTab]);
 
@@ -78,9 +80,10 @@ function Categories() {
                                                             <Link
                                                                 href={
                                                                     route(
-                                                                        "courses.search"
+                                                                        "courses.topic",
+                                                                        activeCategory.slug
                                                                     ) +
-                                                                    `?category=${activeTab}&subcategorie=${subcategory.id}`
+                                                                    `?&subcategorie=${subcategory.id}`
                                                                 }
                                                             >
                                                                 {
