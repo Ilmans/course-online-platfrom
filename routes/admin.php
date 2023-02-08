@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminCategoryController;
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\AdminCourseController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -11,5 +12,7 @@ Route::middleware('admin')->group(function(){
    Route::get('/categories', [AdminCategoryController::class,'index'] )->name('admin.courses.categories');
    Route::post('/categories', [AdminCategoryController::class,'store'] )->name('admin.courses.categories.store');
    Route::delete('/categories/{id}', [AdminCategoryController::class,'destroy'] )->name('admin.courses.categories.destroy');
+
+   Route::get('/courses', [AdminCourseController::class,'index'] )->name('admin.courses');
 })
 ?>

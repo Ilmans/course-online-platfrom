@@ -71,6 +71,15 @@ class CourseRepository
                 $q->havingRaw('AVG(reviews.rating) >= ?', [$request->rating]);
             });
         });
+        // filter by category if exist
+        $query->when($request->category, function ($q) use ($request) {
+            if($request->category == 'all'){
+                return $q;
+            }
+            $q->whereHas('categories', function (Builder $q) use ($request) {
+                $q->whereParentId(null)->where('category_id', $request->category);
+            });
+        });
       // filter by subcategory if exist
         $query->when($request->subcategorie, function ($q) use ($request) {
             $q->whereHas('categories', function (Builder $q) use ($request) {

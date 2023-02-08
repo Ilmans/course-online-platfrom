@@ -8,15 +8,19 @@ function Pagination({ meta, links }) {
             <div className="col-lg-12 mt--60">
                 <nav>
                     <ul className="rbt-pagination">
-                       
                         {meta.links.map((link, index) => (
                             <li
                                 key={index}
+                                disabled={!link.url}
                                 aria-label={link.label}
                                 className={link.active ? "active" : ""}
                             >
-                                <Link href={link.url}>
-                                   <span dangerouslySetInnerHTML={{ __html: link.label }} />
+                                <Link href={link.url ? link.url : "#"}>
+                                    <span
+                                        dangerouslySetInnerHTML={{
+                                            __html: link.label,
+                                        }}
+                                    />
                                 </Link>
                             </li>
                         ))}
