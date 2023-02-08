@@ -1917,3 +1917,133 @@ a {
   margin-right: 10px;
   border: 1px solid #ddd;
 }
+
+
+
+.modall {
+  font-size: 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  background-color: #ffffff;
+  /* full sahdow */
+  shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2);
+  border: 2px solid #e5e5e5;
+  /* cant scroll on back this */
+  overflow: hidden;
+  transform: scale(1.2);
+  transition: all 0.3s ease;
+  
+ 
+}
+.dark-popup {
+  background-color: red;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+ 
+}
+.modall > .header {
+  width: 100%;
+  border-bottom: 1px solid gray;
+  font-size: 18px;
+  text-align: center;
+ 
+}
+.modall > .content {
+  width: 100%;
+  padding: 10px 5px;
+}
+.modall > .actions {
+  width: 100%;
+  padding: 10px 5px;
+  margin: auto;
+  text-align: center;
+}
+.modall > .close {
+  cursor: pointer;
+  position: absolute;
+  display: block;
+  padding: 2px 5px;
+  line-height: 20px;
+  right: -10px;
+  top: -10px;
+  transform: scale(1.2);
+  z-index: 9999 !important;
+  font-size: 24px;
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #cfcece;
+}
+
+.video-wrapper {
+  
+  gap: 20px;
+  margin-top: 20px;
+  border: 1px solid black;
+  padding: 20px;
+  border-radius: 5px;
+  position: relative;
+  animation: fadein 0.5s;
+  -moz-animation: fadein 0.5s; /* Firefox */
+  transition: all 0.5s ease-in-out;
+
+}
+
+.video-wrapper .btn-delete {
+  position: absolute;
+  top: 0;
+  right: 0;
+  border: 0;
+  background-color: transparent;
+  color: #484646;
+  font-size: 20px;
+  cursor: pointer;
+  
+}
+
+
+
+// 
+
+ .single-video-list {
+	
+  display: flex;
+
+  align-items: center;
+  background-color: black !important;
+  padding: 10px;
+  justify-content: space-between;
+}
+.single-video-list .left {
+  display: flex;
+	flex-direction: row;
+  align-items: center;
+  gap: 10px;
+	
+}
+.left button {
+	border: 0;
+	background-color: transparent;
+	color: #484646;
+	font-size: 20px;
+	cursor: pointer;
+}
+.single-video-list .left  a {
+  margin: 0 0 0 5px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #484646;
+	cursor: pointer;
+}
+
+.table-information {
+  display: none;
+}
+.table-information.active {
+  display: table;
+  width: 100%;
+  background-color: rgb(255, 255, 255);
+}

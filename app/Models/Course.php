@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
@@ -41,6 +42,8 @@ class Course extends Model
        return $rating != null ? round($rating) : 0;
 
     }
+
+    
     public function getThumbnailAttribute($value)
     {
         if (filter_var($value, FILTER_VALIDATE_URL)) {
