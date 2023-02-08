@@ -23,28 +23,32 @@ function FilterByLevels({ levels, setSaveFilters, loading, saveFilters }) {
     return (
         <FilterSection title="Levels">
             <ul className="rbt-sidebar-list-wrapper lavels-list-check">
-              
-                    <>
-                        {Object.keys(levels).map((level, index) => (
-                            <li key={index} className="rbt-check-group">
-                                <input
-                                    id={`level-${level}`}
-                                    value={level}
-                                    onChange={handleLevels}
-                                    checked={selectedLevels == level}
-                                    type="checkbox"
-                                    name="lavels-list-1"
-                                />
-                                <label htmlFor={`level-${level}`}>
-                                    {level}
-                                    <span className="rbt-lable count">
-                                        {levels[level]}
-                                    </span>
-                                </label>
-                            </li>
-                        ))}
-                    </>
-              
+                <>
+                    {Object.keys(levels).map((level, index) => (
+                        <li
+                            key={index}
+                            className={`rbt-check-group ${
+                                levels[level] == 0 ? "noactive" : ""
+                            }`}
+                        >
+                            <input
+                                id={`level-${level}`}
+                                value={level}
+                                onChange={handleLevels}
+                                disabled={levels[level] == 0}
+                                checked={selectedLevels == level}
+                                type="checkbox"
+                                name="lavels-list-1"
+                            />
+                            <label htmlFor={`level-${level}`}>
+                                {level}
+                                <span className="rbt-lable count">
+                                    {levels[level]}
+                                </span>
+                            </label>
+                        </li>
+                    ))}
+                </>
             </ul>
         </FilterSection>
     );

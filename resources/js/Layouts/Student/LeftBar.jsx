@@ -5,9 +5,9 @@ import { __ } from "../../Libs/lang";
 function LeftBar() {
     const { user } = usePage().props;
     return (
-        <div className="col-lg-3 d-non leftbar">
+        <div className="col-lg-3  leftbar">
             {/* Start Dashboard Sidebar  */}
-            <div className="rbt-default-sidebar sticky-top rbt-shadow-box rbt-gradient-border d-none d-lg-block">
+            <div className="rbt-default-sidebar sticky-top rbt-shadow-box rbt-gradient-border d-lg-block">
                 <div className="inner">
                     <div className="content-item-content">
                         <div className="rbt-default-sidebar-wrapper">

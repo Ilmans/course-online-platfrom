@@ -23,23 +23,21 @@ class CourseRepository
             ->withCount(['reviews', 'videos', 'students'])
             ->withSum('videos', 'duration');
     }
-    public function popularCourses($row = 6)
+    public function popularCourses($row = 6 , $course = null)
     {
+        $course = $course != null ? $course : Course::query();
 
-        return Cache::rememberForever('popularCourses', function () use ($row) {
-            $courses = self::relationForShow(Course::published())
+        return  CoursesResource::collection(self::relationsForList($course)
                 ->orderBy('students_count', 'desc')
                 ->orderBy('reviews_count', 'desc')
                 ->take($row)->published()
-                ->get();
-            return CoursesResource::collection($courses);
-        });
-    
+                ->get());
+       
     }
     public function similiarCourses($course)
     {
         $arrayTitle = explode(' ', $course->name);
-      Cache::rememberForever('similiarCourses'.$course->id,function() use ($arrayTitle,$course){
+      return Cache::rememberForever('similiarCourses'.$course->id,function() use ($arrayTitle,$course){
        return CoursesResource::collection(self::relationsForList(Course::published())
             ->where('id', '!=', $course->id)
             ->where(function ($q) use ($arrayTitle) {
@@ -57,9 +55,9 @@ class CourseRepository
         });
       //  return CoursesResource::collection($courses);
     }
-    public function filterCourses($request, $course = null)
+    public function filterCourses($request, $course = null) : Builder
     {
-        $query = $course ?? self::relationsForList(Course::published());
+        $query = $course != null ? self::relationsForList($course) : self::relationsForList(Course::query());
         // filter by keryword if exist
         $query->when($request->kw, function ($q) use ($request) {
             if ($q->where('name', 'like', '%' . $request->kw . '%')) {
@@ -67,25 +65,19 @@ class CourseRepository
             }
             $q->where('details', 'like', '%' . $request->kw . '%');
         });
-        // filter by category if exist
-        $query->when($request->category, function ($q) use ($request) {
-            $q->whereHas('categories', function (Builder $q) use ($request) {
-                $q->where('category_id', $request->category);
+        // filter by level if exist
+        $query->when($request->rating, function ($q) use ($request) {
+            $q->whereHas('reviews', function ($q) use ($request) {
+                $q->havingRaw('AVG(reviews.rating) >= ?', [$request->rating]);
             });
         });
-        // filter by subcategory if exist
+      // filter by subcategory if exist
         $query->when($request->subcategorie, function ($q) use ($request) {
             $q->whereHas('categories', function (Builder $q) use ($request) {
                 $q->whereIn(
                     'category_id',
                     explode(',', $request->subcategorie)
                 );
-            });
-        });
-        // filter by level if exist
-        $query->when($request->rating, function ($q) use ($request) {
-            $q->whereHas('reviews', function ($q) use ($request) {
-                $q->havingRaw('AVG(reviews.rating) >= ?', [$request->rating]);
             });
         });
         // filter by prices if exist
@@ -103,12 +95,28 @@ class CourseRepository
             }
             $q->where('level', $request->levels);
         });
+       
+        // sort by
+        // dd($query->withCount(['reviews'])->orderBy('reviews_count', 'desc')->take(4)->get());
+        $query->when($request->sort, function ($q) use ($request) {
+            
+            if ($request->sort == 'newest') {
+                return $q->orderBy('courses.id', 'desc');
+            }
+            if ($request->sort == 'price_low') {
+                return $q->orderBy('price', 'asc');
+            }
+            if ($request->sort == 'price_high') {
+                return $q->orderBy('price', 'desc');
+            }
+          
+        });
         return $query->published();
     }
-    public function getDataFilters($request)
+    public function getDataFilters($request , $course = null)
     {
         return CoursesResource::collection(
-            $this->filterCourses($request)
+            $this->filterCourses($request, $course)
                 ->paginate(12)
                 ->withQueryString()
         );
@@ -135,6 +143,9 @@ class CourseRepository
                 ->get()
         );
     }
+
+   
+  
 
     // content video group by section
 }

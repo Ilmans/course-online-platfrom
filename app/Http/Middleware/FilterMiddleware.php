@@ -17,15 +17,15 @@ class FilterMiddleware
      */
     public function handle(Request $request, Closure $next)
     {
-        if(!$request->category && $request->subcategorie){
-               $category_id = Category::where('id',$request->subcategorie)->exists() ? Category::find($request->subcategorie)->parent_id : null;
+        // if(!$request->category && $request->subcategorie){
+        //        $category_id = Category::where('id',$request->subcategorie)->exists() ? Category::find($request->subcategorie)->parent_id : null;
               
-        if($category_id == null){
-            return redirect ()->route('courses.search');
-        }
-        return redirect()->route('courses.search',['category'=>$category_id,'subcategorie'=> $request->subcategorie,'kw'=>$request->kw]);
+        // if($category_id == null){
+        //     return redirect ()->route('courses.search');
+        // }
+        // return redirect()->route('courses.search',['category'=>$category_id,'subcategorie'=> $request->subcategorie,'kw'=>$request->kw]);
         
-        }
+        // }
 
         // filter parameters url not null or empty string
 

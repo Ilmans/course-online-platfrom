@@ -1,3 +1,11 @@
+
+.list {
+  display: none;
+}
+.list.show {
+    display: flex;
+
+}
 .rbt-default-sidebar2 {
   height: 100vh;
   overflow-y: auto;
@@ -290,4 +298,74 @@
   border: 1px solid #ddd;
   border-radius: 5px;
   overflow: hidden;
+}
+
+.toggle-mobile {
+  display: none;
+}
+
+.btn-show-content {
+  display: none;
+}
+@media (max-width: 1000px) {
+ .sidebar-desktop {
+   position: absolute;
+   z-index: 9999;
+   right: 13px;
+   left: 13px;
+   display :none;
+   margin-top: 10px;
+  
+ }
+
+ .sidebar-desktop.show {
+   display: block;
+ }
+
+ .toggle-mobile {
+   display:  flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    align-items: center;
+    pointer : cursor;
+    transition: all 0.3s ease;
+ }
+ .toggle-mobile:hover {
+   background-color: #f5f5f5;
+ }
+ .sidebar-content {
+    display: none;
+ }
+
+ .content-video {
+  position: absolute;
+  height: 100%;
+  margin-top: 90px;
+  bottom: 0;
+  transform: translateX(-100%);
+ }
+ .content-video.show {
+  transform: translateX(0);
+ }
+ .btn-show-content {
+  display: block;
+}
+ 
+
+
+}
+
+.list-category {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 10px;
+  align-items: center;
+  justify-content: center;
+  
+}
+.noactive {
+  opacity: 0.5;
 }

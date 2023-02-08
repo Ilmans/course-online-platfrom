@@ -11,13 +11,25 @@ import { __ } from "../../../Libs/lang";
 import PlayVideo from "./PlayVideo";
 function Learn({ content, video, course, next, instructor }) {
     const loading = useLoading([]);
+
+    const [mobileShowContent, setMobileShowContent] = React.useState(false);
     return (
         <div className="rbt-style-guide-area ">
             <div className="row ">
                 <div className="col-lg-3">
-                    <div className="rbt-default-sidebar2 sticky-top rbt-shadow-box2 ">
+                    <div
+                        className={`rbt-default-sidebar2 content-video ${
+                            mobileShowContent ? "show" : ""
+                        } sticky-top rbt-shadow-box2 `}
+                    >
                         <div className="inner">
                             {loading && <AbsoluteLoad />}
+                            <button
+                                onClick={() => setMobileShowContent(false)}
+                                className="btn btn-lg btn-transparent btn-show-content"
+                            >
+                                <i className="feather-arrow-left" />
+                            </button>
                             <ContentList
                                 content={content}
                                 onlyTitle={true}
@@ -33,15 +45,20 @@ function Learn({ content, video, course, next, instructor }) {
                     </div>
                 </div>
                 <div className="col-lg-9">
+                    <button
+                        onClick={() => setMobileShowContent(!mobileShowContent)}
+                        className="btn btn-sm btn-secondary m-4 px-4 btn-show-content"
+                    >
+                        <i className="feather-arrow-right" />
+                        Show Content
+                    </button>
                     <div
                         id="colorPalette"
                         className="rbt-elements-area bg-color-white rbt-shadow-box mb--60"
                     >
                         <div className="">
                             <div className="row g-5 ">
-                                {loading ? (
-                                    <Skeleton height={500} />
-                                ) : (
+                                {!loading && (
                                     <>
                                         <PlayVideo
                                             course={course.data}
@@ -96,10 +113,10 @@ function Learn({ content, video, course, next, instructor }) {
                                             </div>
                                             <hr className="mt-5" />
                                             <div className="row align-items-center py-4">
-                                                <div className="col-4">
+                                                <div className="col-lg-12 col-sm-4">
                                                     <p>Menurut Angka : </p>
                                                 </div>
-                                                <div className="col-6">
+                                                <div className="col-lg-12 col-sm-6">
                                                     <p>
                                                         <i className="feather-activity" />{" "}
                                                         Tingkat Keahlian :{" "}
@@ -133,10 +150,10 @@ function Learn({ content, video, course, next, instructor }) {
                                             </div>
                                             <hr />
                                             <div className="row py-4">
-                                                <div className="col-4">
+                                                <div className="col-sm-4 col-lg-12">
                                                     <p>Deskripsi</p>
                                                 </div>
-                                                <div className="col-6">
+                                                <div className="col-sm-6 col-lg-12">
                                                     <div
                                                         dangerouslySetInnerHTML={{
                                                             __html: course.data

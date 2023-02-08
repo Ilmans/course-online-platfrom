@@ -8,15 +8,22 @@ function MobileCategory({categories,show,setShow}) {
   return (
       <>
           {/* Start Side Vav */}
-          <div className={`rbt-offcanvas-side-menu ${show ? 'active' : ''} rbt-category-sidemenu `}>
+          <div
+              className={`rbt-offcanvas-side-menu popup-mobile-menu ${
+                  show ? "active" : ""
+              } rbt-category-sidemenu  `}
+          >
               <div className="inner-wrapper">
                   <div className="inner-top">
                       <div className="inner-title">
                           <h4 className="title">Kategori Kursus</h4>
                       </div>
                       <div
-                      onClick={() => { setShow(false) }}
-                      className="rbt-btn-close">
+                          onClick={() => {
+                              setShow(false);
+                          }}
+                          className="rbt-btn-close"
+                      >
                           <button className="rbt-close-offcanvas rbt-round-btn">
                               <i className="feather-x" />
                           </button>
@@ -28,12 +35,12 @@ function MobileCategory({categories,show,setShow}) {
                               <li key={index} className="vertical-nav-item">
                                   <a
                                       onClick={() => {
-                                          setActiveCategory((prev) => { 
-                                              return prev === category.id ? 0 : category.id;
-                                          }
-                                          );
+                                          setActiveCategory((prev) => {
+                                              return prev === category.id
+                                                  ? 0
+                                                  : category.id;
+                                          });
                                       }}
-                                          
                                       className={`${
                                           activeCategory === category.id
                                               ? "active"
@@ -44,13 +51,13 @@ function MobileCategory({categories,show,setShow}) {
                                       {category.name}
                                   </a>
                                   <div
-                                      className={`vartical-nav-content-menu-wrapper  ${
+                                      className={`list     ${
                                           activeCategory === category.id
-                                              ? "active"
+                                              ? "show"
                                               : ""
                                       } `}
                                   >
-                                      <div className="vartical-nav-content-menu">
+                                      <div className="vartical-nav-content-menu ">
                                           <ul className="rbt-vertical-nav-list-wrapper   ">
                                               {category.children.map(
                                                   (child, index) => (

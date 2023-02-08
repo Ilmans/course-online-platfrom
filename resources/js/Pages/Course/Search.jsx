@@ -7,6 +7,7 @@ import useLoading from "../../Hooks/UseLoading";
 import { router } from "@inertiajs/react";
 import Skeleton from "react-loading-skeleton";
 import Pagination from "../../Components/Pagination";
+import CourseLoad from "../../Components/CourseLoad";
 
 function Search({ filters }) {
     const [saveFilters, setSaveFilters] = useState(filters);
@@ -45,115 +46,74 @@ function Search({ filters }) {
                 setPrices(data.props.prices);
                 setLevels(data.props.levels);
                 setLoading(false);
-              
             },
         });
     };
-   
+
     useEffect(() => {
         filter();
-       
     }, []);
 
     // if savefilters change
     useEffect(() => {
         filter(saveFilters);
-      
+
         window.scrollTo(0, 0);
     }, [saveFilters]);
+
+    const sortBy = (e) => {
+        setSaveFilters({
+            ...saveFilters,
+            sort: e.target.value,
+        });
+    };
 
     return (
         <>
             <div className="rbt-page-banner-wrapper">
                 {/* Start Banner BG Image  */}
-                <div className="rbt-banner-image" />
+
                 {/* End Banner BG Image  */}
-                <div className="rbt-banner-content">
-                    {/* Start Banner Content Top  */}
-                    <div className="rbt-banner-content-top">
-                        <div className="container">
-                            <div className="row">
-                                <div className="col-lg-12">
-                                    {/* Start Breadcrumb Area  */}
-                                    <ul className="page-list">
-                                        <li className="rbt-breadcrumb-item">
-                                            <a href="index.html">Home</a>
-                                        </li>
-                                        <li>
-                                            <div className="icon-right">
-                                                <i className="feather-chevron-right" />
-                                            </div>
-                                        </li>
-                                        <li className="rbt-breadcrumb-item active">
-                                            {__("Semua Kursus")}
-                                        </li>
-                                    </ul>
-                                    {/* End Breadcrumb Area  */}
-                                 
-                                </div>
-                            </div>
-                        </div>
+                <div className="container">
+                    <div className="rbt-short-item">
+                        {!loading && (
+                            <span className="course-index">
+                                Showing {results.meta.from} - {results.meta.to}{" "}
+                                of {results.meta.total} results
+                            </span>
+                        )}
                     </div>
-                    {/* End Banner Content Top  */}
-                    {/* Start Course Top  */}
-                    <div className="rbt-course-top-wrapper mt--40">
-                        <div className="container">
-                            <div className="row g-5 align-items-center">
-                                <div className="col-lg-5 col-md-12">
-                                    <div className="rbt-sorting-list d-flex flex-wrap align-items-center">
-                                       
-                                        <div className="rbt-short-item">
-                                            {!loading && (
-                                                <span className="course-index">
-                                                    Showing {results.meta.from}{" "}
-                                                    - {results.meta.to} of{" "}
-                                                    {results.meta.total} results
-                                                </span>
-                                            )}
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-lg-7 col-md-12">
-                                    <div className="rbt-sorting-list d-flex flex-wrap align-items-center justify-content-start justify-content-lg-end">
-                                        <div className="rbt-short-item">
-                                            <div className="filter-select">
-                                                <span className="select-label d-block">
-                                                    Short By
-                                                </span>
-                                                <div className="filter-select rbt-modern-select search-by-category ">
-                                                    <select className="select-custom" data-size={7}>
-                                                        <option>Default</option>
-                                                        <option>Latest</option>
-                                                        <option>
-                                                            Popularity
-                                                        </option>
-                                                        <option>
-                                                            Trending
-                                                        </option>
-                                                        <option>
-                                                            Price: low to high
-                                                        </option>
-                                                        <option>
-                                                            Price: high to low
-                                                        </option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    {/* End Course Top  */}
                 </div>
             </div>
 
             <div className="rbt-section-overlayping-top rbt-section-gapBottom">
                 <div className="container">
+                    <div
+                        onChange={sortBy}
+                        className="col-md-2 rbt-modern-select search-by-category mb-4"
+                    >
+                        <select
+                            name="sort"
+                            className="select-custom"
+                            data-size={7}
+                        >
+                            <option disabled selected>
+                                {__("Urut Berdasarkan")}
+                            </option>
+                            <option value="popular">{__("Popular")}</option>
+                            <option value="newest">{__("Terbaru")}</option>
+                            <option value="price_low">
+                                {__("Harga Termurah")}
+                            </option>
+                            <option value="price_high">
+                                {__("Harga Termahal")}
+                            </option>
+                            <option value="rating">{__("Rating")}</option>
+                        </select>
+                    </div>
                     <div className="row row--30 gy-5">
                         <div className="col-lg-3 order-1 order-lg-1">
-                            <FilterCourse 
+                            <FilterCourse
                                 setSaveFilters={setSaveFilters}
                                 saveFilters={saveFilters}
                                 categories={categories}
@@ -168,39 +128,20 @@ function Search({ filters }) {
                             <div className="rbt-course-grid-column">
                                 {loading ? (
                                     <>
-                                        <div className="course-grid-3">
-                                            <div className=" variation-01 rbt-hover">
-                                                <div className="rbt-card-img">
-                                                    <Skeleton height={300} />
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div className="course-grid-3">
-                                            <div className=" variation-01 rbt-hover">
-                                                <div className="rbt-card-img">
-                                                    <Skeleton height={300} />
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div className="course-grid-3">
-                                            <div className=" variation-01 rbt-hover">
-                                                <div className="rbt-card-img">
-                                                    <Skeleton height={300} />
-                                                </div>
-                                            </div>
-                                        </div>
+                                        <CourseLoad
+                                            count={3}
+                                            responsive="course-grid-3"
+                                        />
                                     </>
                                 ) : (
-                                    <div className="row ">
+                                    <>
                                         {results.data.map((course, i) => (
-                                            <>
-                                                <SingleCourse
-                                                    responsive={"course-grid-3"}
-                                                    course={course}
-                                                />
-                                            </>
+                                            <SingleCourse
+                                                responsive={"course-grid-3"}
+                                                course={course}
+                                            />
                                         ))}
-                                    </div>
+                                    </>
                                 )}
                                 {/* Start Single Card  */}
                                 {/* <div className="course-grid-3">
@@ -303,11 +244,17 @@ function Search({ filters }) {
                                 {/* End Single Card  */}
                             </div>
                             <div className="row">
-                                {!loading && (
+                                {!loading && results.meta.total > 0 ? (
                                     <Pagination
                                         meta={results.meta}
                                         links={results.links}
                                     />
+                                ) : (
+                                    <div className="col-12 mt-4">
+                                        <div className="alert alert-warning">
+                                            Tidak ada data
+                                        </div>
+                                    </div>
                                 )}
                             </div>
                         </div>
