@@ -28,6 +28,7 @@ class CoursesResource extends JsonResource
             'details' => $this->details,
             'image' => $this->image,
             'price' => $this->price,
+            'status' => $this->status,
             'level' => $this->level,
             'rating' => $this->rating,
            // 'videos' => $this->videos,
@@ -51,6 +52,8 @@ class CoursesResource extends JsonResource
                 : null,
             'instructor' => [
                 'name' => $this->instructor->name,
+                'email' => $this->instructor->email,
+                'phone' => $this->instructor->phone,
                 'image' => $this->instructor->image,
             ],
            

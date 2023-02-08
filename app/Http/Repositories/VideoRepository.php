@@ -8,18 +8,31 @@ class VideoRepository {
 
 
 
-    public function getVideosByCourse($course,$instructor = false){
+    public function getVideosByCourse($course,$role = 'student'){
 
         $videos = $course->videos()->with(['progress' => function($q){
             $q->where('user_id', auth()->user()->id);
         }])->orderBy('order_num');
 
-        if($instructor){
-           $videos->whereIn('status', ['active', 'new']);
-        }else{
-             $videos->whereIn('status', ['active','deleted']);
+        switch ($role) {
+            case 'student':
+                $videos->where('status', 'deleted');
+                break;
+            case 'instructor':
+                $videos->whereIn('status', ['active', 'new']);
+                break;
+            case 'admin':
+               
+                $videos->whereIn('status', ['active', 'new', 'deleted']);
+                break; 
+            default:
+                $videos->where('status', 'deleted');
+                break;
         }
-        return $videos->get();
+
+        $videos = $videos->get();
+        return $videos;
+
        
     }
   public function formatVideosBySection($videos){

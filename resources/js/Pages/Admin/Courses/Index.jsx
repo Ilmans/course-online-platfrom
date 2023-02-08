@@ -159,7 +159,10 @@ function Index({ category, filters }) {
                                                     </small>
                                                     <div className="actions d-flex align-items-center justify-content-center gap-2 mt-3">
                                                         <Link
-                                                            href="javascript:;"
+                                                            href={route(
+                                                                "admin.course.review",
+                                                                item.slug
+                                                            )}
                                                             className="btn btn-sm btn-outline-primary"
                                                         >
                                                             <i className=" fa fa-eye" />{" "}

@@ -14,5 +14,6 @@ Route::middleware('admin')->group(function(){
    Route::delete('/categories/{id}', [AdminCategoryController::class,'destroy'] )->name('admin.courses.categories.destroy');
 
    Route::get('/courses', [AdminCourseController::class,'index'] )->name('admin.courses');
+   Route::get('/course/review/{course:slug}', [AdminCourseController::class,'review'] )->name('admin.course.review');
 })
 ?>
