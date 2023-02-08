@@ -1,0 +1,57 @@
+import { Link } from "@inertiajs/react";
+import React from "react";
+import { __ } from "../../Libs/Lang";
+
+function AsideInstructor({
+    setSidebarHovered,
+    setSidebarToggled,
+    sidebarHovered,
+    sidebarToggled,
+}) {
+    return (
+        <aside
+            onMouseEnter={() => setSidebarHovered(true)}
+            onMouseLeave={() => setSidebarHovered(false)}
+            className="sidebar-wrapper"
+            data-simplebar="true"
+        >
+            <div className="sidebar-header">
+                <div>
+                    <img
+                        src="/images/logo/MC.png"
+                        className="logo-icon"
+                        alt="logo icon"
+                    />
+                </div>
+                <div>
+                    <h4 className="logo-text">MP Course</h4>
+                </div>
+                <div
+                    onClick={() => setSidebarToggled(!sidebarToggled)}
+                    className="toggle-icon ms-auto"
+                >
+                    {" "}
+                    <i className="bi bi-list" />
+                </div>
+            </div>
+            {/*navigation*/}
+            <ul className="metismenu " id="menu">
+                <li
+                    className={` ${
+                        route().current("instructor.courses") ? "mm-active" : ""
+                    }`}
+                >
+                    <Link href={route("instructor.courses")}>
+                        <div className="parent-icon">
+                            <i className="bi bi-droplet-fill" />
+                        </div>
+                        <div className="menu-title">{__("Kursus Saya")}</div>
+                    </Link>
+                </li>
+            </ul>
+            {/*end navigation*/}
+        </aside>
+    );
+}
+
+export default AsideInstructor;

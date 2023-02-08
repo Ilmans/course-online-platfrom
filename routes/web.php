@@ -47,7 +47,6 @@ Route::post('/midtrans/callback',[MidtransCallbackController::class,'index']);
 Route::middleware('auth')->group(function () {
     Route::get('/learn/{slug}/{slugvideo?}', [UserCourseController::class ,'learn'] )->name('course.learn');
     Route::post('/update/watched/{video}', [ProgressVideoController::class ,'update'] )->name('progress.update');
-
     //user & student
     Route::get('/_/my_courses', [StudentController::class,'courses'] )->name('student.courses');
     Route::get('/_/order_histories',[StudentController::class,'orderHistories'])->name('student.order.histories');
@@ -71,7 +70,6 @@ Route::middleware('auth')->group(function () {
     Route::post('password/update', [UserSettingController::class,'updatePassword'] )->name('user.password.update');
     // submit review
     Route::post('/submit/review', [UserReviewController::class,'store'] )->name('review.store');
-
     // instructor
     Route::get('/instructor/courses',[InstructorController::class,'courses'])->name('instructor.courses')->middleware('instructor');
     Route::post('instructor/course/create',[ManageCourseController::class,'store'])->name('instructor.course.store')->middleware('instructor');
@@ -94,6 +92,9 @@ Route::middleware('auth')->group(function () {
     
 
 });
+
+
+
 
 
 

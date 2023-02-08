@@ -68,5 +68,6 @@ class Kernel extends HttpKernel
         'filter' => \App\Http\Middleware\FilterMiddleware::class,
         'manage.contents' => \App\Http\Middleware\ManageContentsMiddleware::class,
         'instructor' => \App\Http\Middleware\InstructorMiddleware::class,
+        'admin' => \App\Http\Middleware\AdminMiddleware::class,
     ];
 }
