@@ -52,38 +52,13 @@ class CourseController extends Controller
     public function search(Request $request,CourseCategoryRepository $courseCategoryRepository) : \Inertia\Response
     {
         $filteredCourses = $this->courseRepository->filterCourses($request,Course::query());
-        $categories = fn() => $courseCategoryRepository->getCategoriesByCourses($request);
-        $subcategorie = $request->category ? fn() => $courseCategoryRepository->getSubCategoriesByCourses($request) : [];
-        $results = fn() => $this->courseRepository->getDataFilters($request);
-        $total  = $filteredCourses->count();
-        $f = [];
-        for ($i = 1; $i <= 5; $i++) {
-            $f[$i] = $filteredCourses
-                ->whereHas('reviews', function ($q) use ($i) {
-                    $q->havingRaw('avg(rating) >= ?', [$i]);
-                })
-                ->count();
-        }
-        $rating = fn() => $f;
-        $prices = fn() => [
-            'All' => $total,
-            'Free' => $this->courseRepository->filterCourses($request, Course::free())->count(),
-            'Paid' => $this->courseRepository->filterCourses($request, Course::paid())->count(),
-        ];
-        $countByLevel = $this->courseRepository->filterCourses($request, Course::query())->select('level', DB::raw('count(*) as total'))
-            ->groupBy('level')
-            ->pluck('total','level')
-            ->toArray();
-
-         $levels = fn() => [
-            'All' => $total,
-            'Beginner' => $countByLevel['beginner'] ?? 0,
-            'Intermediate' => $countByLevel['intermediate'] ?? 0,
-            'Advanced' => $countByLevel['advanced'] ?? 0,
-
-        ];
+        $results = $this->courseRepository->getDataFilters($request);
+        $data = $courseCategoryRepository->courseFilterData($results,$filteredCourses);
+        $rating = $data['rating'];
+        $prices = $data['prices'];
+        $levels = $data['levels'];
         $filters = $request->all();
-        return inertia('Course/Search',compact('categories','subcategorie', 'results','rating','prices','levels','filters' )
+        return inertia('Course/Search',compact( 'results','rating','prices','levels','filters' )
         );
     }
 }

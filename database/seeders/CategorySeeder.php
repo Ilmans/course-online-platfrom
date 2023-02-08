@@ -18,24 +18,29 @@ class CategorySeeder extends Seeder
             $parent = [
                 [
                     'name' => 'UI/UX Design',
+                    'slug' => 'ui-ux-design',
                     'parent_id' => null
                 ],
             
                 [
                     'name' => 'Web Development',
+                    'slug' => 'web-development',
                     'parent_id' => null
                 ],
                 [
                     'name' => 'Mobile Development',
+                    'slug' => 'mobile-development',
                     'parent_id' => null
                 ],
            
                 [
                     'name' => 'Digital Marketing',
+                    'slug' => 'digital-marketing',
                     'parent_id' => null
                 ],
                 [
                     'name' => 'IT & Software',
+                    'slug' => 'it-software',
                     'parent_id' => null
                 ]
             ];

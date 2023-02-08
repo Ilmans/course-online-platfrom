@@ -25,7 +25,7 @@ const Header = () => {
     }, [route().current()]);
 
     return (
-        <>
+        <div>
             <header className="rbt-header rbt-header-10 ">
                 <div className="rbt-sticky-placeholder" />
 
@@ -88,6 +88,12 @@ const Header = () => {
                                             )}
                                         </Link>
                                     </li>
+                                    <li className="access-icon">
+                                        <Link className="search-trigger-active rbt-round-btn">
+                                            {/* love icon */}
+                                            <i className="feather-heart" />
+                                        </Link>
+                                    </li>
                                     {/* mobile menu */}
                                     <li className="access-icon rbt-user-wrapper d-block d-xl-none">
                                         <Link
@@ -99,7 +105,7 @@ const Header = () => {
                                         {user && (
                                             <div
                                                 id="mobilemenu"
-                                                className="rbt-user-menu-list-wrapper "
+                                                className="rbt-user-menu-list-wrapper active"
                                             >
                                                 <UserNavMenu user={user} />
                                             </div>
@@ -182,7 +188,7 @@ const Header = () => {
                 showMobileMenu={showMobileMenu}
                 setShowMobileMenu={setShowMobileMenu}
             />
-        </>
+        </div>
     );
 }
 

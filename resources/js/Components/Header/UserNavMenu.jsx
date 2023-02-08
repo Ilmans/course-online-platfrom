@@ -4,7 +4,7 @@ import { __ } from "../../Libs/lang";
 
 function UserNavMenu({ user }) {
     return (
-        <div className="rbt-user-menu-list-wrapper">
+        <div className="rbt-user-menu-list-wrapper ">
             <div className="inner">
                 <div className="rbt-admin-profile">
                     <div className="admin-thumbnail">

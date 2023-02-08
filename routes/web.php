@@ -11,6 +11,7 @@ use App\Http\Controllers\Instructor\ManageCourseController;
 use App\Http\Controllers\MidtransCallbackController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\setLocale;
+use App\Http\Controllers\TopicController;
 use App\Http\Controllers\User\CourseController as UserCourseController;
 use App\Http\Controllers\User\ProgressVideoController;
 use App\Http\Controllers\User\StudentController;
@@ -30,10 +31,17 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [HomeController::class,'index'] )->name('home');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [App\Http\Controllers\Auth\LoginController::class,'index'])->name('login');
+    Route::post('/login', [LoginController::class,'authenticate'])->name('authenticate');
+    Route::get('/register', [AuthController::class,'register'])->name('register');
+    Route::post('/register', [AuthController::class,'store'])->name('store');
+});
 Route::get('/contact_us', [PageController::class,'contactUs'] )->name('contact_us');
 Route::get('/{page:slug}', [PageController::class,'index'] )->name('page');
-Route::get('/course/{course:slug}', [CourseController::class,'show'] )->name('course.show');
 Route::get('/courses/search', [CourseController::class,'search'] )->name('courses.search')->middleware('filter');
+Route::get('/courses/{category:slug}', [TopicController::class,'index'] )->name('courses.topic')->middleware('filter');
+Route::get('/course/{course:slug}', [CourseController::class,'show'] )->name('course.show');
 Route::post('/midtrans/callback',[MidtransCallbackController::class,'index']);
 
 Route::middleware('auth')->group(function () {
@@ -41,8 +49,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/update/watched/{video}', [ProgressVideoController::class ,'update'] )->name('progress.update');
 
     //user & student
-    Route::get('/my_courses', [StudentController::class,'courses'] )->name('student.courses');
-    Route::get('/order_histories',[StudentController::class,'orderHistories'])->name('student.order.histories');
+    Route::get('/_/my_courses', [StudentController::class,'courses'] )->name('student.courses');
+    Route::get('/_/order_histories',[StudentController::class,'orderHistories'])->name('student.order.histories');
 
     route::get('/invoice/{order_history:id}', [DownloadablePageController::class,'invoice'] )->name('invoice');
     route::get('/certificate/{enrollment:id}', [DownloadablePageController::class,'certificate'] )->name('certificate');
@@ -88,12 +96,7 @@ Route::middleware('auth')->group(function () {
 });
 
 
-Route::middleware('guest')->group(function () {
-    Route::get('/login', [App\Http\Controllers\Auth\LoginController::class,'index'])->name('login');
-    Route::post('/login', [LoginController::class,'authenticate'])->name('authenticate');
-    Route::get('/register', [AuthController::class,'register'])->name('register');
-    Route::post('/register', [AuthController::class,'store'])->name('store');
-});
+
 
 // locale
 Route::post('/locale', setLocale::class)->name('locale');

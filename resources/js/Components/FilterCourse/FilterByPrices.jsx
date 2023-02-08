@@ -25,11 +25,12 @@ function FilterByPrices({ prices, setSaveFilters, loading,saveFilters }) {
                   
                         <>
                             {Object.keys(prices).map((price, index) => (
-                                <li key={index} className="rbt-check-group">
+                                <li key={index} className={`rbt-check-group ${prices[price] == 0 ? "noactive" : ""}`}>
                                     <input
                                         id={price}
                                         type="checkbox"
                                         value={price}
+                                        disabled={prices[price] == 0}
                                         onChange={handlePrices}
                                         checked={selectedPrices == price}
                                         name="prices"

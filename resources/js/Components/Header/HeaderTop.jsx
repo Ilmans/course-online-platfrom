@@ -89,12 +89,7 @@ function HeaderTop() {
                                     <div className="rbt-separator d-none d-xl-block" />
                                     <div className="header-info">
                                         <ul className="rbt-dropdown-menu switcher-language">
-                                            <li
-                                                className="has-child-menu "
-                                                style={{
-                                                    zIndex: "999 !important",
-                                                }}
-                                            >
+                                            <li className="has-child-menu">
                                                 <Link href="#">
                                                     <img
                                                         className="left-image"
@@ -139,8 +134,8 @@ function HeaderTop() {
                                                             />
                                                             <span className="menu-item">
                                                                 {locale == "id"
-                                                                    ? "English"
-                                                                    : "Indonesia"}
+                                                                    ? "En"
+                                                                    : "Id"}
                                                             </span>
                                                         </button>
                                                     </li>
