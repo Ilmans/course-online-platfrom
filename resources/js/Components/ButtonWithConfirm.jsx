@@ -35,7 +35,10 @@ function ButtonWithConfirm({ title, children, text, onConfirm, disabled }) {
                             </button>
                             <button
                                 className="btn btn-secondary"
-                                onClick={onConfirm}
+                                onClick={() => {
+                                    onConfirm();
+                                    close();
+                                }}
                             >
                                 {__("Hapus")}
                             </button>

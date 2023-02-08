@@ -1,6 +1,6 @@
 import React from "react";
 
-function BreadCrumb({ page, subpage }) {
+function BreadCrumb({ page, subpage, icon }) {
     return (
         <div className="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
             <div className="breadcrumb-title pe-3">{page}</div>
@@ -8,12 +8,9 @@ function BreadCrumb({ page, subpage }) {
                 <nav aria-label="breadcrumb">
                     <ol className="breadcrumb mb-0 p-0">
                         <li className="breadcrumb-item">
-                            <i className="bi bi-house-fill"></i>{" "}
+                            <i className={icon} />
                         </li>
-                        <li
-                            className="breadcrumb-item "
-                            aria-current="page"
-                        >
+                        <li className="breadcrumb-item " aria-current="page">
                             {subpage}
                         </li>
                     </ol>
