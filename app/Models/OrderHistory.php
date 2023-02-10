@@ -13,6 +13,8 @@ class OrderHistory extends Model
     protected $fillable = [
         'user_id',
         'course_id',
+        'seller_id',
+        'tax',
         'order_id',
         'payment_details',
         'order_reference',
