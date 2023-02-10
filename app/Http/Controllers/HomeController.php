@@ -9,7 +9,7 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $popularCourse = fn () => Cache::remember('popularCourse', 60 * 60 , function () {
+        $popularCourse = fn () => Cache::remember('popularCourses', 60 * 60 , function () {
             return app(\App\Http\Repositories\CourseRepository::class)->popularCourses();
         });
         return inertia('Home', [

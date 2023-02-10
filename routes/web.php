@@ -79,7 +79,10 @@ Route::middleware('auth')->group(function () {
     ) {
          Route::get('instructor/course/{course:id}/manage/basics',[ManageCourseController::class,'basics'])->name('instructor.course.basics');
          Route::get('instructor/course/{course:id}/manage/contents',[ManageCourseController::class,'contents'])->name('instructor.course.contents');
+         Route::get('instructor/course/{course:id}/settings',[ManageCourseController::class,'settings'])->name('instructor.course.settings');
          Route::post('instructor/course/{course:id}/request_review',[ManageCourseController::class,'requestReview'])->name('instructor.course.request_review');
+         Route::put('instructor/unpublish/{course:id}',[ManageCourseController::class,'unpublish'])->name('instructor.course.unpublish');
+         Route::delete('instructor/course/{course:id}/delete',[ManageCourseController::class,'destroy'])->name('instructor.course.delete');
          Route::post('instructor/course/{course:id}/update/basics',[ManageCourseController::class,'updateBasics'])->name('instructor.course.basics.update');
          Route::post('instructor/course/{course:id}/store/section',[ContentController::class,'storeSection'])->name('instructor.course.section.store'); 
          Route::delete('instructor/course/{course:id}/section/delete',[ContentController::class,'deleteVideoBySection'])->name('instructor.course.section.delete');

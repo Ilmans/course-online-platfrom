@@ -5,6 +5,7 @@ namespace App\Services\Impl;
 
 use App\Models\Video;
 use App\Services\ManageCourseService;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ManageCourseServiceImpl implements ManageCourseService
@@ -39,6 +40,7 @@ class ManageCourseServiceImpl implements ManageCourseService
     {
         $request['requirements'] = $data['requirements'] ? json_encode($data['requirements']) : null;
         $request['will_learn'] = $data['will_learn'] ? json_encode($data['will_learn']) : null;
+        
         // set discount if discount is null
         if($data['discount'] != null){
             $course->discount()->updateOrCreate([
@@ -51,6 +53,7 @@ class ManageCourseServiceImpl implements ManageCourseService
           $data['categories'] = collect($data['subcategories'])->map(function($subcategory){
             return $subcategory['id'];
           })->toArray();
+          $data['slug'] = Str::slug($data['name']);
           array_push($data['categories'],$data['category']);
           $course->update($data);
           $course->categories()->sync($data['categories']);
@@ -84,6 +87,20 @@ class ManageCourseServiceImpl implements ManageCourseService
 
         return $uploaded;
     }
+
+
+      public function deleteVideo($video,$ispermanent = false) : void
+  {
+        if($ispermanent){
+            $namefile = $video->getRawOriginal('url');
+            Storage::disk('s3')->delete('video-courses/' . $video->course_id . '/' . $namefile);
+            $video->delete();
+        }else{
+            $video->status = 'deleted';
+            $video->save();
+        }
+      
+  }
 
 
 

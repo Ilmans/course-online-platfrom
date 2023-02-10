@@ -9,7 +9,10 @@ use App\Models\Category;
 use App\Models\Course;
 use App\Services\ManageCourseService;
 use App\Http\Requests\CourseValidationRules;
+use App\Models\Video;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
 class ManageCourseController extends Controller
@@ -30,19 +33,26 @@ class ManageCourseController extends Controller
         return back()->with('error', 'You can only create 3 courses');
     }
     // 
-//  page manage course 
+  //  page manage course 
     public function basics(Course $course){
         $course = fn () => ManageCourseResource::make($course->load(['categories','discount']));
         $categories = Category::with('children')->whereNull('parent_id')->get();
         return inertia('Instructor/ManageCourse/Basic', compact('course','categories'));
     }
     // 
-
+    // page manage course content
     public function contents (Course $course)
     {
         $contents = fn () => app()->make(VideoRepository::class)->formatVideosBySection(app()->make(VideoRepository::class)->getVideosByCourse($course->load(['videos']),'instructor'));
         $cours = fn () => ManageCourseResource::make($course->load(['categories','discount']));
-          return inertia('Instructor/ManageCourse/Content' ,compact('cours','contents'));
+         return inertia('Instructor/ManageCourse/Content' ,compact('cours','contents'));
+    }
+    // page manage course settings
+    public function settings (Course $course)
+    {
+        $course = fn () => ManageCourseResource::make($course->load(['categories','discount']));
+        $categories = Category::with('children')->whereNull('parent_id')->get();
+        return inertia('Instructor/ManageCourse/Settings', compact('course','categories'));
     }
    
     // action update basics
@@ -80,7 +90,30 @@ class ManageCourseController extends Controller
         if($course->status == 'published'){
             return back()->with(['flash' => ['type' => 'error', 'message' => __('Kursus sudah dipublikasikan')]]);
         }
+        // check cache last reject if exist
+        if(Cache::has('rejected-course-'.$course->id)){
+                return back()->with(['flash' => ['type' => 'error', 'message' => __('Kursus tidak dapat diajukan ulang karena tidak ada perubahan dari penolakan sebelumnya')]]);
+        }
         $course->update(['status' => 'pending']);
         return back()->with(['flash' => ['type' => 'success', 'message' => __('Berhasil meminta review kursus , silahkan tunggu konfirmasi dari admin')]]);
+    }
+
+
+    public function unpublish (Course $course)
+    {
+      
+        $course->update(['status' => 'draft' , 'message' => null]);
+        return back()->with(['flash' => ['type' => 'success', 'message' => __('Berhasil mengubah status kursus menjadi draft')]]);
+    }
+
+    public function destroy (Course $course,Request $request){
+        // deny if course has enrolled student
+        if($course->enrollments()->count() > 0){
+            return back()->with(['flash' => ['type' => 'error', 'message' => __('Kursus tidak dapat dihapus karena sudah memiliki peserta,silahkan Unpublish/Draftkan kursus anda jika tidak ingin di tampilkan')]]);
+        }
+        Storage::disk('s3')->deleteDirectory('video-courses/'.$course->id);
+        $course->forceDelete();
+        return redirect()->route('instructor.courses')->with(['flash' => ['type' => 'success', 'message' => __('Berhasil menghapus kursus')]]);
+
     }
 }

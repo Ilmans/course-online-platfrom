@@ -22,7 +22,9 @@ function Header({
                 </Link>
                 <p className="course-title">{course.data.name}</p>
                 <button className="status">{course.data.status}</button>
-                <p className="duration">{duration} {__('Video telah di unggah')}</p>
+                <p className="duration">
+                    {duration} {__("Video telah di unggah")}
+                </p>
             </div>
             <div className="right">
                 {!hideButton && (
@@ -41,6 +43,13 @@ function Header({
                         )}
                     </button>
                 )}
+                <Link
+                    href={route("instructor.course.settings", course.data.id)}
+                    className=""
+                >
+                    {/* gear icon */}
+                    <i className="fas fa-cog"></i>
+                </Link>
             </div>
         </header>
     );

@@ -41,7 +41,7 @@ class CourseController extends Controller
         ];
         $url_preview = $course->videos->where('is_preview', true)->first()->url;
      
-        $course = CoursesResource::make($course);
+        $course = Cache::rememberForever('singleCourse'.$course->id,fn() => CoursesResource::make($course) );
       
         return inertia(
             'Course/Show',

@@ -7,6 +7,7 @@ use App\Models\Course;
 use App\Models\Video;
 use App\Services\ManageCourseService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 class ContentController extends Controller
@@ -26,13 +27,18 @@ class ContentController extends Controller
         }
         $order_num = $course->videos()->where('section',$request->section)->max('order_num') + 1;
         $course->videos()->create([ 'section' => $request->section , 'order_num' => $order_num]);
+        $course->update([
+            'status' => $course->status == 'published' ? 'pending' : $course->status
+        ]);
         return back();
        
     }
 
     public function storeVideo(Course $course,Request $request){
+
         try {
             $newdata = $this->manageCourseService->storeVideo($request,$course);
+            Cache::forget('rejected-course-' . $course->id);
             return response()->json([
                 'message' => 'Video ' . $request->title . ' berhasil diunggah',
                 'uploaded' => $newdata,
@@ -71,9 +77,10 @@ class ContentController extends Controller
 
 
     public function deleteVideo(Course $course,Video $video){
-        $course->videos()->where('id',$video->id)->update(['status' => 'deleted']);
+        $this->manageCourseService->deleteVideo($video, $video->status == 'new');
         $courseStatus = $course->status == 'published' ? 'pending' : $course->status;
         $course->update(['status' => $courseStatus]);
+         Cache::forget('rejected-course-' . $course->id);
         return back()->with(['flash' => ['type' => 'success', 'message' => __('Berhasil Menghapus Video')]]);
     }
 
@@ -81,6 +88,10 @@ class ContentController extends Controller
         // if only one video in section and the url and title is null deleted , else update status to deleted
         $course->videos()->where('section',$request->section)->where('url',null)->where('title',null)->delete();
         $course->videos()->where('section',$request->section)->where('status','!=','deleted')->update(['status' => 'deleted']);
+           $course->update([
+            'status' => $course->status == 'published' ? 'pending' : $course->status
+        ]);
+        Cache::forget('rejected-course-' . $course->id);
         return back()->with(['flash' => ['type' => 'success', 'message' => __('Berhasil Menghapus Section Beserta Video')]]);
     }
 
