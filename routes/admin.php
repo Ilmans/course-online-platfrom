@@ -15,5 +15,6 @@ Route::middleware('admin')->group(function(){
 
    Route::get('/courses', [AdminCourseController::class,'index'] )->name('admin.courses');
    Route::get('/course/review/{course:slug}', [AdminCourseController::class,'review'] )->name('admin.course.review');
+   Route::put('/course/{course:id}/set/{status}', [AdminCourseController::class,'set'] )->name('admin.course.set');
 })
 ?>

@@ -1,13 +1,21 @@
-import { Link, router } from "@inertiajs/react";
+import { Link, router, usePage } from "@inertiajs/react";
 import React from "react";
 import { __ } from "../../Libs/lang";
 import VideoPreview from "../VideoPreview";
 
-function CourseSidebar({url_preview, course, can }) {
-    console.log(can);
+function CourseSidebar({ url_preview, course, can }) {
+    const { user } = usePage().props;
     const buyOrLearn = () => {
         if (can.learn) {
-            router.visit(route("course.learn", course.slug));
+            if (user && user.id == course.user_id) {
+                //    new window
+                window.open(
+                    route("instructor.course.basics", course.id),
+                    "_blank"
+                );
+            } else {
+                router.visit(route("course.learn", course.slug));
+            }
         } else {
             router.visit(route("course.checkout", course.slug));
         }
@@ -43,20 +51,19 @@ function CourseSidebar({url_preview, course, can }) {
                             </div>
                         </div>
                         <div className="add-to-card-button mt--15">
-                            {!can.learn ||
-                                (course.price == 0 && (
-                                    <Link
-                                        className="rbt-btn btn-gradient icon-hover w-100 d-block text-center"
-                                        href="#"
-                                    >
-                                        <span className="btn-text">
-                                            {__("Whistlist")}
-                                        </span>
-                                        <span className="btn-icon">
-                                            <i className="feather-arrow-right" />
-                                        </span>
-                                    </Link>
-                                ))}
+                            {!can.learn && (
+                                <Link
+                                    className="rbt-btn btn-gradient icon-hover w-100 d-block text-center"
+                                    href="#"
+                                >
+                                    <span className="btn-text">
+                                        {__("Whistlist")}
+                                    </span>
+                                    <span className="btn-icon">
+                                        <i className="feather-arrow-right" />
+                                    </span>
+                                </Link>
+                            )}
                         </div>
                         <div className="buy-now-btn mt--15">
                             <button
@@ -67,7 +74,14 @@ function CourseSidebar({url_preview, course, can }) {
                             >
                                 <span className="btn-text">
                                     {can.learn ? (
-                                        <>{__("Pelajari Sekarang")}</>
+                                        <>
+                                            {user &&
+                                            user.id == course.user_id ? (
+                                                <>{__("Kelola Kursus")}</>
+                                            ) : (
+                                                <>{__("Pelajari Sekarang")}</>
+                                            )}
+                                        </>
                                     ) : (
                                         <>
                                             {course.price === 0 ? (

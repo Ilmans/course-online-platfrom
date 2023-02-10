@@ -28,6 +28,7 @@ function ReviewContent({ content, course }) {
     };
     const previewVideo = (video) => {
         setVideo(video);
+
         setPlaying(true);
     };
     return (
@@ -121,7 +122,7 @@ function ReviewContent({ content, course }) {
                                                             onClick={(e) => {
                                                                 e.preventDefault();
                                                                 previewVideo(
-                                                                    video.video
+                                                                    video.url
                                                                 );
                                                             }}
                                                         >

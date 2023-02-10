@@ -10,7 +10,6 @@ use App\Models\Course;
 use App\Services\ManageCourseService;
 use App\Http\Requests\CourseValidationRules;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 
 class ManageCourseController extends Controller
@@ -41,9 +40,9 @@ class ManageCourseController extends Controller
 
     public function contents (Course $course)
     {
-        $contents = fn () => app()->make(VideoRepository::class)->formatVideosBySection(app()->make(VideoRepository::class)->getVideosByCourse($course->load(['videos']),true));
-        $course = fn () => ManageCourseResource::make($course->load(['categories','discount']));
-          return inertia('Instructor/ManageCourse/Content' ,compact('course','contents'));
+        $contents = fn () => app()->make(VideoRepository::class)->formatVideosBySection(app()->make(VideoRepository::class)->getVideosByCourse($course->load(['videos']),'instructor'));
+        $cours = fn () => ManageCourseResource::make($course->load(['categories','discount']));
+          return inertia('Instructor/ManageCourse/Content' ,compact('cours','contents'));
     }
    
     // action update basics
@@ -67,5 +66,21 @@ class ManageCourseController extends Controller
         $request['will_learn'] = $request->will_learn ? json_encode($request->will_learn) : null;
         $this->manageCourseService->updateBasics($data, $course);
         return back()->with(['flash' => ['type' => 'success', 'message' => __('Berhasil menyimpan kursus')]]);
+    }
+
+
+    public function requestReview (Course $course, Request $request)
+    {
+        if($course->videos()->count() < 2){
+            return back()->with(['flash' => ['type' => 'error', 'message' => __('Kursus harus memiliki minimal 3 video')]]);
+        }
+        if($course->status == 'pending'){
+            return back()->with(['flash' => ['type' => 'error', 'message' => __('Kursus sedang dalam proses review')]]);
+        }
+        if($course->status == 'published'){
+            return back()->with(['flash' => ['type' => 'error', 'message' => __('Kursus sudah dipublikasikan')]]);
+        }
+        $course->update(['status' => 'pending']);
+        return back()->with(['flash' => ['type' => 'success', 'message' => __('Berhasil meminta review kursus , silahkan tunggu konfirmasi dari admin')]]);
     }
 }

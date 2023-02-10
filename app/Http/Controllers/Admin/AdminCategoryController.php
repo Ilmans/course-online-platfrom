@@ -24,7 +24,9 @@ class AdminCategoryController extends Controller
 
     public function store ( Request $request )
     {
-        $request->validate(['name' => 'required','parent_id' => 'nullable|exists:categories,id']);
+       
+        $request->validate(['name' => 'required|unique:categories,name',
+        'parent_id' => 'nullable|exists:categories,id']);
         Category::create($request->all());
         return redirect()->route('admin.courses.categories')->with(['flash' => ['type' => 'success','message' => __("Kategori berhasil ditambahkan") ]]);
     }

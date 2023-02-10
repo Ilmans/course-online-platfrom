@@ -29,12 +29,36 @@ class AdminCourseController extends Controller
 
     public function review(Course $course)
     {
-        $singlecourse = CoursesResource::make($this->courseRepository->singleCourse($course->slug) );
+        $singlecourse = CoursesResource::make($this->courseRepository->singleCourse($course->slug, false) );
         $videos = app()->make('App\Http\Repositories\VideoRepository')->getVideosByCourse($course,'admin');
-    
         $content = app()->make('App\Http\Repositories\VideoRepository')->formatVideosBySection($videos);
-     
-        
         return inertia('Admin/Courses/Review', compact('singlecourse','content'));
     }
+
+    public function set(Course $course, $status, Request $request)
+    {
+       
+        if($course->status == 'draft') {
+            return back()->with(['flash' => ['message' => __("Tidak bisa merubah kursus yang ber status Draft."), 'type' => 'warning']]);
+        }
+
+        if($status === $course->status) {
+            return back()->with(['flash' => ['message' => __("Kursus sudah ber status $status."), 'type' => 'warning']]);
+        }
+
+        try {
+             if($status === 'published'){
+                 app()->make('App\Http\Repositories\VideoRepository')->refreshVideoWhenCoursePublished($course);
+             }
+             $course->status = $status;
+             $course->message = $status === 'unpublished' ? $request->message : null;
+             $course->save();
+             return back()->with(['flash' => ['message' => __("Kursus berhasil di $status."), 'type' => 'success']]);
+        } catch (\Throwable $th) {
+          $message = $th->getMessage();
+            return back()->with(['flash' => ['message' => $message, 'type' => 'error']]);
+        }
+
+    }
+ 
 }

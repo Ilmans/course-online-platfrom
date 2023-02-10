@@ -1,12 +1,17 @@
-import React from "react";
+import React, { useState } from "react";
 import BreadCrumb from "../../../Components/Dashboard/Breadcrumb";
 import HeadSeo from "../../../Components/HeadSeo";
 import Toaster from "../../../Components/Libs/Toaster";
 import Admin from "../../../Layouts/Admin";
 import { __ } from "../../../Libs/Lang";
 import ReviewContent from "./ReviewContent";
+import Unpublish from "./Unpublish";
+import ButtonWithConfirm from "../../../Components/ButtonWithConfirm";
+import { router } from "@inertiajs/react";
+
 function Review({ singlecourse, content }) {
     const { data: course } = singlecourse;
+    const [processing, setProcessing] = useState(false);
     return (
         <>
             <HeadSeo title={course.name} />
@@ -20,7 +25,7 @@ function Review({ singlecourse, content }) {
             <div className="card">
                 <div className="card-header py-3">
                     <div className="row g-3 align-items-center">
-                        <div className="col-12 col-lg-4 col-md-6 me-auto">
+                        <div className="col-12 col-lg-5 col-md-6 me-auto">
                             <h5 className="mb-1">
                                 {course.name}
                                 <span
@@ -31,28 +36,64 @@ function Review({ singlecourse, content }) {
                                     } ms-2`}
                                 >
                                     #{course.status}
+                                    {course.status == "pending" && (
+                                        <span className="text-sm">
+                                            (Menunggu Persetujuan)
+                                        </span>
+                                    )}
                                 </span>
                             </h5>
                             <p className="mb-0">
                                 {__("Terakhir Update")} : {course.updated_at}
                             </p>
                         </div>
-                        <div className="col-12 col-lg-3 col-6 col-md-3">
-                            <select className="form-select">
-                                <option>Change Status</option>
-                                <option>Awaiting Payment</option>
-                                <option>Confirmed</option>
-                                <option>Shipped</option>
-                                <option>Delivered</option>
-                            </select>
-                        </div>
-                        <div className="col-12 col-lg-3 col-6 col-md-3">
-                            <button type="button" className="btn btn-primary">
-                                Save
-                            </button>
-                            <button type="button" className="btn btn-secondary">
-                                <i className="bi bi-printer-fill" /> Print
-                            </button>
+
+                        <div className="col-12 col-lg-4 col-6 col-md-3 ">
+                            <ButtonWithConfirm
+                                title={`Publish ${course.name}`}
+                                text={`Apakah anda yakin ingin mempublish ${course.name} ?  `}
+                                textConfirm="Publish"
+                                onConfirm={() => {
+                                    setProcessing(true);
+                                    router.put(
+                                        route("admin.course.set", {
+                                            course: course.id,
+                                            status: "published",
+                                        }),
+                                        {},
+                                        {
+                                            preserveState: true,
+                                            preserveScroll: true,
+                                            onSuccess: () => {
+                                                setProcessing(false);
+                                            },
+                                        }
+                                    );
+                                }}
+                            >
+                                <button
+                                    disabled={processing}
+                                    className="btn btn-primary"
+                                >
+                                    {processing ? (
+                                        <i className="fa fa-spinner fa-spin" />
+                                    ) : (
+                                        <>{__("Publish")}</>
+                                    )}
+                                </button>
+                            </ButtonWithConfirm>
+
+                            <Unpublish
+                                disabled={
+                                    course.status == "draft" ||
+                                    course.status == "unpublished" ||
+                                    processing
+                                }
+                                variant="warning"
+                                course={course}
+                                status="unpublish"
+                                children="Unpublish/Reject"
+                            />
                         </div>
                     </div>
                 </div>

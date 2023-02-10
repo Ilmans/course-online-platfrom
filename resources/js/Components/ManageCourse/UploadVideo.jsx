@@ -1,4 +1,4 @@
-import { useForm } from "@inertiajs/react";
+import { router, useForm } from "@inertiajs/react";
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
@@ -28,6 +28,7 @@ function UploadVideo({
     removeFormVideo,
     setExistsProgress,
     setTotalDuration,
+    setCourse,
 }) {
     const [data, setData] = useState({
         section: content.section,
@@ -92,6 +93,10 @@ function UploadVideo({
         }
     }, [progress]);
     useEffect(async () => {
+        // if (course.status == "pending") {
+        //     toast.error("Kursus anda sedang dalam proses review,Batalkan permintaan review jika ingin mengelola video / konten");
+        //     return;
+        // }
         if (formvideo.video) {
             const formData = new FormData();
             formData.append("section", formvideo.section);
@@ -134,12 +139,16 @@ function UploadVideo({
                     });
                     setSectionAndVideo(newSectionAndVideo);
                     setTotalDuration(res.data.total_duration);
+                    if (course.status == "published") {
+                        setCourse({ data: { ...course, status: "pending" } });
+                    }
                     toast.success(res.data.message);
                 })
                 .catch((err) => {
                     setProgress(0);
-                    toast.error("Upload video failed");
-                    console.log(err.response.data);
+                    toast.error(
+                        "Terjadi kesalahan saat upload video atau kursus anda sedang dalam proses review"
+                    );
                 });
         }
     }, [formvideo.video]);

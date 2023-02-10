@@ -72,6 +72,8 @@ class ContentController extends Controller
 
     public function deleteVideo(Course $course,Video $video){
         $course->videos()->where('id',$video->id)->update(['status' => 'deleted']);
+        $courseStatus = $course->status == 'published' ? 'pending' : $course->status;
+        $course->update(['status' => $courseStatus]);
         return back()->with(['flash' => ['type' => 'success', 'message' => __('Berhasil Menghapus Video')]]);
     }
 

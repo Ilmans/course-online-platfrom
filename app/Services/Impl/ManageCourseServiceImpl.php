@@ -70,12 +70,15 @@ class ManageCourseServiceImpl implements ManageCourseService
         ],[
             'title' => $request->title,
             'slug' => Str::slug($request->title),
+            'status' => 'new',
             'url' => $videoname,
             'is_preview' => $is_preview,
             'description' => $request->description,
             'duration' => $request->duration,
         ]);
 
+        $status = $course->status == 'published' ? 'pending' : $course->status;
+        $course->status = $status;
         $course->duration += $request->duration;
         $course->save();
 

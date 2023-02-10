@@ -57,6 +57,7 @@ class CourseRepository
     }
     public function filterCourses($request, $course = null) : Builder
     {
+      
         $query = $course != null ? self::relationsForList($course) : self::relationsForList(Course::query());
         // filter by keryword if exist
         $query->when($request->kw, function ($q) use ($request) {
@@ -71,15 +72,21 @@ class CourseRepository
                 $q->havingRaw('AVG(reviews.rating) >= ?', [$request->rating]);
             });
         });
+    
         // filter by category if exist
-        $query->when($request->category, function ($q) use ($request) {
-            if($request->category == 'all'){
-                return $q;
-            }
-            $q->whereHas('categories', function (Builder $q) use ($request) {
-                $q->whereParentId(null)->where('category_id', $request->category);
+        if( $request->user() && $request->user()->role == 'admin'){
+           
+            $query->when($request->category, function ($q) use ($request) {
+              
+                if($request->category == 'all'){
+                    return $q;
+                }
+                $q->whereHas('categories', function (Builder $q) use ($request) {
+                    $q->whereParentId(null)->where('category_id', $request->category);
+                });
             });
-        });
+        }
+       
       // filter by subcategory if exist
         $query->when($request->subcategorie, function ($q) use ($request) {
             $q->whereHas('categories', function (Builder $q) use ($request) {
@@ -120,25 +127,29 @@ class CourseRepository
             }
           
         });
-        return $query->published();
+     
+        return $query;
     }
     public function getDataFilters($request , $course = null)
     {
         return CoursesResource::collection(
-            $this->filterCourses($request, $course)
+            $this->filterCourses($request, $course)->published()
+            ->orderBy('courses.id', 'desc')
                 ->paginate(12)
                 ->withQueryString()
         );
     }
-    public function singleCourse($slug)
+    public function singleCourse($slug , $onlyPublished = true)
     {
-      return  Cache::rememberForever('singleCourse'.$slug,function() use ($slug){
-           return   self::relationForShow(Course::query())
-            ->published()
-            ->where('slug', $slug)
-            ->firstOrFail();
-        });
      
+           $query = self::relationForShow(Course::query())
+            ->where('slug', $slug);
+            if($onlyPublished){
+                $query->published();
+            }
+
+            return $query->firstOrFail();
+           
     }
     // more courses by instructor
     public function moreCoursesByInstructor($course)

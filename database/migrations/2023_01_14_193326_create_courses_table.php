@@ -26,12 +26,11 @@ return new class extends Migration
             $table->json('requirements')->nullable();
             $table->enum('level',['beginner','intermediate','expert']);
             $table->string('language')->nullable();
-            $table->boolean('certificate')->default(false);
             $table->enum('status',['draft','published','unpublished','pending'])->default('draft');
             $table->integer('price')->default(0);
             $table->integer('duration')->default(0);
             $table->timestamps();
-            $table->softDeletes();
+          
         });
     }
 

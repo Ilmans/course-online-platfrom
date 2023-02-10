@@ -18,9 +18,13 @@ class AdminMiddleware
     {
 
         // return 404 if not login or user is not admin
-        if(!$request->user() || !$request->user()->role == 'admin'){
+        if(!$request->user()){
             abort(404);
-        }
+    }
+    if($request->user()->role != 'admin'){
+       
+        abort(404);
+    }
         return $next($request);
     }
 }

@@ -9,11 +9,13 @@ import { Link, router } from "@inertiajs/react";
 import { toast } from "react-toastify";
 import ButtonWithConfirm from "../../../Components/ButtonWithConfirm";
 
-function Content({ course, contents }) {
+function Content({ cours, contents }) {
     const [addSectionShow, setAddSectionShow] = React.useState(false);
     const [sectionAndVideo, setSectionAndVideo] = useState(contents);
     const [existsProgress, setExistsProgress] = useState(false);
+    const [course, setCourse] = useState(cours);
     const [totalDuration, setTotalDuration] = useState(course.data.duration);
+    // course i make becme state because i need to change after ajax request
 
     // add formvideo empty to each sectionAndVideo
     // array formvideo = 1 form
@@ -168,6 +170,9 @@ function Content({ course, contents }) {
                                                 (formvideo, index) => (
                                                     <>
                                                         <UploadVideo
+                                                            setCourse={
+                                                                setCourse
+                                                            }
                                                             setTotalDuration={
                                                                 setTotalDuration
                                                             }
