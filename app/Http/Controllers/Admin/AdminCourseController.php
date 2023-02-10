@@ -21,7 +21,7 @@ class AdminCourseController extends Controller
 
     public function index(Request $request)
     {
-        $courses = fn () => $this->courseRepository->filterCourses($request , Course::with('instructor'))->paginate(10)->withQueryString();
+        $courses = fn () => $this->courseRepository->filterCourses($request , Course::with('instructor'))->orderBy('created_at', 'desc')->paginate(10);
         $category = Category::where('parent_id', null)->get();
         $filters = $request->all();
         return inertia('Admin/Courses/Index', compact('courses','category' , 'filters'));

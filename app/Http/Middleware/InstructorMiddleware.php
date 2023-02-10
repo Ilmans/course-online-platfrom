@@ -16,9 +16,15 @@ class InstructorMiddleware
      */
     public function handle(Request $request, Closure $next)
     {
-        if ($request->user()->role == 'instructor') {
+
+        if($request->user()->role == 'admin'){
             return $next($request);
         }
+
+
+        // if ($request->user()->role == 'instructor') {
+        //     return $next($request);
+        // }
 
         $user = $request->user();
         if (
@@ -35,7 +41,8 @@ class InstructorMiddleware
         ) {
             return redirect()->route('user.settings')->with(['flash' => ['type' => 'warning', 'message' => __("Lengkapi profil anda untuk masuk ke halaman instruktur")]]);
         } else {
-            $user->role = 'instructor';
+            $role = $user->role == 'admin' ? 'admin' : 'instructor';
+            $user->role = $role;
             $user->save();
             return $next($request);
         }

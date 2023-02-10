@@ -88,7 +88,14 @@ class User extends Authenticatable
 
 
 
+
+
     // getters
+    
+    public function getIsAdminAttribute()
+    {
+        return $this->role == 'admin';
+    }
     public function getRatingAttribute()
     {
         $rating = $this->reviews->avg('rating');
