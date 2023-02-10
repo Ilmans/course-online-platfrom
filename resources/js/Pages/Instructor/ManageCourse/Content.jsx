@@ -111,10 +111,10 @@ function Content({ cours, contents }) {
                             1. Unggahlah video yang berkualitas setidaknya 720p,
                             kualitas video menentukan bagaimana kursus anda
                             tampil di platform kami.<br></br>
-                            2. Kursus anda akan di tinjau ulang jika anda{" "}
+                            2. Jika kursus anda berstatus Publish, maka akan menjadi DRAFT ketika{" "}
                             <span className="text-bold">
                                 menghapus atau menambah section dan video
-                            </span>{" "}
+                            </span> Dan perlu request peninjauan ulang untuk di perbarui.{" "}
                             , tetapi jika sudah ada yang mendaftar pada kursus
                             anda, video yang di hapus atau di tambah akan tetap
                             bisa di tonton oleh mereka dan tidak di perbarui di

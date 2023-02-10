@@ -5,6 +5,7 @@ namespace App\Models;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
 class Course extends Model
@@ -130,5 +131,17 @@ class Course extends Model
     public function scopeByLevel($query, $level)
     {
         return $query->where('level', $level);
+    }
+
+
+    //
+    public static function boot()
+    {
+        parent::boot();
+        static::updated(function($course){
+            Cache::forget('popularCourses');
+            Cache::forget('similiarCourses'.$course->id);
+            Cache::forget('singleCourse'.$course->id);
+        });
     }
 }

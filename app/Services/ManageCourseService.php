@@ -15,6 +15,8 @@ interface ManageCourseService
 
     public function storeVideo($request,$course) : Video;
 
+    public function deleteVideo($video) : void;
+
    
 
 }

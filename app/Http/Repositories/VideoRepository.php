@@ -9,32 +9,19 @@ class VideoRepository {
 
 
 
-    public function getVideosByCourse($course,$role = 'student'){
+    public function getVideosByCourse($course,$role = 'user'){
 
-        $videos = $course->videos()->with(['progress' => function($q){
-            $q->where('user_id', auth()->user()->id);
-        }])->orderBy('order_num');
-
-        switch ($role) {
-            case 'student':
-                $videos->whereIn('status', ['active','deleted']);
-                break;
-            case 'instructor':
-                $videos->whereIn('status', ['active', 'new']);
-                break;
-            case 'admin':
-               
-                $videos->whereIn('status', ['active', 'new', 'deleted']);
-                break; 
-            default:
-                $videos->where('status', 'deleted');
-                break;
+        if($role == 'admin'){
+            $in = ['active', 'new', 'deleted'];
+        } else if($role == 'instructor'){
+            $in = ['active', 'new'];
+        } else {
+            $in = ['active'];
         }
+        return $course->videos()->with(['progress' => function($q){
+            $q->where('user_id', auth()->user()->id);
+        }])->orderBy('order_num')->whereIn('status',$in)->get();
 
-        $videos = $videos->get();
-        return $videos;
-
-       
     }
 
    public function formatVideosBySection($videos){
@@ -88,19 +75,35 @@ class VideoRepository {
         return $next;
   }
 
-  public function refreshVideoWhenCoursePublished($course)
+
+
+  public function refreshVideoWhenCourseUpdateByAdmin($course,$status)
   {
         $videos = $course->videos()->whereIn('status', ['new', 'deleted'])->get();
+        
         foreach($videos as $video){
            if($video->status == 'deleted'){
-         $namefile = $video->getRawOriginal('url');
-               Storage::disk('s3')->move('video-courses/' . $course->id . '/' . $namefile, 'video-courses/' . $course->id . '/trash/' . $namefile);
-               $video->delete();
+                switch ($status) {
+                    // delete permanent deleted video and move video file to trash if status course is published
+                    case 'published';
+                             $namefile = $video->getRawOriginal('url');
+                             Storage::disk('s3')->move('video-courses/' . $course->id . '/' . $namefile, 'video-courses/' . $course->id . '/trash/' . $namefile);
+                             $video->delete();
+                    break;
+                    // change deleted video deleted to active, because admin rejected change video
+                    case 'unpublished';
+                            $video->status = 'active';
+                            $video->save();
+                    break;
+                    default:
+                    break;
+             }
            } else {
-               $video->status = 'active';
+               $video->status = $status == 'published' ? 'active' : 'new';
                $video->save();
            }  
         }
+        $course->videos()->whereNull('title')->whereNull('url')->delete();
         return true;
   }
   

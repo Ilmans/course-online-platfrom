@@ -25,6 +25,7 @@ class ManageCourseResource extends JsonResource
             'about' => $this->about,
             'image' => $this->image,
             'price' => $this->price,
+            'message' => $this->message,
             'category_id' => $this->categories->where('parent_id', null)->first()->id ?? null,
             'subcategories' => $this->categories->where('parent_id', '!=', null)->toArray(),
             'level' => $this->level,

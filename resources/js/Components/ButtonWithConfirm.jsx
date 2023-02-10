@@ -6,16 +6,7 @@ function ButtonWithConfirm({ title,
     
     children, text, onConfirm, disabled,textConfirm = "Konfirmasi" }) {
     return (
-        <Popup
-            trigger={
-                <button className="btn btn-transparent" disabled={disabled}>
-                    {children}
-                </button>
-            }
-            modal
-            position="top center"
-            nested
-        >
+        <Popup trigger={children} modal position="top center" nested>
             {(close) => (
                 <div className="popup-need-confirm">
                     <div className="popup-content">

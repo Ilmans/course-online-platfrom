@@ -7,6 +7,7 @@ use App\Http\Repositories\CourseRepository;
 use App\Http\Resources\CoursesResource;
 use App\Models\Category;
 use App\Models\Course;
+use App\Models\Video;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
@@ -47,12 +48,19 @@ class AdminCourseController extends Controller
         }
 
         try {
-             if($status === 'published'){
-                 app()->make('App\Http\Repositories\VideoRepository')->refreshVideoWhenCoursePublished($course);
-             }
+           
+                Cache::forget('rejected-course-' . $course->id);
+                 app()->make('App\Http\Repositories\VideoRepository')->refreshVideoWhenCourseUpdateByAdmin($course,$request->status);
+           
+             
+             // update course status
              $course->status = $status;
-             $course->message = $status === 'unpublished' ? $request->message : null;
+             $course->message = $status === 'unpublished' ? $request->reason : null;
              $course->save();
+             // save last course data to cache
+             Cache::rememberForever('rejected-course-' . $course->id, function () use ($course) {
+                 return true;
+             });
              return back()->with(['flash' => ['message' => __("Kursus berhasil di $status."), 'type' => 'success']]);
         } catch (\Throwable $th) {
           $message = $th->getMessage();

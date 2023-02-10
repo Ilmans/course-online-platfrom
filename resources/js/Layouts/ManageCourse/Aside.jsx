@@ -1,6 +1,6 @@
 import { Link, router } from "@inertiajs/react";
 import React, { useEffect } from "react";
-
+import {__} from "../../Libs/Lang";
 function Aside({ course }) {
     const [isBasicFilled, setIsBasicFilled] = React.useState(false);
 
@@ -22,7 +22,7 @@ function Aside({ course }) {
     }, [course]);
     return (
         <aside className="sidebar-menu ">
-            <h3>Menu</h3>
+            <h5 className="text-bold">Kelola kursus anda</h5>
             <ul className="list-menu">
                 {/* circle check icon */}
                 <li
@@ -51,9 +51,11 @@ function Aside({ course }) {
                     }
                 >
                     <Link href={route("instructor.course.contents", course.id)}>
-                        <i className="far fa-circle"></i> Content
+                        <i className="fas fa-angle-right"></i>{" "}
+                        {__("Konten Video")}
                     </Link>
                 </li>
+              
             </ul>
             <button
                 onClick={() => {
