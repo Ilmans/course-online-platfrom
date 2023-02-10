@@ -27,6 +27,27 @@ function convertSecondsTohuman($seconds)
     return $human;
 }
 
+function convertNumberToHuman($total) {
+
+    $total = (int) $total;
+    $k = 1000;
+    $m = $k * 1000;
+    $b = $m * 1000;
+    $t = $b * 1000;
+
+    if ($total < $k) {
+        return $total;
+    } else if ($total < $m) {
+        return round($total / $k, 1) . 'k';
+    } else if ($total < $b) {
+        return round($total / $m, 1) . 'm';
+    } else if ($total < $t) {
+        return round($total / $b, 1) . 'b';
+    } else {
+        return round($total / $t, 1) . 't';
+    }
+}
+
 
 
 ?>
