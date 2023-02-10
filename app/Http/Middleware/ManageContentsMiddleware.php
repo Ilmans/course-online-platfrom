@@ -21,6 +21,17 @@ class ManageContentsMiddleware
 
         
         $course = $request->route()->parameter('course');
+        // if($request->method() == 'POST' || $request->method() == 'PUT' || $request->method() == 'DELETE'){
+        //     if($course->status == 'pending'){
+               
+        //         return redirect()->back()->with([
+        //             'flash' => [
+        //                 'type' => 'error',
+        //                 'message' => 'Kursus anda sedang dalam proses persetujuan, silahkan tunggu sampai proses persetujuan selesai, silahkan batalkan permintaan request untuk mengelola konten/vide',
+        //             ],
+        //         ]);
+        //     }
+        // }
       
         if($request->user()->id != $course->user_id){
             return redirect()->route('home');
@@ -34,7 +45,7 @@ class ManageContentsMiddleware
             if (
                 !$course->name ||
                 !$course->details ||
-                !$course->price ||
+              
           
                 !$course->thumbnail ||
                 !$course->about ||

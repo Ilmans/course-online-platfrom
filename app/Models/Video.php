@@ -14,6 +14,7 @@ class Video extends Model
         'course_id',
         
         'slug',
+        'status',
         'title',
         'description',
         'url',
@@ -41,6 +42,8 @@ class Video extends Model
         }
         
     }
+
+  
 
     
 

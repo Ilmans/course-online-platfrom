@@ -22,17 +22,20 @@ class TopicController extends Controller
         abort_if($category->parent_id != null, 404);
         $course = Course::query()->whereHas('categories', function ($q) use ( $category) {  $q->where('category_id', $category->id);
         });
+      
         $filteredCourses = $this->courseRepository->filterCourses( $request,$course); // builder
         $filtered = $this->courseRepository->getDataFilters($request, $course); // collection
+      
+     
 
         $data = $courseCategoryRepository->courseFilterData($filtered,$filteredCourses);
         $rating = $data['rating'];
         $prices = $data['prices'];
         $levels = $data['levels'];
     
-        $popularr = Cache::rememberForever("popular-topic".$category->id, function () use ($category) {
-             return $this->courseRepository->popularCourses(6,Course::query()->whereHas('categories', function ($q) use ($category) { $q->where('category_id', $category->id); }));
-          })  ;
+        $popularr = Cache::remember('popularCourse-topic', 60 * 60 , function () use ($category) {
+            return $this->courseRepository->popularCourses(6,Course::query()->whereHas('categories', function ($q) use ($category) { $q->where('category_id', $category->id); }));
+        });
       
 
         $filters = $request->all();

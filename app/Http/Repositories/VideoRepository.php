@@ -3,6 +3,7 @@
 namespace App\Http\Repositories;
 
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 
 class VideoRepository {
 
@@ -16,7 +17,7 @@ class VideoRepository {
 
         switch ($role) {
             case 'student':
-                $videos->where('status', 'deleted');
+                $videos->whereIn('status', ['active','deleted']);
                 break;
             case 'instructor':
                 $videos->whereIn('status', ['active', 'new']);
@@ -35,7 +36,8 @@ class VideoRepository {
 
        
     }
-  public function formatVideosBySection($videos){
+
+   public function formatVideosBySection($videos){
         $section = [];
         foreach($videos as $video){
                 if(!in_array($video->section, array_column($section, 'section'))){
@@ -84,6 +86,22 @@ class VideoRepository {
         }
       
         return $next;
+  }
+
+  public function refreshVideoWhenCoursePublished($course)
+  {
+        $videos = $course->videos()->whereIn('status', ['new', 'deleted'])->get();
+        foreach($videos as $video){
+           if($video->status == 'deleted'){
+         $namefile = $video->getRawOriginal('url');
+               Storage::disk('s3')->move('video-courses/' . $course->id . '/' . $namefile, 'video-courses/' . $course->id . '/trash/' . $namefile);
+               $video->delete();
+           } else {
+               $video->status = 'active';
+               $video->save();
+           }  
+        }
+        return true;
   }
   
 }

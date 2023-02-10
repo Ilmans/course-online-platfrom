@@ -4,13 +4,15 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class Category extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'name'
+        'name',
+        'parent_id',
     ];
 
 
@@ -37,5 +39,21 @@ class Category extends Model
         return $query->where('parent_id', '!=', null);
     }
 
+
+
+    public static function boot()
+    {
+        parent::boot();
+    //    delete cache categories when create or update category
+        static::created(function ($category) {
+            Cache::forget('categories');
+        });
+        static::updated(function ($category) {
+            Cache::forget('categories');
+        });
+        static::deleted(function ($category) {
+            Cache::forget('categories');
+        });
+    }
 
 }

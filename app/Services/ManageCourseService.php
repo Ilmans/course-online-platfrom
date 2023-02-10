@@ -14,5 +14,8 @@ interface ManageCourseService
     public function updateBasics($data, $course) : void;
 
     public function storeVideo($request,$course) : Video;
+
+   
+
 }
 ?>

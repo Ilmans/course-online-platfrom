@@ -11,7 +11,7 @@ import { router, useForm } from "@inertiajs/react";
 function Categories({ categories }) {
     const { data, setData, processing, post, errors } = useForm({
         name: "",
-        parent: 0,
+        parent_id: 0,
     });
 
     const submit = (e) => {
@@ -74,7 +74,16 @@ function Categories({ categories }) {
                                             <label className="form-label">
                                                 Parent
                                             </label>
-                                            <select className="form-select">
+                                            <select
+                                                onChange={(e) => {
+                                                    setData({
+                                                        ...data,
+                                                        parent_id:
+                                                            e.target.value,
+                                                    });
+                                                }}
+                                                className="form-select"
+                                            >
                                                 <option selected value={0}>
                                                     {" "}
                                                     {__("Tanpa Parent")}{" "}

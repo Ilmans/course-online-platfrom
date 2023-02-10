@@ -60,7 +60,7 @@ class CoursesResource extends JsonResource
             'will_learn' => $this->will_learn,
             'requirements' => $this->requirements,
             'language' => $this->language,
-            'certificate' => $this->certificate,
+          
             'subcategories' => $this->categories->pluck('name'),
             'category' => $this->categories->first()->name ?? null,
 

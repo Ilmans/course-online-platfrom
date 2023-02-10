@@ -18,6 +18,8 @@ class Course extends Model
         'details',
         'requirements',
         'about',
+        'status',
+        'message',
         'will_learn',
         'certificate',
         'is_published',

@@ -1,4 +1,4 @@
-import { Link } from "@inertiajs/react";
+import { Link, router } from "@inertiajs/react";
 import React, { useEffect } from "react";
 
 function Aside({ course }) {
@@ -10,7 +10,6 @@ function Aside({ course }) {
             course.details &&
             course.about &&
             course.thumbnail &&
-            course.price &&
             course.category_id &&
             course.subcategories.length > 0 &&
             course.level &&
@@ -56,6 +55,18 @@ function Aside({ course }) {
                     </Link>
                 </li>
             </ul>
+            <button
+                onClick={() => {
+                    router.post(
+                        route("instructor.course.request_review", course.id)
+                    );
+                }}
+                disabled={!isBasicFilled || course.status == "published"}
+                className="btn btn-dark mt-4"
+            >
+                {" "}
+                Kirim untuk ditinjau
+            </button>
         </aside>
     );
 }

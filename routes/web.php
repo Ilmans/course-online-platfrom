@@ -78,14 +78,15 @@ Route::middleware('auth')->group(function () {
     Route::middleware('manage.contents')->group(function (
     ) {
          Route::get('instructor/course/{course:id}/manage/basics',[ManageCourseController::class,'basics'])->name('instructor.course.basics');
-    Route::get('instructor/course/{course:id}/manage/contents',[ManageCourseController::class,'contents'])->name('instructor.course.contents');
-    Route::post('instructor/course/{course:id}/update/basics',[ManageCourseController::class,'updateBasics'])->name('instructor.course.basics.update');
-    Route::post('instructor/course/{course:id}/store/section',[ContentController::class,'storeSection'])->name('instructor.course.section.store'); 
-    Route::delete('instructor/course/{course:id}/section/delete',[ContentController::class,'deleteVideoBySection'])->name('instructor.course.section.delete');
-    Route::post('instructor/course/{course:id}/store/video',[ContentController::class,'storeVideo'])->name('instructor.course.video.store');
-    Route::post('instructor/course/{course:id}/swipe/video',[ContentController::class,'swipeVideo'])->name('instructor.course.video.swipe');
-    Route::put('instructor/course/{course:id}/{video:id}/update/details',[ContentController::class,'updateDetailsVideo'])->name('instructor.course.video.update');
-    Route::delete('instructor/course/{course:id}/{video:id}/delete',[ContentController::class,'deleteVideo'])->name('instructor.course.video.delete');
+         Route::get('instructor/course/{course:id}/manage/contents',[ManageCourseController::class,'contents'])->name('instructor.course.contents');
+         Route::post('instructor/course/{course:id}/request_review',[ManageCourseController::class,'requestReview'])->name('instructor.course.request_review');
+         Route::post('instructor/course/{course:id}/update/basics',[ManageCourseController::class,'updateBasics'])->name('instructor.course.basics.update');
+         Route::post('instructor/course/{course:id}/store/section',[ContentController::class,'storeSection'])->name('instructor.course.section.store'); 
+         Route::delete('instructor/course/{course:id}/section/delete',[ContentController::class,'deleteVideoBySection'])->name('instructor.course.section.delete');
+         Route::post('instructor/course/{course:id}/store/video',[ContentController::class,'storeVideo'])->name('instructor.course.video.store');
+         Route::post('instructor/course/{course:id}/swipe/video',[ContentController::class,'swipeVideo'])->name('instructor.course.video.swipe');
+         Route::put('instructor/course/{course:id}/{video:id}/update/details',[ContentController::class,'updateDetailsVideo'])->name('instructor.course.video.update');
+         Route::delete('instructor/course/{course:id}/{video:id}/delete',[ContentController::class,'deleteVideo'])->name('instructor.course.video.delete');
     });
   
 

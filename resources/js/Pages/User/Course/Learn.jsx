@@ -11,7 +11,7 @@ import { __ } from "../../../Libs/lang";
 import PlayVideo from "./PlayVideo";
 function Learn({ content, video, course, next, instructor }) {
     const loading = useLoading([]);
-
+console.log(content);
     const [mobileShowContent, setMobileShowContent] = React.useState(false);
     return (
         <div className="rbt-style-guide-area ">

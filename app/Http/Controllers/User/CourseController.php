@@ -23,17 +23,19 @@ class CourseController extends Controller
         $course = Course::with(['videos' => function($q){
             $q->orderBy('order_num', 'asc');
         } ])->with('instructor')->where('slug', $slug)->firstOrFail();
+    
        $this->authorize('learn', $course);
        // course content
        $content =   $this->videoRepository->formatVideosBySection($this->videoRepository->getVideosByCourse($course));
        $video = $slugvideo == null ? $course->videos->first() : $course->videos->where('slug', $slugvideo)->first();
        abort_if($video == null, 404);
+      
        // create progress if not exist , user_id and video_id
        $request->user()->progresVideos()->firstOrCreate(['video_id' => $video->id , 'course_id' => $course->id]);
        // next video in the same section
        $next = $this->videoRepository->nextVideo($content, $video);
        // course data
-       $course = app()->make('App\Http\Repositories\CourseRepository')->singleCourse($slug);
+       $course = app()->make('App\Http\Repositories\CourseRepository')->singleCourse($slug,false);
        $course = CoursesResource::make($course);
        $instructor = $course->instructor;
 

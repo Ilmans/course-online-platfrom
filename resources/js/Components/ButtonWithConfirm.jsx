@@ -2,7 +2,9 @@ import React from "react";
 import Popup from "reactjs-popup";
 import { __ } from "../Libs/Lang";
 
-function ButtonWithConfirm({ title, children, text, onConfirm, disabled }) {
+function ButtonWithConfirm({ title,
+    
+    children, text, onConfirm, disabled,textConfirm = "Konfirmasi" }) {
     return (
         <Popup
             trigger={
@@ -40,7 +42,7 @@ function ButtonWithConfirm({ title, children, text, onConfirm, disabled }) {
                                     close();
                                 }}
                             >
-                                {__("Hapus")}
+                                {__(textConfirm)}
                             </button>
                         </div>
                     </div>

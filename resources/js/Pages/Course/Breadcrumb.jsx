@@ -50,9 +50,7 @@ function Breadcrumb({ data, instructor }) {
                                         </li>
                                     </ul>
                                     <h2 className="title">{data.name}</h2>
-                                    <p className="description">
-                                        {data.details.substring(0, 100)}
-                                    </p>
+                                    <p className="description">{data.about}</p>
                                     <div className="d-flex align-items-center mb--20 flex-wrap rbt-course-details-feature">
                                         <div className="feature-sin best-seller-badge">
                                             <span className="rbt-badge-2">
