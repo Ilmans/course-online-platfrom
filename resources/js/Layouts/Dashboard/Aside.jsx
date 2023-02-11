@@ -91,14 +91,18 @@ function Aside({
                     </ul>
                 </li>
 
-                <li className="menu-label">UI Elements</li>
-                <li>
-                    <a href="widgets.html">
+                <li className="menu-label">{__("Transaksi")}</li>
+                <li
+                    className={
+                        route().current("admin.transactions") ? "mm-active" : ""
+                    }
+                >
+                    <Link href={route("admin.transactions")}>
                         <div className="parent-icon">
-                            <i className="bi bi-droplet-fill" />
+                            <i className="bi bi-credit-card-2-front-fill" />
                         </div>
-                        <div className="menu-title">Widgets</div>
-                    </a>
+                        <div className="menu-title">Daftar Transaksi</div>
+                    </Link>
                 </li>
             </ul>
             {/*end navigation*/}

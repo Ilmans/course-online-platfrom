@@ -72,5 +72,9 @@
     "Jumlah User": "Total Users",
     "Total Pendapatan": "Total Income",
     "Grafik Bulanan": "Monthly Chart",
+    "Sudah Dibayar": "Paid",
+    "Belum Dibayar": "Unpaid",
+    "Pembeli" : "Buyer",
+    "Penjual" : "Seller",
     "Kursus Berdasarkan Status": "Courses Based on Status"
 }
