@@ -11,8 +11,9 @@ import VideoPreview from "../../Components/VideoPreview";
 import App from "../../Layouts/App";
 import { __ } from "../../Libs/lang";
 import Breadcrumb from "./Breadcrumb";
-function Show({ course, content, instructor, moreCourse, reviews, can,url_preview }) {
+function Show({ course, content, instructor, moreCourse, reviews, can,url_preview ,label}) {
     const { data } = course;
+
     const [similiarCourses, setSimiliarCourses] = useState([]);
     useEffect(() => {
         router.reload({
@@ -29,7 +30,11 @@ function Show({ course, content, instructor, moreCourse, reviews, can,url_previe
         <>
             <Head title={data.name} />
 
-            <Breadcrumb data={data} instructor={instructor.data} />
+            <Breadcrumb
+                data={data}
+                instructor={instructor.data}
+                label={label}
+            />
             <div className="rbt-course-details-area ptb--60">
                 <div className="container">
                     <div className="row g-5">
@@ -112,16 +117,18 @@ function Show({ course, content, instructor, moreCourse, reviews, can,url_previe
                                         <div className="col-lg-6">
                                             <div className="section-title">
                                                 <h4 className="rbt-title-style-3 mb--20">
-                                                    Goals
+                                                    {__("Yang Akan Dipelajari")}
                                                 </h4>
                                             </div>
                                             <ul className="rbt-list-style-1">
-                                                <li>
-                                                    <i className="feather-check" />
-                                                    Use the Jupyter Notebook
-                                                    Environment. JavaScript
-                                                    developer from scratch.
-                                                </li>
+                                                {JSON.parse(
+                                                    data.will_learn
+                                                ).map((item, index) => (
+                                                    <li key={index}>
+                                                        <i className="feather-check" />
+                                                        {item}
+                                                    </li>
+                                                ))}
                                             </ul>
                                         </div>
                                         {/* End Feture Box  */}
@@ -135,7 +142,10 @@ function Show({ course, content, instructor, moreCourse, reviews, can,url_previe
                                     rating={data.rating}
                                 />
 
-                                <FeaturedReviews reviews={reviews.featured} />
+                                <FeaturedReviews
+                                    reviews={reviews.featured}
+                                    course={course.data}
+                                />
                             </div>
                             <div className="related-course mt--60">
                                 <div className="row g-5 align-items-end mb--40">

@@ -3,8 +3,8 @@ import Skeleton from "react-loading-skeleton";
 
 import RatingStar from '../../Components/RatingStar';
 import useLoading from '../../Hooks/UseLoading';
-function Breadcrumb({ data, instructor }) {
-        const loading = useLoading(data);
+function Breadcrumb({ data, instructor, label }) {
+    const loading = useLoading(data);
 
     return (
         <>
@@ -52,24 +52,31 @@ function Breadcrumb({ data, instructor }) {
                                     <h2 className="title">{data.name}</h2>
                                     <p className="description">{data.about}</p>
                                     <div className="d-flex align-items-center mb--20 flex-wrap rbt-course-details-feature">
-                                        <div className="feature-sin best-seller-badge">
-                                            <span className="rbt-badge-2">
-                                                <span className="image">
-                                                    <img
-                                                        src="/images/icons/card-icon-1.png"
-                                                        alt="Best Seller Icon"
-                                                    />
-                                                </span>{" "}
-                                                Bestseller
-                                            </span>
-                                        </div>
+                                        {label != null && (
+                                            <div className="feature-sin best-seller-badge">
+                                                <span className="rbt-badge-2">
+                                                    <span className="image">
+                                                        <i
+                                                            className={`${label.icon} text-danger`}
+                                                        />
+                                                    </span>{" "}
+                                                    {label.text}
+                                                </span>
+                                            </div>
+                                        )}
                                         <div className="feature-sin rating">
-                                            <RatingStar rating={data.rating} />
+                                            <div className="d-flex gap-2">
+                                                {data.rating}
+
+                                                <RatingStar
+                                                    rating={data.rating}
+                                                />
+                                            </div>
                                         </div>
                                         <div className="feature-sin total-rating">
                                             <a className="rbt-badge-4" href="#">
-                                                {data.summary.total_reviews}{" "}
-                                                rating
+                                                ( {data.summary.total_reviews}{" "}
+                                                Reviews )
                                             </a>
                                         </div>
                                         <div className="feature-sin total-student">

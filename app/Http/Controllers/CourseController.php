@@ -42,10 +42,12 @@ class CourseController extends Controller
         $url_preview = $course->videos->where('is_preview', true)->first()->url;
      
         $course = Cache::rememberForever('singleCourse'.$course->id,fn() => CoursesResource::make($course) );
+        $label = $this->courseRepository->getLabelCourse($course);
+      
       
         return inertia(
             'Course/Show',
-            compact('course','similiarCourses', 'content', 'instructor', 'moreCourse', 'reviews','can','url_preview')
+            compact('course','similiarCourses', 'content', 'instructor', 'moreCourse', 'reviews','can','url_preview','label')
         );
     }
 

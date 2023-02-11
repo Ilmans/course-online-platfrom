@@ -3,6 +3,7 @@
 namespace App\Http\Repositories;
 
 use App\Models\Review;
+use Illuminate\Support\Facades\Cache;
 
 class ReviewRepository 
 {
@@ -44,16 +45,20 @@ class ReviewRepository
 
    public function featuredReviews($model) : array
    {
-      return $model->reviews()->orderBy('rating','desc','review')->take(5)->get()->map(function ($item){
-         return [
-            'user' => [
-               'name' => $item->user->name,
-               'image' => $item->user->image,
-            ],
-            'rating' => $item->rating,
-            'review' => $item->review,
-         ];
-      })->toArray();
+      $cachename = $model instanceof \App\Models\Course ? 'featuredReviews-course'.$model->id : 'featuredReviews-instructor'.$model->id;
+     return Cache::rememberForever($cachename, function () use ($model){
+         return $model->reviews()->with(['user'])->orderBy('rating','desc','review')->take(10)->get()->map(function ($item){
+            return [
+               'user' => [
+                  'name' => $item->user->name,
+                  'image' => $item->user->image,
+               ],
+               'rating' => $item->rating,
+               'review' => $item->review,
+            ];
+         })->toArray();
+      });
+    
    }
 }
 ?>
