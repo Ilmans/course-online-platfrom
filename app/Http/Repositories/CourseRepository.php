@@ -75,14 +75,14 @@ class CourseRepository
     
         // filter by category if exist
         if( $request->user() && $request->user()->role == 'admin'){
-           
-            $query->when($request->category, function ($q) use ($request) {
+          
+            $query->when($request->categorie, function ($q) use ($request) {
               
-                if($request->category == 'all'){
+                if($request->categorie == 'all'){
                     return $q;
                 }
                 $q->whereHas('categories', function (Builder $q) use ($request) {
-                    $q->whereParentId(null)->where('category_id', $request->category);
+                    $q->whereParentId(null)->where('category_id', $request->categorie);
                 });
             });
         }
@@ -132,12 +132,14 @@ class CourseRepository
     }
     public function getDataFilters($request , $course = null)
     {
-        return CoursesResource::collection(
+       return CoursesResource::collection(
             $this->filterCourses($request, $course)->published()
             ->orderBy('courses.id', 'desc')
                 ->paginate(12)
                 ->withQueryString()
         );
+
+       
     }
     public function singleCourse($slug , $onlyPublished = true)
     {

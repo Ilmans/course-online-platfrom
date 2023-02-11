@@ -48,6 +48,7 @@ function Topic({ category, filters }) {
                         .scrollIntoView({ behavior: "smooth" });
                 }
                 setResults(data.props.filtered);
+                console.log('filtered',data.props.filtered)
                 setSubCategories(data.props.subcategories);
                 setRating(data.props.rating);
                 setPopular(data.props.popularr.data);
