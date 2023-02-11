@@ -44,9 +44,10 @@ class CheckoutServiceImpl implements CheckoutService {
             $history = OrderHistory::whereOrderReference($orderId)->first();
             $history->status = 'success';
             $history->save();
-            Enrollment::create([
+            Enrollment::UpdateOrCreate([
                 'user_id' => $userId,
-                'course_id' => $history->course_id,
+                'course_id' => $history->course_id
+            ],[
                 'progress' => 0,
                 'is_completed' => false,
             ]);

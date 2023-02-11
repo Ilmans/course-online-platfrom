@@ -28,11 +28,34 @@ class OrderHistory extends Model
     }
 
     public function user (){
-        return $this->belongsTo(User::class)->select(['last_name','id','first_name','email','phone']);
+        return $this->belongsTo(User::class)->select(['last_name','id','first_name','email','phone','username']);
+    }
+
+    public function seller (){
+        return $this->belongsTo(User::class,'seller_id')->select(['last_name','id','first_name','email','phone','username']);
     }
 
     public function getCreatedAtAttribute($value){
 
     return Carbon::parse($value)->format('F d, Y');
+    }
+
+
+    public function scopeFilter($query ,$request){
+        $query->when($request->search, function ($q) use($request){
+            return $q->whereHas('user', function ($q) use($request){
+                return $q->where('first_name','like','%'.$request->search.'%')
+                    ->orWhere('last_name','like','%'.$request->search.'%')
+                    ->orWhere('email','like','%'.$request->search.'%');
+            })->orWhereHas('course', function ($q) use($request){
+                return $q->where('name','like','%'.$request->search.'%');
+            })->orWhere('order_reference','like','%'.$request->search.'%');
+        });
+        $query->when($request->status , function($q) use($request){
+            if($request->status == 'all'){
+                return $q;
+            }
+            return $q->where('status',$request->status);
+        });
     }
 }

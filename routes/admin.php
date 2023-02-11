@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdminCategoryController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AdminCourseController;
+use App\Http\Controllers\Admin\TransactionController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -16,5 +17,9 @@ Route::middleware(['auth','admin'])->group(function(){
    Route::get('/courses', [AdminCourseController::class,'index'] )->name('admin.courses');
    Route::get('/course/review/{course:slug}', [AdminCourseController::class,'review'] )->name('admin.course.review');
    Route::put('/course/{course:id}/set/{status}', [AdminCourseController::class,'set'] )->name('admin.course.set');
+
+   Route::get('/transactions', [TransactionController::class,'index'] )->name('admin.transactions');
+   Route::put('/transactions/{id}/set/{status}', [TransactionController::class,'setStatus'] )->name('admin.transaction.set');
+   Route::delete('/transactions/{id}', [TransactionController::class,'destroy'] )->name('admin.transaction.destroy');
 })
 ?>

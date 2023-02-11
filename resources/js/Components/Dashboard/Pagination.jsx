@@ -1,3 +1,4 @@
+import { Link } from "@inertiajs/react";
 import React from "react";
 
 function Pagination({ meta }) {
@@ -12,7 +13,7 @@ function Pagination({ meta }) {
                             link.url === null ? "disabled" : ""
                         }`}
                     >
-                        <a
+                        <Link
                             href={link.url}
                             className="page-link"
                             dangerouslySetInnerHTML={{ __html: link.label }}

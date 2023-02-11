@@ -1,13 +1,15 @@
 import { Head, usePage } from "@inertiajs/react";
 import React from "react";
-
+import { __ } from "../Libs/Lang";
 function HeadSeo({ title, image = null }) {
     const { config } = usePage().props;
 
     return (
         <Head>
             <title>
-                {title ? `${title} | ${config.site_name}` : config.site_name}
+                {title
+                    ? `${__(title)} | ${config.site_name}`
+                    : config.site_name}
             </title>
             <meta name="description" content={config.site_description} />
             <meta name="keywords" content={config.site_keywords} />
