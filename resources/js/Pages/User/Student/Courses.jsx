@@ -38,16 +38,16 @@ function Courses() {
     const [review, setReview] = useState({
         rating: 0,
         review: "",
-        course: null,
-        course_id: null,
+        name: null,
+        reviewable_id: null,
     });
 
     const onReviewClick = (course) => {
         setReview({
             rating: course.reviews.length > 0 ? course.reviews[0].rating : 0,
             review: course.reviews.length > 0 ? course.reviews[0].review : "",
-            course: course.name,
-            course_id: course.id,
+            name: course.name,
+            reviewable_id: course.id,
         });
         setShowPopup(true);
     };

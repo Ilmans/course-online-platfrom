@@ -5,7 +5,13 @@ import AlertBootstrap from "../../../Components/AlertBootstrap";
 import { __ } from "../../../Libs/lang";
 import AbsoluteLoad from "../../../Components/AbsoluteLoad";
 
-function FormReview({ showPopup, setShowPopup, review, setReview }) {
+function FormReview({
+    showPopup,
+    setShowPopup,
+    review,
+    setReview,
+    type = "course",
+}) {
     const { flash } = usePage().props;
     const clickStar = (rating) => {
         setReview({ ...review, rating });
@@ -14,8 +20,9 @@ function FormReview({ showPopup, setShowPopup, review, setReview }) {
     const { data, setData, processing, post } = useForm({
         review: "",
         rating: 0,
-        reviewable_id: review.course_id,
-        reviewable_type: "App\\Models\\Course",
+        reviewable_id: review.reviewable_id,
+        reviewable_type:
+            type === "instructor" ? "App\\Models\\User" : "App\\Models\\Course",
     });
 
     useEffect(() => {
@@ -23,7 +30,7 @@ function FormReview({ showPopup, setShowPopup, review, setReview }) {
             ...data,
             rating: review.rating,
             review: review.review,
-            reviewable_id: review.course_id,
+            reviewable_id: review.reviewable_id,
         });
     }, [review]);
 
@@ -45,7 +52,7 @@ function FormReview({ showPopup, setShowPopup, review, setReview }) {
                 <div className="card">
                     <div className="card-body">
                         <div className="card-header">
-                            <p className="card-title">Review {review.course}</p>
+                            <p className="card-title">Review {review.name}</p>
                         </div>
                         <div>
                             {!processing && flash && flash.message && (

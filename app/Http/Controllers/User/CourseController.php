@@ -5,6 +5,7 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use App\Http\Repositories\VideoRepository;
 use App\Http\Resources\CoursesResource;
+use App\Http\Resources\InstructorResource;
 use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -39,8 +40,19 @@ class CourseController extends Controller
        // course data
        $course = app()->make('App\Http\Repositories\CourseRepository')->singleCourse($slug,false);
        $course = CoursesResource::make($course);
-       $instructor = $course->instructor;
+       $instructor = InstructorResource::make($course->instructor->load(['reviews','courses']));
 
-        return inertia('User/Course/Learn',compact('course','content','video','next','instructor'));
+
+       $info_review_user = [
+            'is_student' => $viewAs == 'user' ? true : false,
+            'review' => null,
+         ];
+       if($viewAs == 'user') {
+           $user_instructor_reviews = $course->instructor->reviews()->where('user_id', $request->user()->id)->first() ;
+            $info_review_user['review'] = $user_instructor_reviews;
+       }
+
+
+        return inertia('User/Course/Learn',compact('course','content','video','next','instructor','info_review_user'));
     }
 }
