@@ -17,7 +17,7 @@ class CoursesResource extends JsonResource
     public function toArray($request)
     {
      // count percentage each reviiew rating
-    
+
         return [
             'id' => $this->id,
             'user_id' => $this->user_id,
@@ -30,7 +30,8 @@ class CoursesResource extends JsonResource
             'price' => $this->price,
             'status' => $this->status,
             'level' => $this->level,
-            'rating' => $this->rating,
+            'rating' => number_format($this->reviews->avg('rating'), 1),
+            
            // 'videos' => $this->videos,
             'summary' => [
                 'total_videos' => $this->videos_count,

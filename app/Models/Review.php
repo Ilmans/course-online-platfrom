@@ -40,5 +40,23 @@ class Review extends Model
         return $this->belongsTo(User::class);
     }
 
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::created(function ($review) {
+            $review->reviewable->updateRating();
+        });
+
+        static::updated(function ($review) {
+            $review->reviewable->updateRating();
+        });
+
+        static::deleted(function ($review) {
+            $review->reviewable->updateRating();
+        });
+    }
+
     
 }

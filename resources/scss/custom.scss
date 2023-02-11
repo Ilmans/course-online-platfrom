@@ -369,3 +369,160 @@
 .noactive {
   opacity: 0.5;
 }
+
+
+.modal-review {
+  position : fixed;
+  background-color: rgba(0,0,0,0.1);
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+ display: flex;
+ justify-content: center;
+ flex-direction: column;
+ 
+}
+
+.modal-review .content {
+  // center
+  margin: auto;
+  background-color: white;
+  position: relative;
+  border-radius: 5px;
+  width: 800px;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+.content .close-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  border: 0;
+
+  background-color: transparent;
+  color: #484646;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.content .header {
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+ 
+}
+
+.content .body {
+  font-size: 16px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  gap: 20px;
+}
+
+.body .filter-rating {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap : 5px;
+  border-right: 1px solid #ddd;
+  padding-right: 20px;
+}
+.review-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  gap: 10px;
+  margin-top: 20px;
+
+
+}
+.review-top {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+}
+.reviewer-image {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+ 
+
+}
+.reviewer-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  margin-left: 10px;
+
+
+}
+.reviewer-info .name {
+  color: #484646;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom:  -17px;
+}
+.review-top .reviewer-info .ok {
+  display: flex;
+  flex-direction: row;
+  gap : 5px;
+  align-items: center;
+}
+
+.review-top .reviewer-info .ok .date {
+  color: #484646;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.review-content {
+ display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: start;
+  margin-left: 60px;
+ border-bottom: 1px solid #ddd;
+  
+}
+
+.review-content p {
+  color: #484646;
+  font-size: 14px;
+  text-align: start;
+  font-weight: 600;
+  margin-bottom:  10px;
+}
+.review-content button {
+  color: #484646;
+  font-size: 14px;
+
+  margin-bottom:  10px;
+
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.review-list button.load-more {
+  color: #484646;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom:  10px;
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.review-list button.load-more:hover {
+  text-decoration: underline;
+}

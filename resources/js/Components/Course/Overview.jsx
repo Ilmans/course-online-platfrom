@@ -17,9 +17,7 @@ function Overview({data}) {
                   <div className="section-title">
                       <h4 className="rbt-title-style-3">Yang Akan di Pelajari</h4>
                   </div>
-                  <p>
-                     {data.details}
-                  </p>
+                 <div dangerouslySetInnerHTML={{__html: data.details}} />
                   <div className="row g-5 mb--30">
                     {/* data.will_learn / 2 and make for */}
 
@@ -27,20 +25,7 @@ function Overview({data}) {
                       {/* Start Feture Box  */}
                     
                       {/* End Feture Box  */}
-                      {/* Start Feture Box  */}
-                      <div className="col-lg-12">
-                          <ul className="rbt-list-style-1">
-                            {JSON.parse(data.will_learn).map((item, index) => (
-
-                              <li key={index}>
-                                  <i className="feather-check" />
-                                 {item}
-                              </li>
-                            ))}
-                             
-                          </ul>
-                      </div>
-                      {/* End Feture Box  */}
+                     
                   </div>
                  
               </div>

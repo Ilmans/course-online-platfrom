@@ -4,8 +4,10 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Http\Repositories\ReviewRepository;
+use App\Models\Course;
 use App\Models\Review;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class UserReviewController extends Controller
 {
@@ -24,4 +26,37 @@ class UserReviewController extends Controller
          return back()->with('flash', ['type' => 'success', 'message' => 'Review submitted successfully']);
        
     }
+
+
+     public function getReviews(Course $course)
+    {
+   
+        $page = request()->page ?? 1;
+        $format = Cache::rememberForever('reviews'.$course->id.$page, function () use ($course) {
+            $reviews = $course->reviews()->with(['user'])->orderBy('rating','desc','review')->paginate(10);
+           return  $reviews->map(function ($item){
+                return [
+                    'user' => [
+                    'name' => $item->user->name,
+                    'image' => $item->user->image,
+                    ],
+                    'rating' => $item->rating,
+                    'review' => $item->review,
+                    'created_at' => $item->created_at->diffForHumans(),
+                ];
+          
+        });
+        });
+           $total = $course->reviews()->count();
+        
+        return response()->json([
+            'message' => 'success',
+            'total' => $total,
+            'data' => $format
+        ],200);
+
+
+      
+    }
+
 }

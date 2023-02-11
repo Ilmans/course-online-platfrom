@@ -39,12 +39,12 @@ class Course extends Model
    
 
     // acessor
-    public function getRatingAttribute()
-    {
-        $rating = $this->reviews->avg('rating');
-       return $rating != null ? round($rating) : 0;
+    // public function getRatingAttribute()
+    // {
+    //     $rating = $this->reviews->avg('rating');
+    //    return $rating != null ? round($rating) : 0;
 
-    }
+    // }
 
     
     public function getThumbnailAttribute($value)

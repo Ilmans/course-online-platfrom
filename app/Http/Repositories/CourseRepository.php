@@ -164,6 +164,57 @@ class CourseRepository
         );
     }
 
+
+    // get label course,, is best seller or top review or new
+
+    public function getLabelCourse($course)
+    {
+
+        $label = [
+            'icon' => '',
+            'text' => '',
+        ];
+        $topReview = Course::whereHas('reviews', function ($q) {
+            $q->havingRaw('AVG(reviews.rating) >= ?', [1]);
+        })->withCount(['reviews'])->orderBy('reviews_count', 'desc')->take(5)->get();
+        // find index course
+        $index = $topReview->search(function ($item) use ($course) {
+            return $item->id == $course->id;
+        });
+        if ($index !== false) {
+            $label['icon'] = 'fa fa-star';
+            $label['text'] = 'Top ' . ($index + 1) . ' Review';
+            return $label;
+        }
+        // terlaris
+        $bestSeller = Course::withCount(['students'])->orderBy('students_count', 'desc')->take(5)->get();
+        // find index course
+        $index = $bestSeller->search(function ($item) use ($course) {
+            return $item->id == $course->id;
+        });
+        if ($index !== false) {
+            $label['icon'] = 'fa fa-fire';
+            $label['text'] = 'Best Seller';
+            return $label;
+        }
+        //free
+        if ($course->price == 0) {
+            $label['icon'] = 'fa fa-tag';
+            $label['text'] = 'Free';
+            return $label;
+        }
+        
+        // new
+        if ($course->created_at->diffInDays(now()) <= 3) {
+            $label['icon'] = 'fa fa-bolt';
+            $label['text'] = 'New';
+            return $label;
+        }
+
+        return null;
+        
+    }
+
    
   
 
