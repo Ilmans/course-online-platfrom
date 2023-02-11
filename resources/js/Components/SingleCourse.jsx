@@ -44,9 +44,20 @@ function SingleCourse({course,responsive,...props}) {
                           <Link
                               className="rbt-round-btn a"
                               title="Bookmark"
-                              href="#"
+                              method="post"
+                              href={route(
+                                  "course.add_or_remove_wishlist",
+                                  course.id
+                              )}
+                              preserveScroll={true}
+                              preserveState={true}
                           >
-                              <i className="feather-bookmark" />
+                              {/* bookmark filled and no */}
+                              {course.is_wishlist ? (
+                                  <i className="fa fa-bookmark" />
+                              ) : (
+                                  <i className="feather-bookmark " />
+                              )}
                           </Link>
                       </div>
                   </div>

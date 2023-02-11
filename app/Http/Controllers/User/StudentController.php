@@ -51,4 +51,11 @@ class StudentController extends Controller
         $course_review = $reviewRepository->paginateReviews('course',$request->user()->id);
         return inertia('User/Student/ListReviews',compact('instructor_review','course_review'));
     }
+
+    // list of wishlist
+    public function wishlists(Request $request){
+        $wishlists = $this->studentCourseRepository->getWishlistCourses($request->user());
+       
+        return inertia('User/Student/Wishlists',compact('wishlists'));
+    }
 }

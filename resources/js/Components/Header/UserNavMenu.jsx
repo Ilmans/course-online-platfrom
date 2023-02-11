@@ -28,34 +28,34 @@ function UserNavMenu({ user }) {
                         </Link>
                     </li>
                     <li>
-                        <a href="instructor-wishlist.html">
+                        <Link href={route("student.wishlists")}>
                             <i className="feather-heart" />
-                            <span>Wishlist</span>
-                        </a>
+                            <span>{__("Daftar Keinginan")}</span>
+                        </Link>
                     </li>
 
                     <li>
-                        <a href="instructor-order-history.html">
+                        <Link href={route('student.order.histories')}>
                             <i className="feather-clock" />
-                            <span>Order History</span>
-                        </a>
+                            <span>{__("Riwayat Transaksi")}</span>
+                        </Link>
                     </li>
                 </ul>
                 <hr className="mt--10 mb--10" />
-                <ul className="user-list-wrapper">
+                {/* <ul className="user-list-wrapper">
                     <li>
                         <a href="#">
                             <i className="feather-book-open" />
                             <span>Getting Started</span>
                         </a>
                     </li>
-                </ul>
+                </ul> */}
                 <hr className="mt--10 mb--10" />
                 <ul className="user-list-wrapper">
                     <li>
                         <Link href={route("user.settings")}>
                             <i className="feather-settings" />
-                            <span>Settings</span>
+                            <span>{__("Pengaturan")}</span>
                         </Link>
                     </li>
                     <li>

@@ -16,7 +16,7 @@ class CourseRepository
             ->withCount(['reviews', 'videos', 'students'])
             ->withSum('videos', 'duration');
     }
-    public static function relationsForList($courseQuery): Builder
+    public static function relationsForList($courseQuery)
     {
         return $courseQuery
             ->with(['reviews', 'discount', 'instructor', 'categories'])

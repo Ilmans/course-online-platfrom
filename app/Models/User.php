@@ -80,6 +80,10 @@ class User extends Authenticatable
         {
             return $this->morphMany(Review::class, 'reviewable');
         }
+    public function wishlists()
+    {
+        return $this->hasMany(Wishlist::class);
+    }
     // relation to progress video
     public function progresVideos()
     {
