@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Repositories\ReviewRepository;
 use App\Models\Course;
 use App\Models\Review;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
@@ -27,12 +28,14 @@ class UserReviewController extends Controller
        
     }
 
-     public function getReviews(Course $course)
+     public function getReviews($id,$type)
     {
    
         $page = request()->page ?? 1;
-        $format = Cache::rememberForever('reviews'.$course->id.$page, function () use ($course) {
-            $reviews = $course->reviews()->with(['user'])->orderBy('rating','desc','review')->paginate(10);
+        $data = $type == 'instructor' ? User::find($id) : Course::find($id);
+        $cachename = $type . 'reviews' . $id . $page;
+        $format = Cache::rememberForever($cachename, function () use ($data) {
+            $reviews = $data->reviews()->with(['user'])->orderBy('rating','desc','review')->paginate(10);
            return  $reviews->map(function ($item){
                 return [
                     'user' => [
@@ -46,7 +49,7 @@ class UserReviewController extends Controller
           
         });
         });
-           $total = $course->reviews()->count();
+           $total = $data->reviews()->count();
         
         return response()->json([
             'message' => 'success',
