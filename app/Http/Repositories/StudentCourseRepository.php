@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Http\Repositories;
+
+use App\Http\Resources\CoursesResource;
 use Illuminate\Pagination\LengthAwarePaginator;
 class StudentCourseRepository
 {
@@ -26,6 +28,22 @@ class StudentCourseRepository
 
          
            
+        return $courses;
+    }
+
+    public function getWishListCourses($user) : LengthAwarePaginator
+    {
+        
+        $courses = $user
+            ->wishlists()->with(['course' => function ($q) {
+                return app(CourseRepository::class)->relationsForList($q)
+               ->withAvg('reviews', 'rating',0);
+
+            
+            }])
+            ->orderBy('created_at', 'desc')
+            ->paginate(12);
+
         return $courses;
     }
 }

@@ -61,12 +61,20 @@ class CoursesResource extends JsonResource
             'will_learn' => $this->will_learn,
             'requirements' => $this->requirements,
             'language' => $this->language,
+            'is_wishlist' => $this->isWishList($request),
           
             'subcategories' => $this->categories->pluck('name'),
-            'category' => $this->categories->first()->name ?? null,
+            'category' => $this->categories->first()->name,
 
             'created_at' => $this->created_at,
             'updated_at' => $this->update_at,
         ];
+    }
+
+    public function isWishList($request)
+    {
+        return $request->user()
+            ? $request->user()->wishlists->contains('course_id', $this->id)
+            : false;
     }
 }

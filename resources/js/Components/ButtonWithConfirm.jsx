@@ -10,12 +10,12 @@ function ButtonWithConfirm({ title,
             {(close) => (
                 <div className="popup-need-confirm">
                     <div className="popup-content">
-                        <div className="header title">{title} </div>
+                        <div className="header title">{__(title)} </div>
                         <button className="close-btn" onClick={close}>
                             &times;
                         </button>
                         <div className="body">
-                            <p>{text}</p>
+                            <p>{__(text)}</p>
                         </div>
                         <div className="footer">
                             <button

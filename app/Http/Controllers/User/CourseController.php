@@ -55,4 +55,22 @@ class CourseController extends Controller
 
         return inertia('User/Course/Learn',compact('course','content','video','next','instructor','info_review_user'));
     }
+
+
+    public function addOrRemoveWishlist(Course $course ,Request $request){
+        $wishlist = $request->user()->wishlists()->where('course_id', $course->id)->first();
+        if($wishlist){
+            $wishlist->delete();
+            return back()->with(['flash' => [
+                'type' => 'success',
+                'message' => 'Course removed from wishlist'
+            ]]);
+        } else {
+            $request->user()->wishlists()->create(['course_id' => $course->id]);
+        }
+        return back()->with(['flash' => [
+            'type' => 'success',
+            'message' => 'Course added to wishlist'
+        ]]);
+    }
 }
