@@ -3,7 +3,7 @@ import { Modal } from "react-bootstrap";
 import RatingStar from "../RatingStar";
 import { __ } from "../../Libs/Lang";
 import axios from "axios";
-function AllReviews({ show, setShow, course }) {
+function AllReviews({ show, setShow, data, type = "course" }) {
     const [loading, setLoading] = React.useState(false);
     const [loaded, setLoaded] = React.useState(1);
     const [loadingLoadMore, setLoadingLoadMore] = React.useState(false);
@@ -13,7 +13,7 @@ function AllReviews({ show, setShow, course }) {
     const getReviews = () => {
         setLoadingLoadMore(true);
         axios
-            .get(route("reviews.get", course.id), {
+            .get(route("reviews.get", { id: data.id, type: type }), {
                 params: { page: loaded },
             })
             .then((res) => {
@@ -45,6 +45,8 @@ function AllReviews({ show, setShow, course }) {
                 show={show}
                 onHide={() => {
                     setShow(false);
+                    setReviews([]);
+                    setLoaded(1);
                 }}
                 size="md"
                 className="modal-review"
@@ -53,12 +55,29 @@ function AllReviews({ show, setShow, course }) {
                 <Modal.Body className="">
                     <div className="header">
                         <h5 className="title">
-                            {course.rating} Rating Dari{" "}
-                            {course.summary.total_reviews} Ulasan
+                            {type == "course" ? (
+                                <>
+                                {data.name} {" "} memiliki {" "}
+                                    {data.rating} Rating Dari{" "}
+                                    {data.summary.total_reviews} Ulasan
+                                </>
+                            ) : (
+                                <>
+                                    {" "}
+                                    {data.name}{" "} memiliki {" "}
+                                    {data.rating} Rating dari{" "}
+                                    {data.total_reviews} Ulasan
+                                </>
+                            )}
                         </h5>
-                        <button className="close-btn" onClick={() => {
-                            setShow(false);
-                        }}>
+                        <button
+                            className="close-btn"
+                            onClick={() => {
+                                setShow(false);
+                                setReviews([]);
+                                setLoaded(1);
+                            }}
+                        >
                             <i className="fa fa-times"></i>
                         </button>
                     </div>
@@ -111,7 +130,12 @@ function AllReviews({ show, setShow, course }) {
                                             total <= reviews.length
                                         }
                                         style={{
-                                            opacity: `${ loadingLoadMore || total <= reviews.length ? 0.5 : 1 }`,
+                                            opacity: `${
+                                                loadingLoadMore ||
+                                                total <= reviews.length
+                                                    ? 0.5
+                                                    : 1
+                                            }`,
                                         }}
                                         className="load-more"
                                         onClick={() => {

@@ -23,10 +23,10 @@ class InstructorResource extends JsonResource
             'name' => $this->name,
             'email' => $this->email,
             'image' => $this->image,
-            'rating' => $this->rating,
-            'total_reviews' => $this->reviews_count ?? 0,
-            'total_students' => $this->students_count ?? 0,
-            'total_courses' => $this->courses_count ?? 0,
+            'rating' => number_format($this->reviews->avg('rating'), 1) ?? 0,
+            'total_reviews' => $this->reviews->count() ?? 0,
+            'total_students' => $this->totalStudents() ?? 0,
+            'total_courses' => $this->courses->count() ?? 0,
             'bio' => $this->bio ?? '',
             'work_as' => $this->work_as ?? '',
             'social_links' => [
@@ -38,6 +38,14 @@ class InstructorResource extends JsonResource
 
 
         ];
+    }
+
+    public function totalStudents()
+    {
+        return DB::table('enrollments')
+            ->join('courses', 'enrollments.course_id', '=', 'courses.id')
+            ->where('courses.user_id', $this->id)
+            ->count();
     }
 
   

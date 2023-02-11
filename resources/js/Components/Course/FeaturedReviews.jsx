@@ -10,7 +10,7 @@ function FeaturedReviews({ reviews,course }) {
     const [show, setShow] = React.useState(false);
     return (
         <>
-              <AllReviews course={course} setShow={setShow} show={show} />
+              <AllReviews data={course} setShow={setShow} show={show} />
             <div
                 className={`about-author-list rbt-shadow-box featured-wrapper mt--30 ${
                     lengthReviews > 2 ? "has-show-more" : ""

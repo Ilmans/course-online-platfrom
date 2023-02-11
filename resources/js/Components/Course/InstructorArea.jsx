@@ -1,27 +1,38 @@
 import { Link } from "@inertiajs/react";
 import React from "react";
+import { __ } from "../../Libs/lang";
+import RatingStar from "../RatingStar";
+import AllReviews from "./AllReviews";
 
 function InstructorArea({ instructor, withSummary = true }) {
-    console.log(instructor);
+    const [show, setShow] = React.useState(false);
     return (
         <>
             {/* Start Intructor Area  */}
+            <AllReviews
+                data={instructor}
+                type={'instructor'}
+                setShow={setShow}
+                show={show}
+            />
             <div
                 className="rbt-instructor rbt-shadow-box intructor-wrapper mt--30"
                 id="intructor"
             >
                 <div className="about-author border-0 pb--0 pt--0">
                     <div className="section-title mb--30">
-                        <h4 className="rbt-title-style-3">Instructor</h4>
+                        <h4 className="rbt-title-style-3">
+                            {__("Instruktur")}
+                        </h4>
                     </div>
                     <div className="media align-items-center">
                         <div className="thumbnail">
-                            <a href="#">
+                            <Link href="#">
                                 <img
                                     src={instructor.image}
                                     alt="Author Images"
                                 />
-                            </a>
+                            </Link>
                         </div>
                         <div className="media-body">
                             <div className="author-info">
@@ -45,26 +56,41 @@ function InstructorArea({ instructor, withSummary = true }) {
                                     {instructor.work_as}
                                 </span>
                                 {withSummary && (
-                                    <ul className="rbt-meta mb--20 mt--10">
-                                        <li>
-                                            <i className="fa fa-star color-warning" />
-                                            {instructor.total_reviews} Reviews{" "}
-                                            <span className="rbt-badge-5 ml--5">
-                                                {instructor.rating} Rating
-                                            </span>
-                                        </li>
-                                        <li>
-                                            <i className="feather-users" />
-                                            {instructor.total_students} Students
-                                        </li>
-                                        <li>
-                                            <a href="#">
-                                                <i className="feather-video" />
-                                                {instructor.total_courses}{" "}
-                                                Courses
-                                            </a>
-                                        </li>
-                                    </ul>
+                                    <>
+                                        <ul className="rbt-meta mb--20 mt--10">
+                                            <li>
+                                                <RatingStar
+                                                    rating={instructor.rating}
+                                                />
+                                                <span className="rbt-badge-5 ml--5">
+                                                    {instructor.rating} Rating
+                                                </span>
+                                                ( {instructor.total_reviews}{" "}
+                                                Reviews )
+                                            </li>
+                                            <li>
+                                                <i className="feather-users" />
+                                                {instructor.total_students}{" "}
+                                                Students
+                                            </li>
+                                            <li>
+                                                <Link href="#">
+                                                    <i className="feather-video" />
+                                                    {instructor.total_courses}{" "}
+                                                    Courses
+                                                </Link>
+                                            </li>
+                                        </ul>
+                                        <button
+                                            onClick={() => {
+                                                setShow(true);
+                                            }}
+                                            href="#"
+                                        >
+                                            <i className="feather-eye" />
+                                            {__("Lihat Review Instruktur")}
+                                        </button>
+                                    </>
                                 )}
                             </div>
                             <div className="content">
@@ -85,12 +111,22 @@ function InstructorArea({ instructor, withSummary = true }) {
                                     </li>
 
                                     <li>
-                                        <a href={instructor.social_links.instagram || "#"}>
+                                        <a
+                                            href={
+                                                instructor.social_links
+                                                    .instagram || "#"
+                                            }
+                                        >
                                             <i className="feather-instagram" />
                                         </a>
                                     </li>
                                     <li>
-                                        <a href={instructor.social_links.website || "#"}>
+                                        <a
+                                            href={
+                                                instructor.social_links
+                                                    .website || "#"
+                                            }
+                                        >
                                             <i className="feather-globe" />
                                         </a>
                                     </li>

@@ -71,7 +71,7 @@ Route::middleware('auth')->group(function () {
     Route::post('password/update', [UserSettingController::class,'updatePassword'] )->name('user.password.update');
     // submit review
     Route::post('/submit/review', [UserReviewController::class,'store'] )->name('review.store');
-    Route::get('/_/get_reviews/{course:id}', [UserReviewController::class,'getReviews'] )->name('reviews.get');
+    Route::get('/_/get_reviews/{id}/{type}', [UserReviewController::class,'getReviews'] )->name('reviews.get');
     // instructor
     Route::get('/instructor/courses',[InstructorController::class,'courses'])->name('instructor.courses')->middleware('instructor');
     Route::post('instructor/course/create',[ManageCourseController::class,'store'])->name('instructor.course.store')->middleware('instructor');

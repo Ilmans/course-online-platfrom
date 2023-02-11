@@ -32,7 +32,7 @@ class CourseController extends Controller
         $content = Cache::rememberForever('content'.$course->id, function ()use($course){
             return app()->make('App\Http\Repositories\VideoRepository')->formatVideosBySection($course->videos);
         }) ;
-        $instructor = InstructorResource::make($course->instructor);
+        $instructor = InstructorResource::make($course->instructor->load('reviews','courses'));
         $moreCourse = $this->courseRepository->moreCoursesByInstructor($course);
         $reviewsRepository = app(ReviewRepository::class);
         $reviews = [
