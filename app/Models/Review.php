@@ -35,9 +35,15 @@ class Review extends Model
         return $this->belongsTo(Course::class);
     }
 
+
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function getUpdatedAtAttribute($value)
+    {
+        return \Carbon\Carbon::parse($value)->diffForHumans();
     }
 
 
@@ -57,6 +63,8 @@ class Review extends Model
             $review->reviewable->updateRating();
         });
     }
+
+    
 
     
 }

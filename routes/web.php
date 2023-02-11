@@ -50,6 +50,7 @@ Route::middleware('auth')->group(function () {
     //user & student
     Route::get('/_/my_courses', [StudentController::class,'courses'] )->name('student.courses');
     Route::get('/_/order_histories',[StudentController::class,'orderHistories'])->name('student.order.histories');
+    Route::get('/_/my_reviews',[StudentController::class,'reviews'])->name('student.reviews');
 
     route::get('/invoice/{order_history:id}', [DownloadablePageController::class,'invoice'] )->name('invoice');
     route::get('/certificate/{enrollment:id}', [DownloadablePageController::class,'certificate'] )->name('certificate');
