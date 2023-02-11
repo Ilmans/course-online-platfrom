@@ -20,6 +20,7 @@ class UserReviewController extends Controller
  
     public function store(Request $request)
     {
+       
        if(!$request->rating || !$request->review){
            return back()->with('flash', ['type' => 'danger', 'message' => 'Rating and review are required']);
        }

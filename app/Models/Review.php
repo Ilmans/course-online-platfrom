@@ -52,15 +52,15 @@ class Review extends Model
         parent::boot();
 
         static::created(function ($review) {
-            $review->reviewable->updateRating();
+          //  $review->reviewable->updateRating();
         });
 
         static::updated(function ($review) {
-            $review->reviewable->updateRating();
+           // $review->reviewable->updateRating();
         });
 
         static::deleted(function ($review) {
-            $review->reviewable->updateRating();
+         //   $review->reviewable->updateRating();
         });
     }
 

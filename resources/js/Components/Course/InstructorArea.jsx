@@ -1,19 +1,51 @@
 import { Link } from "@inertiajs/react";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { __ } from "../../Libs/lang";
+import FormReview from "../../Pages/User/Student/FormReview";
 import RatingStar from "../RatingStar";
 import AllReviews from "./AllReviews";
 
-function InstructorArea({ instructor, withSummary = true }) {
+function InstructorArea({
+    instructor,
+    withSummary = true,
+    isStudent = false,
+    userreview = null,
+}) {
     const [show, setShow] = React.useState(false);
+    const [review, setReview] = useState({
+        rating: 0,
+        review: "",
+        name: null,
+        reviewable_id: null,
+    });
+
+    const [showPopupReview, setShowPopupReview] = useState(false);
+    const setFormReview = () => {
+        setReview({
+            ...review,
+            rating: userreview ? userreview.rating : 0,
+            review: userreview ? userreview.review : "",
+            name: instructor.name,
+            reviewable_id: instructor.id,
+        });
+    };
+
     return (
         <>
-            {/* Start Intructor Area  */}
+            {/* modal all reviews instructor */}
             <AllReviews
                 data={instructor}
-                type={'instructor'}
+                type={"instructor"}
                 setShow={setShow}
                 show={show}
+            />
+            {/* Popup form review */}
+            <FormReview
+                showPopup={showPopupReview}
+                setShowPopup={setShowPopupReview}
+                review={review}
+                setReview={setReview}
+                type={"instructor"}
             />
             <div
                 className="rbt-instructor rbt-shadow-box intructor-wrapper mt--30"
@@ -82,14 +114,45 @@ function InstructorArea({ instructor, withSummary = true }) {
                                             </li>
                                         </ul>
                                         <button
+                                            style={{
+                                                marginBottom: "10px",
+                                                backgroundColor: "transparent",
+                                                border: "none",
+                                                color: "#007bff",
+                                            }}
                                             onClick={() => {
                                                 setShow(true);
                                             }}
                                             href="#"
                                         >
-                                            <i className="feather-eye" />
+                                            <i className="feather-eye" />{" "}
                                             {__("Lihat Review Instruktur")}
                                         </button>
+                                        {isStudent && (
+                                            <button
+                                                onClick={() => {
+                                                    setFormReview();
+                                                    setShowPopupReview(true);
+                                                }}
+                                                className="d-flex gap-2"
+                                                style={{
+                                                    marginBottom: "10px",
+                                                    backgroundColor:
+                                                        "transparent",
+                                                    border: "none",
+                                                }}
+                                                href="#"
+                                            >
+                                                <RatingStar
+                                                    rating={
+                                                        userreview
+                                                            ? userreview.rating
+                                                            : 0
+                                                    }
+                                                />
+                                                {__("Review Anda")}
+                                            </button>
+                                        )}
                                     </>
                                 )}
                             </div>

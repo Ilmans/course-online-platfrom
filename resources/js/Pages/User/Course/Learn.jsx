@@ -9,9 +9,9 @@ import { router } from "@inertiajs/react";
 import InstructorArea from "../../../Components/Course/InstructorArea";
 import { __ } from "../../../Libs/lang";
 import PlayVideo from "./PlayVideo";
-function Learn({ content, video, course, next, instructor }) {
+function Learn({ content, video, course, next, instructor, info_review_user }) {
     const loading = useLoading([]);
-console.log(content);
+
     const [mobileShowContent, setMobileShowContent] = React.useState(false);
     return (
         <div className="rbt-style-guide-area ">
@@ -162,14 +162,6 @@ console.log(content);
                                                     />
                                                 </div>
                                             </div>
-                                            <div className="row py-4">
-                                                <div className="col-12">
-                                                    <InstructorArea
-                                                        instructor={instructor}
-                                                        withSummary={false}
-                                                    />
-                                                </div>
-                                            </div>
                                         </div>
                                     </Tabs.Tab>
                                     <Tabs.Tab
@@ -177,6 +169,25 @@ console.log(content);
                                         id="descriptionvideo"
                                     >
                                         <p>{video.description}</p>
+                                    </Tabs.Tab>
+                                    <Tabs.Tab
+                                        title="Instruktur"
+                                        id="instructor"
+                                    >
+                                        <div className="row py-4">
+                                            <div className="col-12">
+                                                <InstructorArea
+                                                    instructor={instructor.data}
+                                                    withSummary={true}
+                                                    isStudent={
+                                                        info_review_user.is_student
+                                                    }
+                                                    userreview={
+                                                        info_review_user.review
+                                                    }
+                                                />
+                                            </div>
+                                        </div>
                                     </Tabs.Tab>
                                 </Tabs>
                             </div>
