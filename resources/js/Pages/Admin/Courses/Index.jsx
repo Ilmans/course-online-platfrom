@@ -77,7 +77,7 @@ function Index({ category, filters }) {
                                 onChange={(e) => {
                                     setSaveFilters({
                                         ...saveFilters,
-                                        category: e.target.value,
+                                        categorie: e.target.value,
                                     });
                                 }}
                                 className="form-select"
