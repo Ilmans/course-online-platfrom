@@ -76,5 +76,13 @@
     "Belum Dibayar": "Unpaid",
     "Pembeli" : "Buyer",
     "Penjual" : "Seller",
+
+    "Pembayaran berhasil di konfirmasi, Selamat Belajar!": "Payment successfully confirmed, Happy Learn!",
+    "Terjadi kesalahan" : "Something went wrong",
+    "Pembayaran berhasil di konfirmasi, tidak bisa dihapus!" : "Payment successfully confirmed, cannot be deleted!",
+    "Pembayaran berhasil di batalkan" : "Payment successfully canceled",
+
+
+
     "Kursus Berdasarkan Status": "Courses Based on Status"
 }

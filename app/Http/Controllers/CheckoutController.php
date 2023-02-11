@@ -43,7 +43,7 @@ class CheckoutController extends Controller
                 $this->checkoutService->successPayment($request->user()->id,$order_history->order_reference);
             } catch (\Throwable $th) {
                 Log::error($th);
-               return back()->with(['flash' => ['type' => 'error','message' => __("Terjadi kesalahan ")]]);
+               return back()->with(['flash' => ['type' => 'error','message' => __("Terjadi kesalahan")]]);
             }
             return redirect()->route('student.courses')->with(['flash' => ['type' => 'success' , 'message' => __("Kursus berhasil di daftarkan. Selamat Belajar!")]]);
         }
@@ -53,26 +53,30 @@ class CheckoutController extends Controller
 
 
     public function success($orderiD,Request $request){
-        try {
+       try {
             $order_history = OrderHistory::find($orderiD)->firstOrFail();
-            abort_if($order_history->status != 'pending',404);
+            abort_if($order_history->user_id != $request->user()->id, 404);
+            if($order_history->status == 'success')
+                return redirect()->route('student.courses')->with(['flash' => ['type' => 'success' , 'message' => __("Pembayaran berhasil di konfirmasi, Selamat Belajar!")]]
+            );
             $bank_list = $order_history->payment_details == null ?  PaymentMethod::get() : null;
           
         } catch (\Throwable $th) {
-            abort(404);
-        }
+           abort(404);
+       }
         return inertia('User/Checkout/Success',compact('order_history','bank_list'));
     }
 
     public function cancelPayment(OrderHistory $orderHistory,Request $request){
       
+       
         if($orderHistory->status == 'success'){
               return redirect()->route('student.courses')->with(['flash' => ['type' => 'success' , 'message' => __("Pembayaran berhasil di konfirmasi, tidak bisa dihapus!")]]);
         }
         $orderHistory->delete();
         return redirect()->route('home')->with(['flash' => [
             'type' => 'success',
-            'message' => 'Transaksi berhasil dibatalkan '
+            'message' => __("Pembayaran berhasil di batalkan")
         ]]);
     }
 
