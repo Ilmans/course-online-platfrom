@@ -62,9 +62,21 @@ function OrderHistories({ orderHistories }) {
                                                                 (history) => (
                                                                     <tr>
                                                                         <th>
-                                                                            {
-                                                                                history.order_reference
-                                                                            }
+                                                                            <Link
+                                                                                href={
+                                                                                    history.status ==
+                                                                                    "pending"
+                                                                                        ? route(
+                                                                                              "course.checkout.success",
+                                                                                              history.id
+                                                                                          )
+                                                                                        : "#"
+                                                                                }
+                                                                            >
+                                                                                {
+                                                                                    history.order_reference
+                                                                                }
+                                                                            </Link>
                                                                         </th>
                                                                         <td>
                                                                             <Link
