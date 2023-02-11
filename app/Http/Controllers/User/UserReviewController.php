@@ -27,7 +27,6 @@ class UserReviewController extends Controller
        
     }
 
-
      public function getReviews(Course $course)
     {
    
@@ -58,5 +57,8 @@ class UserReviewController extends Controller
 
       
     }
+
+    
+   
 
 }

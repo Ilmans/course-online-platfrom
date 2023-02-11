@@ -60,6 +60,29 @@ class ReviewRepository
       });
     
    }
+
+
+     public function paginateReviews($type = 'all',$userid = null){
+
+        $reviews =  Review::with(['reviewable'])
+        ->leftJoin('users', 'users.id', '=', 'reviews.reviewable_id', 'and', 'reviews.reviewable_type', '=', 'App\Models\User')
+        ->leftJoin('courses', 'courses.id', '=', 'reviews.reviewable_id', 'and', 'reviews.reviewable_type', '=', 'App\Models\Course');
+
+        if($userid != null){
+            $reviews->where('reviews.user_id', $userid);
+        } else {
+            $reviews->with(['user']);
+        }
+
+        if($type == 'course'){
+            $reviews->where('reviews.reviewable_type', 'App\Models\Course');
+        }else if($type == 'instructor'){
+            $reviews->where('reviews.reviewable_type', 'App\Models\User');
+        } 
+
+        return $reviews->paginate(10);
+    }
+   
 }
 ?>
 

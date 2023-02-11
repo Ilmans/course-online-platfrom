@@ -39,10 +39,18 @@ function LeftBar() {
                                         </a>
                                     </li>
                                     <li>
-                                        <a href="student-reviews.html">
+                                        <Link
+                                            className={`${
+                                                route().current() ==
+                                                "student.reviews"
+                                                    ? "active"
+                                                    : ""
+                                            }`}
+                                            href={route("student.reviews")}
+                                        >
                                             <i className="feather-star" />
-                                            <span>Reviews</span>
-                                        </a>
+                                            <span>{__("Review Anda")}</span>
+                                        </Link>
                                     </li>
 
                                     <li>

@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Http\Repositories\ReviewRepository;
 use App\Http\Repositories\StudentCourseRepository;
 use App\Http\Requests\UpdateProfileInformationRequest;
+use App\Models\Review;
 use Illuminate\Http\Request;
 
 class StudentController extends Controller
@@ -39,8 +41,14 @@ class StudentController extends Controller
 
     //  history transaksi /pembayaran
     public function orderHistories(Request $request){
-
         $orderHistories = $request->user()->orderHistories()->with('course')->get();
         return inertia('User/Student/OrderHistories',compact('orderHistories'));
+    }
+
+    // list of reviews
+    public function reviews(Request $request,ReviewRepository $reviewRepository){
+        $instructor_review = $reviewRepository->paginateReviews('instructor',$request->user()->id);
+        $course_review = $reviewRepository->paginateReviews('course',$request->user()->id);
+        return inertia('User/Student/ListReviews',compact('instructor_review','course_review'));
     }
 }

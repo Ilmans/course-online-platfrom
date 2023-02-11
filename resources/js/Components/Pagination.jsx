@@ -1,8 +1,7 @@
 import { Link } from "@inertiajs/react";
 import React from "react";
 
-function Pagination({ meta, links }) {
- console.log(links);
+function Pagination({ meta, preservedState = false, preserverScroll = false }) {
     return (
         <>
             <div className="col-lg-12 mt--60">
@@ -11,11 +10,15 @@ function Pagination({ meta, links }) {
                         {meta.links.map((link, index) => (
                             <li
                                 key={index}
-                                disabled={!link.url}
+                                disabled={link.url === null}
                                 aria-label={link.label}
                                 className={link.active ? "active" : ""}
                             >
-                                <Link href={link.url ? link.url : "#"}>
+                                <Link
+                                    preserveScroll={preserverScroll}
+                                    preserveState={preservedState}
+                                    href={link.url != null ? link.url : "#"}
+                                >
                                     <span
                                         dangerouslySetInnerHTML={{
                                             __html: link.label,
