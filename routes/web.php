@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DownloadablePageController;
@@ -45,6 +46,8 @@ Route::get('/course/{course:slug}', [CourseController::class,'show'] )->name('co
 Route::post('/midtrans/callback',[MidtransCallbackController::class,'index']);
 
 Route::middleware('auth')->group(function () {
+    // logout
+    Route::post('/logout', LogoutController::class)->name('logout');
     Route::get('/learn/{slug}/{slugvideo?}', [UserCourseController::class ,'learn'] )->name('course.learn');
     Route::post('/update/watched/{video}', [ProgressVideoController::class ,'update'] )->name('progress.update');
     //user & student

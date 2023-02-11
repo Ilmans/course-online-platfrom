@@ -11,6 +11,12 @@ class AuthServiceImpl implements  AuthService
     {
        return Auth::attempt(['email' => $email, 'password' => $password]);
     }
+
+    public function logout() : bool
+    {
+        Auth::logout();
+        return true;
+    }
 }
 
 ?>
