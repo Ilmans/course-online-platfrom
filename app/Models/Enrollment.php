@@ -23,4 +23,9 @@ class Enrollment extends Model
         // like 07 januari 2021
         return \Carbon\Carbon::parse($value)->translatedFormat('d F Y');    
     }
+
+    public function course()
+    {
+        return $this->belongsTo(Course::class);
+    }
 }

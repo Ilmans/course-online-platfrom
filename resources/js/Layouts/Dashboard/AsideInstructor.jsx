@@ -38,12 +38,24 @@ function AsideInstructor({
             <ul className="metismenu " id="menu">
                 <li
                     className={` ${
+                        route().current("instructor.dashboard") ? "mm-active" : ""
+                    }`}
+                >
+                    <Link href={route("instructor.dashboard")}>
+                        <div className="parent-icon">
+                            <i className="bi bi-speedometer" />
+                        </div>
+                        <div className="menu-title">{__("Dashboard")}</div>
+                    </Link>
+                </li>
+                <li
+                    className={` ${
                         route().current("instructor.courses") ? "mm-active" : ""
                     }`}
                 >
                     <Link href={route("instructor.courses")}>
                         <div className="parent-icon">
-                            <i className="bi bi-droplet-fill" />
+                          <i className="bi bi-book" />
                         </div>
                         <div className="menu-title">{__("Kursus Saya")}</div>
                     </Link>
