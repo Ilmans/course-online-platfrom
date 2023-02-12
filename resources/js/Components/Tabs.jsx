@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-function Tabs({ children, activeTab = 0, responsive ,mid = false }) {
+function Tabs({ children, activeTab = 0, responsive, mid = false }) {
     const [activeTabId, setActiveTabId] = useState(activeTab);
 
     const handleTabClick = (event) => {
@@ -20,8 +20,12 @@ function Tabs({ children, activeTab = 0, responsive ,mid = false }) {
                         id="myTab-4"
                         role="tablist"
                     >
-                        {children.map((child, index) => ( 
-                            <li className="nav-item " role="presentation">
+                        {children.map((child, index) => (
+                            <li
+                                onClick={child.props.onClick}
+                                className="nav-item "
+                                role="presentation"
+                            >
                                 <a
                                     className={`tab-button ${
                                         activeTabId == child.props.id
@@ -46,7 +50,11 @@ function Tabs({ children, activeTab = 0, responsive ,mid = false }) {
                 </div>
             </div>
             <div className="col-lg-12 ">
-                <div className={`tab-content ${mid ? 'advance-tab-content-style-2' : ''} `}>
+                <div
+                    className={`tab-content ${
+                        mid ? "advance-tab-content-style-2" : ""
+                    } `}
+                >
                     {children.map((child, index) => (
                         <div
                             className={`tab-pane fade ${
@@ -69,7 +77,7 @@ function Tabs({ children, activeTab = 0, responsive ,mid = false }) {
     );
 }
 
-function Tab({ children, title, id }) {
+function Tab({ children, title, id, onClick }) {
     return <>{children}</>;
 }
 

@@ -9,26 +9,35 @@ import useLoading from "../../Hooks/UseLoading";
 import CourseLoad from "../../Components/CourseLoad";
 import { router } from "@inertiajs/react";
 import Pagination from "../../Components/Pagination";
-function Topic({ category, filters }) {
+function Topic({
+    category,
+    filters,
+    subcategories,
+    results,
+    rating,
+    prices,
+    popularr,
+    levels,
+}) {
     const [saveFilters, setSaveFilters] = useState(filters);
 
-    const [subcategories, setSubCategories] = useState([]);
-    const [results, setResults] = useState([]);
-    const [rating, setRating] = useState([]);
-    const [prices, setPrices] = useState([]);
-    const [levels, setLevels] = useState([]);
-    const [popular, setPopular] = useState([]);
+    // const [subcategories, setSubCategories] = useState([]);
+    // const [results, setResults] = useState([]);
+    // const [rating, setRating] = useState([]);
+    // const [prices, setPrices] = useState([]);
+    // const [levels, setLevels] = useState([]);
+    // const [popular, setPopular] = useState([]);
 
     // end variable for set the props (partial reloads)
     // loading
-    const isloading = useLoading({ data: results });
-    const [loading, setLoading] = useState(isloading);
+    const isloading = useLoading(false);
+    const [loading, setLoading] = useState(false);
 
     const filter = (data) => {
         setLoading(true);
         router.reload({
             only: [
-                "filtered",
+                "results",
                 "subcategories",
                 "rating",
                 "rating",
@@ -37,23 +46,11 @@ function Topic({ category, filters }) {
                 "levels",
                 "popularr",
             ],
+            replace: true,
             data: data,
             preserveScroll: true,
             preserveState: true,
-            onSuccess: (data) => {
-                if (saveFilters.page || saveFilters.subcategorie) {
-                    //    scrill to #filter
-                    document
-                        .querySelector("#filtercourse")
-                        .scrollIntoView({ behavior: "smooth" });
-                }
-                setResults(data.props.filtered);
-              
-                setSubCategories(data.props.subcategories);
-                setRating(data.props.rating);
-                setPopular(data.props.popularr.data);
-                setPrices(data.props.prices);
-                setLevels(data.props.levels);
+            onSuccess: () => {
                 setLoading(false);
             },
         });
@@ -165,7 +162,7 @@ function Topic({ category, filters }) {
                                                         },
                                                     ]}
                                                 >
-                                                    {popular.map(
+                                                    {popularr.data.map(
                                                         (course, index) => (
                                                             <SingleCourse
                                                                 className={
@@ -220,13 +217,10 @@ function Topic({ category, filters }) {
                                 <option value="rating">{__("Rating")}</option>
                             </select>
                         </div>
-                        <div className="row row--30 gy-5">
+                        <div className="row row--30 gy-5" id="filtercourses">
                             <div className="col-lg-3 order-1 order-lg-1">
                                 <FilterCourse
-                                    rute={route(
-                                        "courses.topic",
-                                        category.slug
-                                    )}
+                                    rute={route("courses.topic", category.slug)}
                                     setSaveFilters={setSaveFilters}
                                     saveFilters={saveFilters}
                                     subcategories={subcategories}
@@ -259,8 +253,21 @@ function Topic({ category, filters }) {
                                 <div className="row">
                                     {!loading && results.meta.total > 0 ? (
                                         <Pagination
+                                            preservedState={true}
+                                            preserverScroll={true}
                                             meta={results.meta}
                                             links={results.links}
+                                            onSuccess={() => {
+                                                let filtercourses =
+                                                    document.getElementById(
+                                                        "filtercourses"
+                                                    );
+                                                filtercourses.scrollIntoView({
+                                                    behavior: "smooth",
+                                                    block: "start",
+                                                    inline: "nearest",
+                                                });
+                                            }}
                                         />
                                     ) : (
                                         <div className="col-12 mt-4">

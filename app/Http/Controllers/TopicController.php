@@ -23,13 +23,12 @@ class TopicController extends Controller
         $course = Course::query()->whereHas('categories', function ($q) use ( $category) {  $q->where('category_id', $category->id);
         });
       
-      
         $filteredCourses = $this->courseRepository->filterCourses( $request,$course); // builder
-        $filtered = $this->courseRepository->getDataFilters($request, $course); // collection
+        $results = $this->courseRepository->getDataFilters($request, $course); // collection
       
      
 
-        $data = $courseCategoryRepository->courseFilterData($filtered,$filteredCourses);
+        $data = $courseCategoryRepository->courseFilterData($results,$filteredCourses);
         $rating = $data['rating'];
         $prices = $data['prices'];
         $levels = $data['levels'];
@@ -45,7 +44,7 @@ class TopicController extends Controller
 
         return inertia(
             'Course/Topic',
-            compact('category','popularr', 'filters', 'filtered','subcategories','rating',
+            compact('category','popularr', 'filters', 'results','subcategories','rating',
                 'prices',
                 'levels'
             )

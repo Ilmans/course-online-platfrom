@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import App from "@/Layouts/App";
 import ContentList from "@/Components/Course/ContentList";
 import Tabs from "../../../Components/Tabs";
@@ -12,6 +12,18 @@ import PlayVideo from "./PlayVideo";
 function Learn({ content, video, course, next, instructor, info_review_user }) {
     const loading = useLoading([]);
 
+    const reload = (only) => {
+        router.reload({
+            only: only,
+        });
+    };
+
+    useEffect(() => {
+        setTimeout(() => {
+            reload(["content"]);
+        }, 0);
+    }, []);
+
     const [mobileShowContent, setMobileShowContent] = React.useState(false);
     return (
         <div className="rbt-style-guide-area ">
@@ -23,24 +35,32 @@ function Learn({ content, video, course, next, instructor, info_review_user }) {
                         } sticky-top rbt-shadow-box2 `}
                     >
                         <div className="inner">
-                            {loading && <AbsoluteLoad />}
                             <button
                                 onClick={() => setMobileShowContent(false)}
                                 className="btn btn-lg btn-transparent btn-show-content"
                             >
                                 <i className="feather-arrow-left" />
                             </button>
-                            <ContentList
-                                content={content}
-                                onlyTitle={true}
-                                courseSlug={course.data.slug}
-                                activeSection={
-                                    content.find(
-                                        (item) => item.section == video.section
-                                    ).id
-                                }
-                                activeVideo={video.id}
-                            />
+                            {content == undefined ? (
+                                <Skeleton count={10} height={50} />
+                            ) : (
+                                <ContentList
+                                    content={content}
+                                    onlyTitle={true}
+                                    courseSlug={
+                                        course == undefined
+                                            ? ""
+                                            : course.data.slug
+                                    }
+                                    activeSection={
+                                        content.find(
+                                            (item) =>
+                                                item.section == video.section
+                                        ).id
+                                    }
+                                    activeVideo={video.id}
+                                />
+                            )}
                         </div>
                     </div>
                 </div>
@@ -173,11 +193,18 @@ function Learn({ content, video, course, next, instructor, info_review_user }) {
                                     <Tabs.Tab
                                         title="Instruktur"
                                         id="instructor"
+                                        onClick={() => {
+                                            reload(["instructor"]);
+                                        }}
                                     >
                                         <div className="row py-4">
                                             <div className="col-12">
                                                 <InstructorArea
-                                                    instructor={instructor.data}
+                                                    instructor={
+                                                        instructor == undefined
+                                                            ? undefined
+                                                            : instructor.data
+                                                    }
                                                     withSummary={true}
                                                     isStudent={
                                                         info_review_user.is_student

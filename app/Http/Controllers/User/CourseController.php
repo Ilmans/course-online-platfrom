@@ -9,6 +9,7 @@ use App\Http\Resources\InstructorResource;
 use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Inertia\Inertia;
 
 class CourseController extends Controller
 {
@@ -29,7 +30,7 @@ class CourseController extends Controller
        $this->authorize('learn', $course);
        
        $viewAs = $request->user()->id == $course->user_id ? 'instructor' : 'user';
-       $content = $this->videoRepository->formatVideosBySection($this->videoRepository->getVideosByCourse($course,$viewAs));
+       $content = Inertia::lazy(fn() =>  $this->videoRepository->formatVideosBySection($this->videoRepository->getVideosByCourse($course,$viewAs)));
        $video = $slugvideo == null ? $course->videos->first() : $course->videos->where('slug', $slugvideo)->first();
        abort_if($video == null, 404);
       
@@ -39,8 +40,8 @@ class CourseController extends Controller
        $next = $this->videoRepository->nextVideo($content, $video);
        // course data
        $course = app()->make('App\Http\Repositories\CourseRepository')->singleCourse($slug,false);
+       $instructor = Inertia::lazy(fn() =>InstructorResource::make($course->instructor->load(['reviews','courses']))) ;
        $course = CoursesResource::make($course);
-       $instructor = InstructorResource::make($course->instructor->load(['reviews','courses']));
 
 
        $info_review_user = [
