@@ -7,6 +7,7 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DownloadablePageController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Instructor\ContentController;
+use App\Http\Controllers\Instructor\DashboardController;
 use App\Http\Controllers\Instructor\InstructorController;
 use App\Http\Controllers\Instructor\ManageCourseController;
 use App\Http\Controllers\MidtransCallbackController;
@@ -78,6 +79,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/submit/review', [UserReviewController::class,'store'] )->name('review.store');
     Route::get('/_/get_reviews/{id}/{type}', [UserReviewController::class,'getReviews'] )->name('reviews.get');
     // instructor
+    Route::get('/instructor/dashboard',[DashboardController::class,'index'])->name('instructor.dashboard')->middleware('instructor');
     Route::get('/instructor/courses',[InstructorController::class,'courses'])->name('instructor.courses')->middleware('instructor');
     Route::post('instructor/course/create',[ManageCourseController::class,'store'])->name('instructor.course.store')->middleware('instructor');
 
