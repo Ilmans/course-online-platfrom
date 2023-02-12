@@ -1,22 +1,28 @@
 
-import React from 'react'
-import Skeleton from 'react-loading-skeleton';
-import SingleCourse from '../Components/SingleCourse';
-import useLoading from '../Hooks/UseLoading';
-import App from '../Layouts/App';
-import { __ } from '../Libs/lang';
+import React, { useEffect, useState } from "react";
+import Skeleton from "react-loading-skeleton";
+import SingleCourse from "../Components/SingleCourse";
+import useLoading from "../Hooks/UseLoading";
+import App from "../Layouts/App";
+import { __ } from "../Libs/lang";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Toaster from "../Components/Libs/Toaster";
 import HeadSeo from "../Components/HeadSeo";
 import AbsoluteLoad from "../Components/AbsoluteLoad";
-import { Link } from "@inertiajs/react";
+import { Link, router } from "@inertiajs/react";
 import CourseLoad from "../Components/CourseLoad";
 
 function Home({ courses }) {
-    const { data: courseList } = courses;
-    const loading = useLoading([]);
+
+    useEffect(() => {
+        setTimeout(() => {
+            router.reload({
+                only: ["courses"],
+            });
+        }, 0);
+    }, []);
     return (
         <>
             {/* Start Banner Area */}
@@ -31,7 +37,7 @@ function Home({ courses }) {
                     <div className="row mb--55 g-5 align-items-end">
                         <div className="col-lg-6 col-md-6 col-12">
                             <div className="section-title text-start">
-                                {loading ? (
+                                {courses == undefined ? (
                                     <>
                                         <Skeleton height={35} width={150} />
                                         <h4 className="title text-xl">
@@ -69,7 +75,7 @@ function Home({ courses }) {
                     {/* Start Card Area */}
 
                     <div className="row">
-                        {loading ? (
+                        {courses == undefined ? (
                             <CourseLoad count={4} />
                         ) : (
                             <div className="col-lg-12">
@@ -119,7 +125,7 @@ function Home({ courses }) {
                                                     },
                                                 ]}
                                             >
-                                                {courseList.map(
+                                                {courses.data.map(
                                                     (course, index) => (
                                                         <SingleCourse
                                                             className={"m-4"}
@@ -140,7 +146,7 @@ function Home({ courses }) {
                     <div className="row mb--55 g-5 mt-4 align-items-end">
                         <div className="col-lg-6 col-md-6 col-12">
                             <div className="section-title text-start">
-                                {loading ? (
+                                {courses == undefined ? (
                                     <>
                                         <h4 className="title text-xl">
                                             <Skeleton count={2} />
