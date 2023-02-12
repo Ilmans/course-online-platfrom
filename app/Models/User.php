@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
 use Intervention\Image\Facades\Image;
@@ -30,6 +31,7 @@ class User extends Authenticatable
         'skills',
         'image',
         'social_links',
+        'balance',
         'cover',
         'work_as',
         'role',
@@ -71,15 +73,22 @@ class User extends Authenticatable
         return $this->hasMany(OrderHistory::class);
     }
 
-  public function students()
-    {
-        return $this->belongsToMany(User::class, 'enrollments');
-    }
+ 
 
     public function reviews()
         {
             return $this->morphMany(Review::class, 'reviewable');
         }
+
+   public function courseReviews()
+    {
+        return $this->hasMany(Review::class)->where('reviewable_type', Course::class);
+    }
+    // how to relate to students,, through enrollment tables who course_id is this user has
+    public function students()
+    {
+        return $this->hasManyThrough(User::class, Enrollment::class, 'course_id', 'id', 'id', 'user_id')->distinct('enrollments.user_id');
+    }
     public function wishlists()
     {
         return $this->hasMany(Wishlist::class);
@@ -89,7 +98,7 @@ class User extends Authenticatable
     {
         return $this->hasMany(ProgresVideos::class , 'user_id');
     }
-
+  
 
 
 
@@ -121,16 +130,24 @@ class User extends Authenticatable
     {
         return is_array(json_decode($value)) ? implode(', ', json_decode($value)) : $value;
     }
+    public function setSkillsAttribute($value)
+    {
+        $this->attributes['skills'] = json_encode(explode(',', $value));
+    }
     public function getWorkAsAttribute($value)
     {
         return is_array(json_decode($value)) ? implode(', ', json_decode($value)) : $value;
+    }
+    public function setWorkAsAttribute($value)
+    {
+        $this->attributes['work_as'] = json_encode(explode(',', $value));
     }
     public function getImageAttribute($value)
     {
        try {
            return Image::make('uploads/avatars/' . $value)->encode('data-url')->encoded;
        } catch (\Exception $e) {
-           return 'https://ui-avatars.com/api/?name=' . $this->name . '&color=7F9CF5&background=EBF4FF';
+           return 'https://ui-avatars.com/api/?name=' . $this->name . '&color=7F9CF5&background=bdc3c7';
        }
        
      
@@ -141,7 +158,8 @@ class User extends Authenticatable
 
           return Image::make('uploads/covers/' . $value)->encode('data-url')->encoded;
       } catch (\Exception $e) {
-          return 'https://source.unsplash.com/1920x1080/?nature,water';
+        // dummy cover photo, low size and only fill blank space
+          return 'https://source.unsplash.com/1920x1080/bdc3c7/?cover';
        } 
     
     }

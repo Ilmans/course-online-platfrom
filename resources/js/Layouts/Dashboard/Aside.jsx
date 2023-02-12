@@ -1,4 +1,4 @@
-import { Link } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 import React from "react";
 import { __ } from "../../Libs/Lang";
 function Aside({
@@ -7,6 +7,7 @@ function Aside({
     sidebarHovered,
     sidebarToggled,
 }) {
+    const { config } = usePage().props;
     return (
         <aside
             onMouseEnter={() => setSidebarHovered(true)}
@@ -23,7 +24,7 @@ function Aside({
                     />
                 </div>
                 <div>
-                    <h4 className="logo-text">MP Course</h4>
+                    <h4 className="logo-text">{config.site_name}</h4>
                 </div>
                 <div
                     onClick={() => setSidebarToggled(!sidebarToggled)}
@@ -101,7 +102,24 @@ function Aside({
                         <div className="parent-icon">
                             <i className="bi bi-credit-card-2-front-fill" />
                         </div>
-                        <div className="menu-title">Daftar Transaksi</div>
+                        <div className="menu-title">
+                            {__("Daftar Transaksi")}
+                        </div>
+                    </Link>
+                </li>
+                <li
+                    className={
+                        route().current("admin.users") ? "mm-active" : ""
+                    }
+                >
+                    <Link href={route("admin.users")}>
+                        <div className="parent-icon">
+                            {/* users icon */}
+                            <i className="bi bi-people-fill" />
+                        </div>
+                        <div className="menu-title">
+                            {__("Daftar Pengguna")}
+                        </div>
                     </Link>
                 </li>
             </ul>

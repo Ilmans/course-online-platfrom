@@ -21,6 +21,7 @@ class InstructorResource extends JsonResource
 
             'id' => $this->id,
             'name' => $this->name,
+            'username' => $this->username ,
             'email' => $this->email,
             'image' => $this->image,
             'rating' => number_format($this->reviews->avg('rating'), 1) ?? 0,

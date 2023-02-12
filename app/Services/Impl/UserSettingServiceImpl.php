@@ -39,7 +39,7 @@ class UserSettingServiceImpl implements UserSettingService
     if (!Hash::check($request->current_password, $request->user()->password)) {
       return false;
     }
-     $request->user()->update(['password' => Hash::make($request->password)]);
+      $request->user()->update(['password' => Hash::make($request->password)]);
       return true;
   }
 

@@ -16,6 +16,7 @@ use App\Http\Controllers\setLocale;
 use App\Http\Controllers\TopicController;
 use App\Http\Controllers\User\CourseController as UserCourseController;
 use App\Http\Controllers\User\ProgressVideoController;
+use App\Http\Controllers\User\ShowProfileController;
 use App\Http\Controllers\User\StudentController;
 use App\Http\Controllers\User\UserReviewController;
 use App\Http\Controllers\User\UserSettingController;
@@ -33,6 +34,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [HomeController::class,'index'] )->name('home');
+Route::get('/user/{user:username}', ShowProfileController::class)->name('user.show');
 Route::middleware('guest')->group(function () {
     Route::get('/login', [App\Http\Controllers\Auth\LoginController::class,'index'])->name('login');
     Route::post('/login', [LoginController::class,'authenticate'])->name('authenticate');

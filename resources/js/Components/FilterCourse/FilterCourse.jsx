@@ -7,7 +7,7 @@ import FilterByPrices from "./FilterByPrices";
 import Rating from "./Rating";
 
 function FilterCourse({
-    route,
+    rute,
     subcategories = null,
     setSaveFilters,
     saveFilters,
@@ -45,9 +45,13 @@ function FilterCourse({
 
     const onSearchClick = (e) => {
         e.preventDefault();
-        if (kw) {
-            router.visit(route("courses.search", { kw: kw }));
-        }
+        setSaveFilters((prev) => {
+            return {
+                ...prev,
+                kw: kw,
+                page: null,
+            };
+        });
     };
 
     const [showToggleMobile, setShowToggleMobile] = useState(false);

@@ -25,13 +25,15 @@ class UpdateProfileInformationRequest extends FormRequest
     {
         return 
             [
-            'first_name' => ['required', 'string', 'max:255'],
-            'last_name' => ['required', 'string', 'max:255'],
+            'first_name' => [ 'string', 'max:255'],
+            'last_name' => [ 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email,' . $this->user()->id],
             'phone' => ['required', 'string', 'max:255'],
-            'bio' => ['required', 'string', 'max:255' , 'min:10'],
-            'skills' => ['required', 'string', 'max:255'],
-            'work_as' => ['required', 'string', 'max:255'],
+            'bio' => [ 'string', 'max:255' , 'min:10'],
+            'skills' => [ 'string', 'max:255'],
+            'work_as' => [ 'string', 'max:255'],
+            'username' => ['required', 'string', 'max:16', 'unique:users,username,' . $this->user()->id],
+
         
         ];
     }

@@ -33,8 +33,8 @@ class StudentController extends Controller
 
     // update profile information post request
     public function updateProfileInformation(UpdateProfileInformationRequest $request){
-        $request['skills'] = json_encode(explode(',', $request->skills));
-        $request['work_as'] = json_encode(explode(',', $request->work_as));
+        // $request['skills'] = json_encode(explode(',', $request->skills));
+        // $request['work_as'] = json_encode(explode(',', $request->work_as));
         $request->user()->update($request->all());
         return back()->with(['flash' => ['type' => 'success', 'message' => 'Profile information updated successfully']]);
     }

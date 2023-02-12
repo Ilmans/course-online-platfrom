@@ -53,6 +53,7 @@ class CoursesResource extends JsonResource
                 : null,
             'instructor' => [
                 'name' => $this->instructor->name,
+                'username' => $this->instructor->username,
                 'email' => $this->instructor->email,
                 'phone' => $this->instructor->phone,
                 'image' => $this->instructor->image,

@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminCategoryController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AdminCourseController;
 use App\Http\Controllers\Admin\TransactionController;
+use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -21,5 +22,10 @@ Route::middleware(['auth','admin'])->group(function(){
    Route::get('/transactions', [TransactionController::class,'index'] )->name('admin.transactions');
    Route::put('/transactions/{id}/set/{status}', [TransactionController::class,'setStatus'] )->name('admin.transaction.set');
    Route::delete('/transactions/{id}', [TransactionController::class,'destroy'] )->name('admin.transaction.destroy');
+
+   Route::get('/users', [UserController::class,'index'] )->name('admin.users');
+   Route::get('/user/{user:id}/edit', [UserController::class,'edit'] )->name('admin.user.edit');
+    Route::put('/user/{user:id}/update', [UserController::class,'update'] )->name('admin.user.update');
+   Route::get('/login_as/{user:id}', [UserController::class,'login_as'] )->name('admin.user.login_as');
 })
 ?>
