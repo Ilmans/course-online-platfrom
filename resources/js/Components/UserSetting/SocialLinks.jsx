@@ -5,7 +5,6 @@ import InputLabel from "../InputLabel";
 
 function SocialLinks({ social_links }) {
     const [social, setSocial] = useState(JSON.parse(social_links || "{}"));
-    console.log(social);
     const { data, setData, post, processing, errors } = useForm({
         facebook: social.facebook || "",
 

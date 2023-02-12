@@ -1,7 +1,12 @@
 import { Link } from "@inertiajs/react";
 import React from "react";
 
-function Pagination({ meta, preservedState = false, preserverScroll = false }) {
+function Pagination({
+    meta,
+    preservedState = false,
+    preserverScroll = false,
+    onSuccess = false,
+}) {
     return (
         <>
             <div className="col-lg-12 mt--60">
@@ -17,6 +22,11 @@ function Pagination({ meta, preservedState = false, preserverScroll = false }) {
                                 <Link
                                     preserveScroll={preserverScroll}
                                     preserveState={preservedState}
+                                    onSuccess={() => {
+                                        if (onSuccess) {
+                                            onSuccess();
+                                        }
+                                    }}
                                     href={link.url != null ? link.url : "#"}
                                 >
                                     <span

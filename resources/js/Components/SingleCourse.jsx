@@ -93,7 +93,13 @@ function SingleCourse({course,responsive,...props}) {
                       </div>
                       <div className="rbt-author-info">
                           By{" "}
-                          <Link className="a" href="profile.html">
+                          <Link
+                              className="a"
+                              href={route(
+                                  "user.show",
+                                  course.instructor.username
+                              )}
+                          >
                               {course.instructor.name}
                           </Link>{" "}
                           In{" "}

@@ -19,6 +19,7 @@ function InstructorArea({
         reviewable_id: null,
     });
 
+
     const [showPopupReview, setShowPopupReview] = useState(false);
     const setFormReview = () => {
         setReview({
@@ -69,9 +70,12 @@ function InstructorArea({
                         <div className="media-body">
                             <div className="author-info">
                                 <h5 className="title">
-                                    <a
+                                    <Link
                                         className="a hover-flip-item-wrapper"
-                                        href="author.html"
+                                        href={route(
+                                            "user.show",
+                                            instructor.username
+                                        )}
                                     >
                                         {/* to capital */}
                                         {(
@@ -82,7 +86,7 @@ function InstructorArea({
                                         ).replace(/\b\w/g, (l) =>
                                             l.toUpperCase()
                                         )}
-                                    </a>
+                                    </Link>
                                 </h5>
                                 <span className="b3 subtitle">
                                     {instructor.work_as}

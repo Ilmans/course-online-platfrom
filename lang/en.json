@@ -95,7 +95,8 @@
     "Pembayaran berhasil di konfirmasi, tidak bisa dihapus!" : "Payment successfully confirmed, cannot be deleted!",
     "Pembayaran berhasil di batalkan" : "Payment successfully canceled",
 
-
-
+    "Pekerjaan" : "Job",
+    "Pengguna ini bukan instruktur" : "This user is not an instructor",
+    "Jumlah Saldo" : "Balance Amount",
     "Kursus Berdasarkan Status": "Courses Based on Status"
 }

@@ -48,7 +48,7 @@ function Topic({ category, filters }) {
                         .scrollIntoView({ behavior: "smooth" });
                 }
                 setResults(data.props.filtered);
-                console.log('filtered',data.props.filtered)
+              
                 setSubCategories(data.props.subcategories);
                 setRating(data.props.rating);
                 setPopular(data.props.popularr.data);
@@ -223,7 +223,7 @@ function Topic({ category, filters }) {
                         <div className="row row--30 gy-5">
                             <div className="col-lg-3 order-1 order-lg-1">
                                 <FilterCourse
-                                    route={route(
+                                    rute={route(
                                         "courses.topic",
                                         category.slug
                                     )}
