@@ -137,6 +137,8 @@ function Search({ filters }) {
                                     <>
                                         {results.data.map((course, i) => (
                                             <SingleCourse
+                                                key={i}
+                                                only={["results"]}
                                                 responsive={"course-grid-3"}
                                                 course={course}
                                             />

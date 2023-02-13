@@ -10,7 +10,7 @@ class UserRepository
 {
      public function getUsers($request)
      {
-        $q = User::withCount(['courses','reviews','enrolledCourses']);
+        $q = User::withCount(['courses','reviews','enrolledCourses','courseReviews'])->with('courseReviews','reviews');
         $q->when($request->search, function ($query) use ($request) {
             return $query->where('first_name', 'like', '%' . $request->search . '%')
                 ->orWhere('email', 'like', '%' . $request->search . '%')

@@ -29,7 +29,9 @@ return new class extends Migration
             $table->enum('status',['draft','published','unpublished','pending'])->default('draft');
             $table->integer('price')->default(0);
             $table->integer('duration')->default(0);
+
             $table->timestamps();
+            
           
         });
     }

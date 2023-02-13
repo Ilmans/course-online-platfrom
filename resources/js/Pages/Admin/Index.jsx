@@ -5,7 +5,7 @@ import Admin from "../../Layouts/Admin";
 import { __ } from "../../Libs/Lang";
 import ChartDashboard from "./ChartDashboard";
 function Index({ summary, courses_count, grafiktransactions }) {
-    console.log(summary);
+  
     return (
         <>
             <div>

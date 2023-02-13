@@ -26,6 +26,7 @@ Route::middleware(['auth','admin'])->group(function(){
    Route::get('/users', [UserController::class,'index'] )->name('admin.users');
    Route::get('/user/{user:id}/edit', [UserController::class,'edit'] )->name('admin.user.edit');
     Route::put('/user/{user:id}/update', [UserController::class,'update'] )->name('admin.user.update');
+    Route::delete('/user/{user:id}/delete', [UserController::class,'destroy'] )->name('admin.user.destroy');
    Route::get('/login_as/{user:id}', [UserController::class,'login_as'] )->name('admin.user.login_as');
 })
 ?>

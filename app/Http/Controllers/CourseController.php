@@ -30,6 +30,7 @@ class CourseController extends Controller
         // insert to activies if user login and the user not yet learn this course and not the instructor
         if ($request->user() && !$can['learn'] && $request->user()->id != $course->instructor_id) {
             $data = $course->categories->pluck('name')->implode(' ') . ' ' . $course->name;
+        
             app()->make('App\Http\Repositories\ActivityRepository')->save($request, 'view', $data);
         }
       
@@ -58,7 +59,7 @@ class CourseController extends Controller
 
     public function search(Request $request,CourseCategoryRepository $courseCategoryRepository) : \Inertia\Response
     {
-        $results = CoursesResource::collection($this->courseRepository->filterCourses($request,Course::query())->published()->paginate(12)->withQueryString());
+        $results = CoursesResource::collection($this->courseRepository->filterCourses($request,Course::query())->published()->orderBy('created_at','desc')->paginate(12)->withQueryString());
         $filteredCourses = $this->courseRepository->filterCourses($request,Course::query());
         $filtredcollection = $this->courseRepository->getDataFilters($request);
         $data = $courseCategoryRepository->getTotalDataForFilter($filtredcollection,$filteredCourses);

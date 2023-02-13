@@ -25,7 +25,7 @@ class CourseFactory extends Factory
             'about' => $this->faker->sentence(3),
             'requirements' => json_encode(['requirement 1', 'requirement 2', 'requirement 3']),
             'language' => $this->faker->randomElement(['English', 'Arabic', 'Indonesia']),
-            'certificate' => $this->faker->boolean(),
+          //  'certificate' => $this->faker->boolean(),
             'level' => $this->faker->randomElement(['beginner', 'intermediate', 'expert']),
             'status' => 'published',
             'price' => $this->faker->numberBetween(0, 1000000),
