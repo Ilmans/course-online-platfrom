@@ -3,6 +3,8 @@ import React from "react";
 import RatingStar from "./RatingStar";
 
 function SingleCourse({ course, responsive, ...props }) {
+    const [whislisthed, setWhislisthed] = React.useState(course.is_wishlist);
+
     return (
         <div
             {...props}
@@ -35,37 +37,29 @@ function SingleCourse({ course, responsive, ...props }) {
                             </span>
                         </div>
                         <div className="rbt-bookmark-btn">
-                            <button
+                            <Link
+                                method="post"
                                 className="rbt-round-btn a"
                                 title="Bookmark"
-                                onClick={() => {
-                                    router.post(
-                                        route(
-                                            "course.add_or_remove_wishlist",
-                                            course.id
-                                        ),
-                                        {},
-                                        {
-                                            replace: true,
-                                            preserveScroll: true,
-                                            preserveState: true,
-
-                                            only: ["courses",'results'],
-                                        }
-                                    );
+                                only={props.only}
+                                replace={true}
+                                preserveScroll={true}
+                                preserveState={true}
+                                onSuccess={() => {
+                                    setWhislisthed(!whislisthed);
                                 }}
-                                //   href={route(
-                                //       "course.add_or_remove_wishlist",
-                                //       course.id
-                                //   )}
+                                href={route(
+                                    "course.add_or_remove_wishlist",
+                                    course.id
+                                )}
                             >
                                 {/* bookmark filled and no */}
-                                {course.is_wishlist ? (
+                                {whislisthed ? (
                                     <i className="fa fa-bookmark" />
                                 ) : (
                                     <i className="feather-bookmark " />
                                 )}
-                            </button>
+                            </Link>
                         </div>
                     </div>
                     <h4 className="rbt-card-title">

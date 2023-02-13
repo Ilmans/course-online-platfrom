@@ -11,6 +11,7 @@ class UserWishlistController extends Controller
     //
 
      public function addOrRemoveWishlist(Course $course ,Request $request){
+     
         $wishlist = $request->user()->wishlists()->where('course_id', $course->id)->first();
         if($wishlist){
             $wishlist->delete();

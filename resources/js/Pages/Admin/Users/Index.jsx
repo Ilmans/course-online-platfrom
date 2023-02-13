@@ -1,9 +1,11 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useEffect } from "react";
 import Admin from "../../../Layouts/Admin";
 import HeadSeo from "../../../Components/HeadSeo";
 import BreadCrumb from "../../../Components/Dashboard/BreadCrumb";
 import { __ } from "../../../Libs/Lang";
 import { Link, router } from "@inertiajs/react";
+import ButtonWithConfirm from "../../../Components/ButtonWithConfirm";
+import Toaster from "../../../Components/Libs/Toaster";
 import { debounce } from "lodash";
 function Index({ users, filters }) {
     const search = debounce(
@@ -15,9 +17,19 @@ function Index({ users, filters }) {
         }, 500),
         500
     );
+
+    useEffect(() => {
+        setTimeout(() => {
+            router.reload({
+                only: ["users"],
+            });
+        }, 0);
+    }, [filters.sort]);
+
     return (
         <>
             <HeadSeo title="Users" />
+            <Toaster />
             <BreadCrumb page={"Users"} subpage={"List"} />
             <div className="card">
                 <div className="card-body">
@@ -60,57 +72,101 @@ function Index({ users, filters }) {
                                 </tr>
                             </thead>
                             <tbody>
-                                {users.data.map((user) => (
-                                    <tr key={user.id}>
-                                        <td>1</td>
-                                        <td>
-                                            <div className="d-flex align-items-center gap-3 cursor-pointer">
-                                                <img
-                                                    src={user.image}
-                                                    className="rounded-circle"
-                                                    width={44}
-                                                    height={44}
-                                                    alt=""
-                                                />
-                                                <div className>
-                                                    <p className="mb-0">
-                                                        {user.name}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>{user.email}</td>
-                                        <td>{user.phone}</td>
+                                {users == undefined ? (
+                                    <>
+                                        <div className="row mt-4 p-4 d-flex justify-content-center">
+                                            <i className="fa fa-spinner fa-spin fa-3x fa-fw" />
+                                        </div>
+                                    </>
+                                ) : (
+                                    <>
+                                        {users.data.map((user) => (
+                                            <tr key={user.id}>
+                                                <td>1</td>
+                                                <td>
+                                                    <div className="d-flex align-items-center gap-3 cursor-pointer">
+                                                        <img
+                                                            src={user.image}
+                                                            className="rounded-circle"
+                                                            width={44}
+                                                            height={44}
+                                                            alt=""
+                                                        />
+                                                        <div className>
+                                                            <p className="mb-0">
+                                                                {user.name}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>{user.email}</td>
+                                                <td>{user.phone}</td>
 
-                                        <td>
-                                            <span
-                                                className={`badge bg-${
-                                                    user.role === "instructor"
-                                                        ? "success"
-                                                        : "primary"
-                                                }`}
-                                            >
-                                                {user.role}
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <div className="table-actions d-flex align-items-center gap-3 fs-6">
-                                                <Link
-                                                    href={route(
-                                                        "admin.user.edit",
-                                                        user.id
-                                                    )}
-                                                    className="text-warning"
-                                                    data-bs-toggle="tooltip"
-                                                    data-bs-placement="bottom"
-                                                    title="Edit"
-                                                >
-                                                    <i className="bi bi-pencil-fill" />
-                                                </Link>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                ))}
+                                                <td>
+                                                    <span
+                                                        className={`badge bg-${
+                                                            user.role ===
+                                                            "instructor"
+                                                                ? "success"
+                                                                : "primary"
+                                                        }`}
+                                                    >
+                                                        {user.role}
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <div className="table-actions d-flex align-items-center gap-3 fs-6">
+                                                        <Link
+                                                            href={route(
+                                                                "admin.user.edit",
+                                                                user.id
+                                                            )}
+                                                            className="text-warning"
+                                                            data-bs-toggle="tooltip"
+                                                            data-bs-placement="bottom"
+                                                            title="Edit"
+                                                        >
+                                                            <i className="bi bi-pencil-fill" />
+                                                        </Link>
+                                                        <ButtonWithConfirm
+                                                            text={
+                                                                "Anda yakin ingin menghapus user ini? semua data terkait user ini akan terhapus"
+                                                            }
+                                                            title={`Hapus ${user.name}`}
+                                                            onConfirm={() => {
+                                                                router.delete(
+                                                                    route(
+                                                                        "admin.user.destroy",
+                                                                        user.id
+                                                                    ),
+
+                                                                    {
+                                                                        preserveState: true,
+                                                                        preserveScroll: true,
+                                                                        only: [
+                                                                            "users",
+                                                                            "flash",
+                                                                        ],
+                                                                        replace: true,
+                                                                    }
+                                                                );
+                                                            }}
+                                                        >
+                                                            <butotn
+                                                                className="text-danger"
+                                                                data-bs-toggle="tooltip"
+                                                                data-bs-placement="bottom"
+                                                                title="delete"
+                                                            >
+                                                                <i className="bi bi-trash-fill" />
+                                                            </butotn>
+                                                        </ButtonWithConfirm>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </>
+                                )}
                             </tbody>
                         </table>
                     </div>

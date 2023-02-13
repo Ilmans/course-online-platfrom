@@ -8,7 +8,7 @@ use App\Http\Requests\UpdateProfileInformationRequest;
 use App\Http\Resources\UsersResource;
 use App\Models\User;
 use Illuminate\Http\Request;
-
+use Inertia\Inertia;
 
 class UserController extends Controller
 {
@@ -21,7 +21,7 @@ class UserController extends Controller
     }
     public function index(Request $request)
     {
-        $users = $this->userRepository->getUsers($request);
+        $users = Inertia::lazy(fn () => $this->userRepository->getUsers($request) ) ;
         $filters = $request->all();
         return inertia('Admin/Users/Index',compact('users','filters'));
     }
@@ -47,5 +47,12 @@ class UserController extends Controller
         }
         auth()->login($user);
         return redirect()->route('instructor.dashboard');
+    }
+
+    public function destroy(User $user)
+    {
+        $user->forceDelete();
+        
+        return back()->with(['flash' => ['type' => 'success', 'message' => __("Pengguna berhasil dihapus")]]);
     }
 }

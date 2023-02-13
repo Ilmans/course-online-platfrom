@@ -58,7 +58,9 @@ class CourseRepository
             $words = strtolower($request->kw);
             $q->whereRaw("MATCH (name, details, about) AGAINST (? IN BOOLEAN MODE)", $words)->orWhereHas('categories', function ($query) use ($words) {
                 $query->whereRaw("MATCH (name) AGAINST (? IN BOOLEAN MODE)", $words);
-            });
+            })->orWhere('name', 'like', '%' . $words . '%')
+                ->orWhere('details', 'like', '%' . $words . '%')
+                ->orWhere('about', 'like', '%' . $words . '%');
         });
         // filter by level if exist
         $query->when($request->rating, function ($q) use ($request) {

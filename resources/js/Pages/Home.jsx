@@ -154,6 +154,7 @@ function Home({ courses, most_searched_courses, recomendedCourses }) {
                                                 {courses.data.map(
                                                     (course, index) => (
                                                         <SingleCourse
+                                                            only={['courses','flash']}
                                                             className={"m-4"}
                                                             course={course}
                                                             key={index}
@@ -262,6 +263,8 @@ function Home({ courses, most_searched_courses, recomendedCourses }) {
                                                         {most_searched_courses.courses.data.map(
                                                             (course, index) => (
                                                                 <SingleCourse
+                                                                    only={['datac','flash']}
+                                                                    key={index}
                                                                     className={
                                                                         "m-4"
                                                                     }
@@ -370,13 +373,15 @@ function Home({ courses, most_searched_courses, recomendedCourses }) {
                                                         {recomendedCourses.data.map(
                                                             (course, index) => (
                                                                 <SingleCourse
+                                                                    key={index}
+                                                                    only={['datac','flash']}
                                                                     className={
                                                                         "m-4"
                                                                     }
                                                                     course={
                                                                         course
                                                                     }
-                                                                    key={index}
+                                                              
                                                                 />
                                                             )
                                                         )}

@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('videos', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('course_id')->references('id')->on('courses');
+            $table->foreignId('course_id')->references('id')->on('courses')->onDelete('cascade');
             $table->string('title')->nullable();
             $table->string('slug')->nullable();
             $table->text('description')->nullable();
