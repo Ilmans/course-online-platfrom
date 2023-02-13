@@ -8,6 +8,7 @@ use App\Http\Repositories\UserRepository;
 use App\Http\Resources\CoursesResource;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class ShowProfileController extends Controller
 {
@@ -21,7 +22,7 @@ class ShowProfileController extends Controller
     {
       
         $singleuser = $userRepository->singleUser($user);
-        $usercourses = CoursesResource::collection($courseRepository->relationsForList($user->courses())->paginate(9));
+        $usercourses = Inertia::lazy(fn() => CoursesResource::collection($courseRepository->relationsForList($user->courses())->paginate(9)) ) ;
         return inertia('ShowUser',compact('singleuser','usercourses'));
     }
 }

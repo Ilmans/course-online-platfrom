@@ -5,9 +5,27 @@ import RatingStar from "../Components/RatingStar";
 import { __ } from "../Libs/Lang";
 import SingleCourse from "../Components/SingleCourse";
 import Pagination from "../Components/Pagination";
+import CourseLoad from "../Components/CourseLoad";
+import { router } from "@inertiajs/react";
 function ShowUser({ singleuser, usercourses }) {
     const { data: user } = singleuser;
-    const { data: courses } = usercourses;
+
+    // detect is scroll to #coursesuser
+
+    React.useEffect(() => {
+        const coursesuser = document.getElementById("listusercourse");
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries[0].isIntersecting) {
+                    router.reload({
+                        only: ["usercourses"],
+                    });
+                }
+            },
+            { threshold: [0.5] }
+        );
+        observer.observe(coursesuser);
+    }, []);
 
     return (
         <>
@@ -205,26 +223,48 @@ function ShowUser({ singleuser, usercourses }) {
                                 </div>
                             </div>
                         </div>
-                        <div className="row g-5 mt--5">
-                            {/* Start Single Card  */}
-                            {courses.map((course, index) => (
-                                <SingleCourse course={course} key={index} />
-                            ))}
-                        </div>
+                        {usercourses == undefined ? (
+                            <>
+                                <div
+                                    className="row g-5 mt--5"
+                                    id="listusercourse"
+                                >
+                                    <CourseLoad count={4} />
+                                </div>
+                            </>
+                        ) : (
+                            <>
+                                <div className="row g-5 mt--5">
+                                    {/* Start Single Card  */}
+                                    {usercourses.data.map((course, index) => (
+                                        <SingleCourse
+                                            course={course}
+                                            key={index}
+                                        />
+                                    ))}
+                                </div>
+                            </>
+                        )}
                     </div>
                     {/* End Card Area */}
                     <div className="row">
                         <div className="col-lg-12 mt--60">
-                            <Pagination
-                                preservedState={true}
-                                preserverScroll={true}
-                                meta={usercourses.meta}
-                                onSuccess={() => {
-                                    let coursesuser =
-                                        document.getElementById("coursesuser");
-                                    coursesuser.scrollIntoView({ behavior: "smooth" });
-                                }}
-                            />
+                            {usercourses !== undefined && (
+                                <Pagination
+                                    preservedState={true}
+                                    preserverScroll={true}
+                                    meta={usercourses.meta}
+                                    onSuccess={() => {
+                                        let coursesuser =
+                                            document.getElementById(
+                                                "coursesuser"
+                                            );
+                                        coursesuser.scrollIntoView({
+                                            behavior: "smooth",
+                                        });
+                                    }}
+                                />
+                            )}
                         </div>
                     </div>
                 </div>

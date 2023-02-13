@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Inertia\Inertia;
 
 class TopicController extends Controller
 {
@@ -33,9 +34,12 @@ class TopicController extends Controller
         $prices = $data['prices'];
         $levels = $data['levels'];
     
-        $popularr = Cache::remember('popularCourse-topic', 60 * 60 , function () use ($category) {
-            return $this->courseRepository->popularCourses(6,Course::query()->whereHas('categories', function ($q) use ($category) { $q->where('category_id', $category->id); }));
-        });
+       $popularr = Inertia::lazy(function()use($category){
+
+           return Cache::remember('popularCourse-topic', 60 * 60 , function () use ($category) {
+               return $this->courseRepository->popularCourses(6,Course::query()->whereHas('categories', function ($q) use ($category) { $q->where('category_id', $category->id); }));
+           });
+       });
       
 
         $filters = $request->all();

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { __ } from "../../Libs/lang";
 import FilterSection from "../FilterSection";
 
@@ -18,6 +18,12 @@ function FilterByPrices({ prices, setSaveFilters, loading,saveFilters }) {
             prices: newprices,
         }));
     };
+
+    useEffect(() => {
+        if (saveFilters.prices == null) {
+            setSelectedPrices(null);
+        }
+    }, [saveFilters.prices]);
     return (
         <>
             <FilterSection title={__("Harga")}>

@@ -108,7 +108,18 @@ function FilterCourse({
                     <div className="my-4 filter-option">
                         <Link
                             onClick={() => {
-                                router.visit(route);
+                                setSaveFilters((prev) => {
+                                    return {
+                                        ...prev,
+                                        kw: null,
+                                        page: null,
+                                        subcategorie: null,
+                                        levels: null,
+                                        prices: null,
+                                        rating: null,
+                                    };
+                                });
+                                setCheckedSubCategories([]);
                             }}
                             style={{
                                 textDecoration: "none",
