@@ -6,6 +6,7 @@ function Pagination({
     preservedState = false,
     preserverScroll = false,
     onSuccess = false,
+  
 }) {
     return (
         <>

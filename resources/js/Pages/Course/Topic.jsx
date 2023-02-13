@@ -9,37 +9,21 @@ import useLoading from "../../Hooks/UseLoading";
 import CourseLoad from "../../Components/CourseLoad";
 import { router } from "@inertiajs/react";
 import Pagination from "../../Components/Pagination";
-function Topic({
-    category,
-    filters,
-    subcategories,
-    results,
-    rating,
-    prices,
-    popularr,
-    levels,
-}) {
+import NoData from "../../Components/NoData";
+function Topic({ category, filters, subcategories, popularr, datac }) {
     const [saveFilters, setSaveFilters] = useState(filters);
-
-    const isloading = useLoading(false);
+    const [courses, setCourses] = useState([]);
+    const [page, setPage] = useState(1);
     const [loading, setLoading] = useState(false);
 
-    const filter = (data) => {
-        setLoading(true);
+    const filter = (data, only) => {
         router.reload({
-            only: [
-                "results",
-                "subcategories",
-                "rating",
-                "rating",
-                "categories",
-                "prices",
-                "levels",
-                "popularr",
-            ],
-            replace: true,
+            only: only,
             data: data,
-            onSuccess: () => {
+            onSuccess: ({ props }) => {
+                if (props.datac != undefined) {
+                    setCourses(props.datac.results.data);
+                }
                 setLoading(false);
             },
         });
@@ -47,14 +31,33 @@ function Topic({
 
     useEffect(() => {
         setTimeout(() => {
-            filter();
+            filter({}, ["popularr", "subcategories", "filters", "datac"]);
         }, 0);
     }, []);
 
     // if savefilters change
     useEffect(() => {
-        filter(saveFilters);
+        setPage(1);
+        setLoading(true);
+        filter(saveFilters, ["datac"]);
     }, [saveFilters]);
+
+    // // handle scroll if to filter area
+    // useEffect(() => {
+    //     const filterAreaElement =
+    //         window.document.getElementById("filtercourse");
+    //     const handleScroll = () => {
+    //         if (window.scrollY >= filterAreaElement.offsetTop) {
+    //             filter({}, ["datac"]);
+    //         }
+    //     };
+    //     window.addEventListener("scroll", handleScroll);
+
+    //     return () => {
+    //         window.removeEventListener("scroll", handleScroll);
+    //     }
+    // }, []);
+
     return (
         <>
             <HeadSeo title={"All Courses"} />
@@ -96,7 +99,10 @@ function Topic({
                     </div>
                 </div>
 
-                <div className="rbt-section-overlayping-top rbt-section-gapBottom">
+                <div
+                    id="filtercourse"
+                    className="rbt-section-overlayping-top rbt-section-gapBottom"
+                >
                     <div className="container">
                         <h5 className="title">
                             Popular Kursus di {category.name}
@@ -175,10 +181,7 @@ function Topic({
                         <div className="row mt-4"></div>
                     </div>
                 </div>
-                <div
-                    className="rbt-section-overlayping-top rbt-section-gapBottom mt-4"
-                    id="filtercourse"
-                >
+                <div className="rbt-section-overlayping-top rbt-section-gapBottom mt-4">
                     <div className="container">
                         <h5 className="title">
                             Semua Kursus di {category.name}
@@ -210,20 +213,25 @@ function Topic({
                         </div>
                         <div className="row row--30 gy-5" id="filtercourses">
                             <div className="col-lg-3 order-1 order-lg-1">
-                                <FilterCourse
-                                    rute={route("courses.topic", category.slug)}
-                                    setSaveFilters={setSaveFilters}
-                                    saveFilters={saveFilters}
-                                    subcategories={subcategories}
-                                    rating={rating}
-                                    loading={loading}
-                                    prices={prices}
-                                    levels={levels}
-                                />
+                                {datac !== undefined && (
+                                    <FilterCourse
+                                        rute={route(
+                                            "courses.topic",
+                                            category.slug
+                                        )}
+                                        setSaveFilters={setSaveFilters}
+                                        saveFilters={saveFilters}
+                                        subcategories={subcategories}
+                                        rating={datac.rating}
+                                        loading={loading}
+                                        prices={datac.prices}
+                                        levels={datac.levels}
+                                    />
+                                )}
                             </div>
                             <div className="col-lg-9 order-1 order-lg-2">
                                 <div className="rbt-course-grid-column">
-                                    {loading ? (
+                                    {loading || datac == undefined ? (
                                         <>
                                             <CourseLoad
                                                 count={3}
@@ -232,7 +240,7 @@ function Topic({
                                         </>
                                     ) : (
                                         <>
-                                            {results.data.map((course, i) => (
+                                            {courses.map((course, i) => (
                                                 <SingleCourse
                                                     responsive={"course-grid-3"}
                                                     course={course}
@@ -242,30 +250,83 @@ function Topic({
                                     )}
                                 </div>
                                 <div className="row">
-                                    {!loading && results.meta.total > 0 ? (
-                                        <Pagination
-                                            preservedState={true}
-                                            preserverScroll={true}
-                                            meta={results.meta}
-                                            links={results.links}
-                                            onSuccess={() => {
-                                                let filtercourses =
-                                                    document.getElementById(
-                                                        "filtercourses"
-                                                    );
-                                                filtercourses.scrollIntoView({
-                                                    behavior: "smooth",
-                                                    block: "start",
-                                                    inline: "nearest",
-                                                });
-                                            }}
-                                        />
-                                    ) : (
-                                        <div className="col-12 mt-4">
-                                            <div className="alert alert-warning">
-                                                Tidak ada data
-                                            </div>
-                                        </div>
+                                    {datac !== undefined && (
+                                        <>
+                                            {/* load more button if still exiss page */}
+                                            {page <
+                                            datac.results.meta.last_page ? (
+                                                <div className="col-12 d-flex justify-content-center mt-4">
+                                                    <button
+                                                        className="btn btn-primary btn-block"
+                                                        onClick={() => {
+                                                            const oldcourses = [
+                                                                ...courses,
+                                                            ];
+                                                            const nextpage =
+                                                                datac.results
+                                                                    .meta
+                                                                    .current_page +
+                                                                1;
+                                                            router.reload({
+                                                                only: ["datac"],
+                                                                data: {
+                                                                    page: nextpage,
+                                                                },
+                                                                preserveScroll: true,
+                                                                preserveState: true,
+                                                                onSuccess: ({
+                                                                    props,
+                                                                }) => {
+                                                                    setPage(
+                                                                        nextpage
+                                                                    );
+                                                                    let newcourses =
+                                                                        [
+                                                                            ...oldcourses,
+                                                                            ...props
+                                                                                .datac
+                                                                                .results
+                                                                                .data,
+                                                                        ];
+                                                                    setCourses(
+                                                                        newcourses
+                                                                    );
+                                                                },
+                                                            });
+                                                        }}
+                                                    >
+                                                        {__("Load More")}
+                                                    </button>
+                                                </div>
+                                            ) : (
+                                                ""
+                                            )}
+                                        </>
+                                        // <>
+                                        //     {datac.results.meta.total > 0 ? (
+                                        //         <Pagination
+                                        //             meta={datac.results.meta}
+                                        //             links={datac.results.links}
+                                        //             useHref={false}
+                                        //             onSuccess={() => {
+                                        //                 let filtercourses =
+                                        //                     document.getElementById(
+                                        //                         "filtercourses"
+                                        //                     );
+                                        //                 filtercourses.scrollIntoView(
+                                        //                     {
+                                        //                         behavior:
+                                        //                             "smooth",
+                                        //                     }
+                                        //                 );
+                                        //             }}
+                                        //         />
+                                        //     ) : (
+                                        //         <div className="col-12 mt-4">
+                                        //             <NoData />
+                                        //         </div>
+                                        //     )}
+                                        // </>
                                     )}
                                 </div>
                             </div>
