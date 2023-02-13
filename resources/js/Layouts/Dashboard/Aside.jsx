@@ -122,6 +122,21 @@ function Aside({
                         </div>
                     </Link>
                 </li>
+                <li
+                    className={
+                        route().current("admin.settings") ? "mm-active" : ""
+                    }
+                >
+                    <Link href={route("admin.settings")}>
+                        <div className="parent-icon">
+                            {/* users icon */}
+                            <i className="bi bi-gear-fill" />
+                        </div>
+                        <div className="menu-title">
+                            {__("Pengaturan Web")}
+                        </div>
+                    </Link>
+                </li>
             </ul>
             {/*end navigation*/}
         </aside>
