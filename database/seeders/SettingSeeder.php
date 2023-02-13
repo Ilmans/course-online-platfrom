@@ -23,6 +23,18 @@ class SettingSeeder extends Seeder
                 'group' => 'general',
             ],
             [
+                'key' => 'site_logo',
+                'value' => 'MC.png',
+                'type' => 'string',
+                'group' => 'general',
+            ],
+            [
+                'key' => 'site_favicon',
+                'value' => 'favicon.png',
+                'type' => 'string',
+                'group' => 'general',
+            ],
+            [
                 'key' => 'site_description',
                 'value' => 'MP Course adalah platform pembelajaran online yang menyediakan berbagai macam kursus dan mengijinkan pengguna untuk membuat kursus sendiri.',
                 'type' => 'string',
