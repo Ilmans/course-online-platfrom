@@ -20,6 +20,7 @@ use App\Http\Controllers\User\ShowProfileController;
 use App\Http\Controllers\User\StudentController;
 use App\Http\Controllers\User\UserReviewController;
 use App\Http\Controllers\User\UserSettingController;
+use App\Http\Controllers\User\UserWishlistController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -58,7 +59,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/_/order_histories',[StudentController::class,'orderHistories'])->name('student.order.histories');
     Route::get('/_/my_reviews',[StudentController::class,'reviews'])->name('student.reviews');
     Route::get('/_/my_wishlists',[StudentController::class,'wishlists'])->name('student.wishlists');
-    Route::post('/wishlist/{course}/add_or_remove', [UserCourseController::class,'addOrRemoveWishlist'] )->name('course.add_or_remove_wishlist');
+    Route::post('/wishlist/{course}/add_or_remove', [UserWishlistController::class,'addOrRemoveWishlist'] )->name('course.add_or_remove_wishlist');
 
     route::get('/invoice/{order_history:id}', [DownloadablePageController::class,'invoice'] )->name('invoice');
     route::get('/certificate/{enrollment:id}', [DownloadablePageController::class,'certificate'] )->name('certificate');

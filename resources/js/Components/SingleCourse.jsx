@@ -46,6 +46,7 @@ function SingleCourse({ course, responsive, ...props }) {
                                         ),
                                         {},
                                         {
+                                            replace: true,
                                             preserveScroll: true,
                                             preserveState: true,
 

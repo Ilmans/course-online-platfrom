@@ -27,6 +27,11 @@ class CourseController extends Controller
         $can = [
             'learn' =>  $request->user() ? $request->user()->can('learn', $course) : false,
         ];
+        // insert to activies if user login and the user not yet learn this course and not the instructor
+        if ($request->user() && !$can['learn'] && $request->user()->id != $course->instructor_id) {
+            $data = $course->categories->pluck('name')->implode(' ') . ' ' . $course->name;
+            app()->make('App\Http\Repositories\ActivityRepository')->save($request, 'view', $data);
+        }
       
         $similiarCourses = fn () => $this->courseRepository->similiarCourses($course);
         $content = Cache::rememberForever('content'.$course->id, function ()use($course){
@@ -53,10 +58,11 @@ class CourseController extends Controller
 
     public function search(Request $request,CourseCategoryRepository $courseCategoryRepository) : \Inertia\Response
     {
+        $results = CoursesResource::collection($this->courseRepository->filterCourses($request,Course::query())->published()->paginate(12)->withQueryString());
         $filteredCourses = $this->courseRepository->filterCourses($request,Course::query());
-        $results = $this->courseRepository->getDataFilters($request);
-        $data = $courseCategoryRepository->courseFilterData($results,$filteredCourses);
-        $rating = $data['rating'];
+        $filtredcollection = $this->courseRepository->getDataFilters($request);
+        $data = $courseCategoryRepository->getTotalDataForFilter($filtredcollection,$filteredCourses);
+        $rating = $data['ratings'];
         $prices = $data['prices'];
         $levels = $data['levels'];
         $filters = $request->all();

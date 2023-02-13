@@ -36,18 +36,12 @@ class CourseRepository
     }
     public function similiarCourses($course)
     {
-        $arrayTitle = explode(' ', $course->name);
-      return Cache::rememberForever('similiarCourses'.$course->id,function() use ($arrayTitle,$course){
+       
+      return Cache::rememberForever('similiarCourses'.$course->id,function() use ($course){
        return CoursesResource::collection(self::relationsForList(Course::published())
             ->where('id', '!=', $course->id)
-            ->where(function ($q) use ($arrayTitle) {
-                foreach ($arrayTitle as $title) {
-                    $q
-                        ->where('name', 'like', '%' . $title . '%')
-                        ->orWhere('details', 'like', '%' . $title . '%');
-                }
-            })
-            ->whereHas('categories', function ($q) use ($course) {
+            ->whereRaw("MATCH (name, details, about) AGAINST (? IN BOOLEAN MODE)", $course->name)
+            ->orWhereHas('categories', function ($q) use ($course) {
                 $q->whereIn('category_id', $course->categories->pluck('id'));
             })
             ->take(4)
@@ -61,12 +55,10 @@ class CourseRepository
         $query = $course != null ? self::relationsForList($course) : self::relationsForList(Course::query());
         // filter by keryword if exist
         $query->when($request->kw, function ($q) use ($request) {
-            $words = explode(' ', $request->kw);
-            foreach ($words as $word) {
-                $q->where('name', 'like', '%' . $word . '%')
-                    ->orWhere('details', 'like', '%' . $word . '%');
-                    
-            }
+            $words = strtolower($request->kw);
+            $q->whereRaw("MATCH (name, details, about) AGAINST (? IN BOOLEAN MODE)", $words)->orWhereHas('categories', function ($query) use ($words) {
+                $query->whereRaw("MATCH (name) AGAINST (? IN BOOLEAN MODE)", $words);
+            });
         });
         // filter by level if exist
         $query->when($request->rating, function ($q) use ($request) {
@@ -134,12 +126,11 @@ class CourseRepository
     }
     public function getDataFilters($request , $course = null)
     {
-       return CoursesResource::collection(
+       return 
             $this->filterCourses($request, $course)->published()
             ->orderBy('courses.id', 'desc')
-                ->paginate(12)
-                ->withQueryString()
-        );
+                ->get();
+        
 
        
     }

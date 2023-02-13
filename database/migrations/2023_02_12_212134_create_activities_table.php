@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('activities', function (Blueprint $table) {
             $table->id();
-            $table->enum('type', ['search','view','completecourse','enroll']);
+            $table->enum('type', ['search','view','completecourse','enroll','checkout','whistlist']);
             $table->string('name');
             $table->integer('user_id');
             $table->text('data');

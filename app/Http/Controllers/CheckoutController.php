@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-
+use App\Http\Repositories\ActivityRepository;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\OrderHistory;
@@ -26,6 +26,9 @@ class CheckoutController extends Controller
         $summary = $this->checkoutService->getSummaryPrice($course);
         $orderId = 'MP-' . time();
         $snapToken = $summary['is_free'] ? null : app()->make(MidtransService::class)->getSnapToken($orderId,$summary['totalPrice']) ;
+
+        $data = $course->categories()->pluck('name')->implode(' ') . ' ' . $course->name;
+        app(ActivityRepository::class)->save($request,'checkout',$data); 
         return inertia('User/Checkout/Checkout',compact('course','summary','snapToken','orderId'));
     }
 
