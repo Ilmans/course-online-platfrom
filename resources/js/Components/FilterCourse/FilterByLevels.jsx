@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import FilterSection from "../FilterSection";
 
 function FilterByLevels({ levels, setSaveFilters, loading, saveFilters }) {
@@ -20,6 +20,12 @@ function FilterByLevels({ levels, setSaveFilters, loading, saveFilters }) {
             levels: newlevels,
         }));
     };
+
+    useEffect(() => {
+        if (saveFilters.levels == null) {
+            setSelectedLevels(null);
+        }
+    }, [saveFilters.levels]);
     return (
         <FilterSection title="Levels">
             <ul className="rbt-sidebar-list-wrapper lavels-list-check">

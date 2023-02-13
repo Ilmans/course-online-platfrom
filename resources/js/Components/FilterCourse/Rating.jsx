@@ -4,7 +4,10 @@ import FilterSection from "../FilterSection";
 import RatingStar from "../RatingStar";
 
 function Rating({ rating, loading, setSaveFilters,saveFilters }) {
-    const [selectedRating, setSelectedRating] = useState(saveFilters.rating || null);
+  
+    const [selectedRating, setSelectedRating] = useState(
+        saveFilters.rating || null
+    );
 
     const handleSelectRating = (e) => {
         let newSelectedRating = selectedRating;
@@ -17,6 +20,13 @@ function Rating({ rating, loading, setSaveFilters,saveFilters }) {
             };
         });
     };
+
+    // detect reset by saveFilters
+    useEffect(() => {
+        if (saveFilters.rating == null) {
+            setSelectedRating(null);
+        }
+    }, [saveFilters.rating]);
 
     return (
         <FilterSection title="Rating">

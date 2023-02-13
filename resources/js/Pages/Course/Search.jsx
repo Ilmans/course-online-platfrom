@@ -56,8 +56,8 @@ function Search({ filters }) {
 
     // if savefilters change
     useEffect(() => {
+        
         filter(saveFilters);
-
         window.scrollTo(0, 0);
     }, [saveFilters]);
 

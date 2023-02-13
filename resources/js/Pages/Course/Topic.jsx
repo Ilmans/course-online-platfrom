@@ -21,15 +21,6 @@ function Topic({
 }) {
     const [saveFilters, setSaveFilters] = useState(filters);
 
-    // const [subcategories, setSubCategories] = useState([]);
-    // const [results, setResults] = useState([]);
-    // const [rating, setRating] = useState([]);
-    // const [prices, setPrices] = useState([]);
-    // const [levels, setLevels] = useState([]);
-    // const [popular, setPopular] = useState([]);
-
-    // end variable for set the props (partial reloads)
-    // loading
     const isloading = useLoading(false);
     const [loading, setLoading] = useState(false);
 
@@ -48,8 +39,6 @@ function Topic({
             ],
             replace: true,
             data: data,
-            preserveScroll: true,
-            preserveState: true,
             onSuccess: () => {
                 setLoading(false);
             },
@@ -57,7 +46,9 @@ function Topic({
     };
 
     useEffect(() => {
-        filter();
+        setTimeout(() => {
+            filter();
+        }, 0);
     }, []);
 
     // if savefilters change
@@ -112,7 +103,7 @@ function Topic({
                         </h5>
                         {/* Start Card Area */}
                         <div className="row">
-                            {loading ? (
+                            {popularr == undefined ? (
                                 <CourseLoad count={4} />
                             ) : (
                                 <div className="col-lg-12">

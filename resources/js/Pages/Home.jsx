@@ -20,6 +20,8 @@ function Home({ courses }) {
         setTimeout(() => {
             router.reload({
                 only: ["courses"],
+                preserveScroll: true,
+                preserveState: true,
             });
         }, 0);
     }, []);
@@ -51,7 +53,7 @@ function Home({ courses }) {
                                         </span>
                                         <h4 className="title text-xl">
                                             {__(
-                                                "Tingkatkan kemampuan anda dengan mengikuti kursus yang banyak di pelajari oleh orang lain "
+                                                "Kursus Populer Berdasarkan Rating dan Peminat "
                                             )}
                                             <span className="color-primary"></span>
                                         </h4>
@@ -60,7 +62,7 @@ function Home({ courses }) {
                             </div>
                         </div>
                         <div className="col-lg-6 col-md-6 col-12">
-                            {/* <div className="load-more-btn text-start text-md-end">
+                            <div className="load-more-btn text-start text-md-end">
                                 <a
                                     className="rbt-btn rbt-switch-btn bg-primary-opacity"
                                     href="course.html"
@@ -69,12 +71,17 @@ function Home({ courses }) {
                                         Lihat Semua Kursus
                                     </span>
                                 </a>
-                            </div> */}
+                            </div>
                         </div>
                     </div>
                     {/* Start Card Area */}
 
-                    <div className="row">
+                    <div
+                        className="row"
+                        style={{
+                            marginTop: "-100px",
+                        }}
+                    >
                         {courses == undefined ? (
                             <CourseLoad count={4} />
                         ) : (
@@ -143,28 +150,10 @@ function Home({ courses }) {
                     </div>
 
                     {/* Start Single Course  */}
-                    <div className="row mb--55 g-5 mt-4 align-items-end">
-                        <div className="col-lg-6 col-md-6 col-12">
-                            <div className="section-title text-start">
-                                {courses == undefined ? (
-                                    <>
-                                        <h4 className="title text-xl">
-                                            <Skeleton count={2} />
-                                        </h4>
-                                    </>
-                                ) : (
-                                    <>
-                                        <h4 className="title text-xl">
-                                            {__(
-                                                "Tingkatkan kemampuan anda dengan mengikuti kursus yang banyak di pelajari oleh orang lain "
-                                            )}
-                                            <span className="color-primary"></span>
-                                        </h4>
-                                    </>
-                                )}
-                            </div>
-                        </div>
+                    <div className="row mb--55 g-5 align-items-end mt-4">
+                     
                     </div>
+                  
                 </div>
             </div>
 
