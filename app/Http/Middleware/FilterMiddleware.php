@@ -29,14 +29,7 @@ class FilterMiddleware
         // }
 
         if($request->kw && $request->user() && $request->user()->role == 'admin'){
-            Activity::updateOrCreate([
-                'user_id' => $request->user()->id,
-                'type' => 'search',
-                'data' => $request->kw
-            ],[
-                'count' => Activity::where('user_id',$request->user()->id)->where('type','search')->where('data',$request->kw)->exists() ? Activity::where('user_id',$request->user()->id)->where('type','search')->where('data',$request->kw)->first()->count + 1 : 1
-            ]);
-
+            app('App\Http\Repositories\ActivityRepository')->save($request,'search',$request->kw);
         }
 
 

@@ -5,21 +5,20 @@ import Slider from "react-slick";
 import SingleCourse from "../../Components/SingleCourse";
 import FilterCourse from "../../Components/FilterCourse/FilterCourse";
 import { __ } from "../../Libs/Lang";
-import useLoading from "../../Hooks/UseLoading";
 import CourseLoad from "../../Components/CourseLoad";
 import { router } from "@inertiajs/react";
-import Pagination from "../../Components/Pagination";
-import NoData from "../../Components/NoData";
-function Topic({ category, filters, subcategories, popularr, datac }) {
+
+function Topic({ category, filters, popularr, datac }) {
     const [saveFilters, setSaveFilters] = useState(filters);
     const [courses, setCourses] = useState([]);
     const [page, setPage] = useState(1);
     const [loading, setLoading] = useState(false);
 
-    const filter = (data, only) => {
+    const filter = (data, only, replace = false) => {
         router.reload({
             only: only,
             data: data,
+            replace: replace,
             onSuccess: ({ props }) => {
                 if (props.datac != undefined) {
                     setCourses(props.datac.results.data);
@@ -35,11 +34,12 @@ function Topic({ category, filters, subcategories, popularr, datac }) {
         }, 0);
     }, []);
 
+    console.log(datac)
     // if savefilters change
     useEffect(() => {
         setPage(1);
         setLoading(true);
-        filter(saveFilters, ["datac"]);
+        filter(saveFilters, ["datac"], true);
     }, [saveFilters]);
 
     // // handle scroll if to filter area
@@ -221,7 +221,7 @@ function Topic({ category, filters, subcategories, popularr, datac }) {
                                         )}
                                         setSaveFilters={setSaveFilters}
                                         saveFilters={saveFilters}
-                                        subcategories={subcategories}
+                                        subcategories={datac.subcategories}
                                         rating={datac.rating}
                                         loading={loading}
                                         prices={datac.prices}

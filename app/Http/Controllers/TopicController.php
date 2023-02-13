@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Repositories\CourseCategoryRepository;
 use App\Http\Repositories\CourseRepository;
+use App\Http\Resources\CoursesResource;
 use App\Models\Category;
 use App\Models\Course;
 use Illuminate\Http\Request;
@@ -27,15 +28,18 @@ class TopicController extends Controller
             $course = Course::query()->whereHas('categories', function ($q) use ( $category) {  $q->where('category_id', $category->id);
             });
     
-            $filteredCourses = $this->courseRepository->filterCourses( $request,$course); // builder
-            $results = $this->courseRepository->getDataFilters($request, $course); // collection
-            $data = $courseCategoryRepository->courseFilterData($results,$filteredCourses);
-            $rating = $data['rating'];
+            $results  = CoursesResource::collection($this->courseRepository->filterCourses($request,$course)->published ()->paginate(12)->withQueryString());
+            $filteredCoursesBuilder = $this->courseRepository->filterCourses( $request,$course); // builder
+            $filterCollection = $this->courseRepository->getDataFilters($request, $course); // collection
+            $data = $courseCategoryRepository->getTotalDataForFilter($filterCollection,$filteredCoursesBuilder);
+            $rating = $data['ratings'];
             $prices = $data['prices'];
             $levels = $data['levels'];
 
+            $subcategories =  $courseCategoryRepository->getSubCategoriesByCourses($request,$category->id); 
             return compact('results','rating',
                 'prices',
+                'subcategories',
                 'levels');
         });
 
@@ -48,7 +52,6 @@ class TopicController extends Controller
       
 
         $filters = $request->all();
-        $subcategories = Inertia::lazy(fn() => $courseCategoryRepository->getSubCategoriesByCourses($request,$category->id)); 
       
 
         return inertia(
@@ -58,7 +61,7 @@ class TopicController extends Controller
              'filters', 
                 'datac',
             // 'results',
-             'subcategories',
+         //  'subcategories',
            //  'rating',
               //  'prices',
                // 'levels'

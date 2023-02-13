@@ -5,7 +5,7 @@ import { __ } from "../../Libs/lang";
 import SingleCourse from "../../Components/SingleCourse";
 import useLoading from "../../Hooks/UseLoading";
 import { router } from "@inertiajs/react";
-import Skeleton from "react-loading-skeleton";
+import NoData from "../../Components/NoData";
 import Pagination from "../../Components/Pagination";
 import CourseLoad from "../../Components/CourseLoad";
 
@@ -251,9 +251,10 @@ function Search({ filters }) {
                                     />
                                 ) : (
                                     <div className="col-12 mt-4">
-                                        <div className="alert alert-warning">
-                                            Tidak ada data
-                                        </div>
+                                        <NoData
+                                            message="Tidak ada hasil yang ditemukan"
+                                            button={false}
+                                        />
                                     </div>
                                 )}
                             </div>

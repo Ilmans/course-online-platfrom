@@ -14,17 +14,37 @@ import AbsoluteLoad from "../Components/AbsoluteLoad";
 import { Link, router } from "@inertiajs/react";
 import CourseLoad from "../Components/CourseLoad";
 
-function Home({ courses }) {
+function Home({ courses, most_searched_courses, recomendedCourses }) {
+    const mostSearchRef = React.useRef();
 
+    const reload = (only) => {
+        router.reload({
+            only: only,
+            preserveScroll: true,
+            preserveState: true,
+        });
+    };
     useEffect(() => {
         setTimeout(() => {
-            router.reload({
-                only: ["courses"],
-                preserveScroll: true,
-                preserveState: true,
-            });
+            reload(["courses"]);
         }, 0);
     }, []);
+
+    useEffect(() => {
+        if (courses !== undefined && most_searched_courses === undefined) {
+            setTimeout(() => {
+                reload(["most_searched_courses"]);
+            }, 1000);
+        }
+        if (
+            most_searched_courses !== undefined &&
+            recomendedCourses === undefined
+        ) {
+            setTimeout(() => {
+                reload(["recomendedCourses"]);
+            }, 1000);
+        }
+    }, [courses, most_searched_courses]);
     return (
         <>
             {/* Start Banner Area */}
@@ -61,7 +81,7 @@ function Home({ courses }) {
                                 )}
                             </div>
                         </div>
-                        <div className="col-lg-6 col-md-6 col-12">
+                        {/* <div className="col-lg-6 col-md-6 col-12">
                             <div className="load-more-btn text-start text-md-end">
                                 <a
                                     className="rbt-btn rbt-switch-btn bg-primary-opacity"
@@ -72,9 +92,8 @@ function Home({ courses }) {
                                     </span>
                                 </a>
                             </div>
-                        </div>
+                        </div> */}
                     </div>
-                    {/* Start Card Area */}
 
                     <div
                         className="row"
@@ -149,12 +168,229 @@ function Home({ courses }) {
                         )}
                     </div>
 
-                    {/* Start Single Course  */}
-                    <div className="row mb--55 g-5 align-items-end mt-4">
-                     
-                    </div>
-                  
+                    {/*  */}
+                    {most_searched_courses !== null && (
+                        <>
+                            <div
+                                //
+                                className="row mb--55 g-5 align-items-end "
+                                style={{
+                                    marginTop: "100px",
+                                }}
+                            >
+                                <div className="col-lg-6 col-md-6 col-12">
+                                    <div className="section-title text-start">
+                                        <h4 className="title text-xl">
+                                            {most_searched_courses ===
+                                            undefined ? (
+                                                <Skeleton count={2} />
+                                            ) : (
+                                                <>
+                                                    {__(
+                                                        "Karna anda mencari : "
+                                                    )}
+                                                    <span className="color-primary">
+                                                        {most_searched_courses.usersearch_for_display.substring(
+                                                            0,
+                                                            20
+                                                        )}
+                                                    </span>
+                                                </>
+                                            )}
+                                            <span className="color-primary"></span>
+                                        </h4>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div
+                                className="row"
+                                style={{
+                                    marginTop: "-100px",
+                                }}
+                            >
+                                {most_searched_courses == undefined ? (
+                                    <CourseLoad count={4} />
+                                ) : (
+                                    <div className="col-lg-12">
+                                        <div
+                                            className="tab-content mt--60"
+                                            id="rbt-myTabContent"
+                                        >
+                                            <div
+                                                className="tab-pane fade show active"
+                                                id="all"
+                                                role="tabpanel"
+                                                aria-labelledby="all"
+                                            >
+                                                <>
+                                                    <Slider
+                                                        dots={true}
+                                                        className="rbt-course-slider rbt-course-slider-1"
+                                                        infinite={false}
+                                                        accessibility={true}
+                                                        centerPadding={0}
+                                                        cssEase="linear"
+                                                        arrows={true}
+                                                        slidesToShow={4}
+                                                        responsive={[
+                                                            {
+                                                                breakpoint: 1024,
+                                                                settings: {
+                                                                    slidesToShow: 4,
+                                                                    slidesToScroll: 3,
+                                                                    infinite: true,
+                                                                    dots: true,
+                                                                },
+                                                            },
+                                                            {
+                                                                breakpoint: 700,
+                                                                settings: {
+                                                                    slidesToShow: 1,
+                                                                    slidesToScroll: 1,
+                                                                },
+                                                            },
+                                                            {
+                                                                breakpoint: 480,
+                                                                settings: {
+                                                                    slidesToShow: 2,
+                                                                    slidesToScroll: 1,
+                                                                },
+                                                            },
+                                                        ]}
+                                                    >
+                                                        {most_searched_courses.courses.data.map(
+                                                            (course, index) => (
+                                                                <SingleCourse
+                                                                    className={
+                                                                        "m-4"
+                                                                    }
+                                                                    course={
+                                                                        course
+                                                                    }
+                                                                    key={index}
+                                                                />
+                                                            )
+                                                        )}
+                                                    </Slider>
+                                                </>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </>
+                    )}
+                    {/* recomended courses */}
+                    {recomendedCourses !== null && (
+                        <>
+                            <div
+                                //
+                                className="row mb--55 g-5 align-items-end "
+                                style={{
+                                    marginTop: "100px",
+                                }}
+                            >
+                                <div className="col-lg-6 col-md-6 col-12">
+                                    <div className="section-title text-start">
+                                        <h4 className="title text-xl">
+                                            {recomendedCourses ===
+                                            undefined ? (
+                                                <Skeleton count={2} />
+                                            ) : (
+                                                <>
+                                                    {__(
+                                                        "Rekomendasi kursus untuk anda : "
+                                                    )}
+                                                  
+                                                </>
+                                            )}
+                                            <span className="color-primary"></span>
+                                        </h4>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div
+                                className="row"
+                                style={{
+                                    marginTop: "-100px",
+                                }}
+                            >
+                                {recomendedCourses == undefined ? (
+                                    <CourseLoad count={4} />
+                                ) : (
+                                    <div className="col-lg-12">
+                                        <div
+                                            className="tab-content mt--60"
+                                            id="rbt-myTabContent"
+                                        >
+                                            <div
+                                                className="tab-pane fade show active"
+                                                id="all"
+                                                role="tabpanel"
+                                                aria-labelledby="all"
+                                            >
+                                                <>
+                                                    <Slider
+                                                        dots={true}
+                                                        className="rbt-course-slider rbt-course-slider-1"
+                                                        infinite={false}
+                                                        accessibility={true}
+                                                        centerPadding={0}
+                                                        cssEase="linear"
+                                                        arrows={true}
+                                                        slidesToShow={4}
+                                                        responsive={[
+                                                            {
+                                                                breakpoint: 1024,
+                                                                settings: {
+                                                                    slidesToShow: 4,
+                                                                    slidesToScroll: 3,
+                                                                    infinite: true,
+                                                                    dots: true,
+                                                                },
+                                                            },
+                                                            {
+                                                                breakpoint: 700,
+                                                                settings: {
+                                                                    slidesToShow: 1,
+                                                                    slidesToScroll: 1,
+                                                                },
+                                                            },
+                                                            {
+                                                                breakpoint: 480,
+                                                                settings: {
+                                                                    slidesToShow: 2,
+                                                                    slidesToScroll: 1,
+                                                                },
+                                                            },
+                                                        ]}
+                                                    >
+                                                        {recomendedCourses.data.map(
+                                                            (course, index) => (
+                                                                <SingleCourse
+                                                                    className={
+                                                                        "m-4"
+                                                                    }
+                                                                    course={
+                                                                        course
+                                                                    }
+                                                                    key={index}
+                                                                />
+                                                            )
+                                                        )}
+                                                    </Slider>
+                                                </>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </>
+                    )}
                 </div>
+                {/*  */}
             </div>
 
             {/* Start Single Course  */}

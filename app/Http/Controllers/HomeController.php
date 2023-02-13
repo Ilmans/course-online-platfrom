@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Repositories\CourseRepository;
-use App\Models\Activity;
+use App\Http\Repositories\LogicCoursesRepository;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\OrderHistory;
@@ -13,20 +13,33 @@ use Inertia\Inertia;
 
 class HomeController extends Controller
 {
-    public function index(Request $request, CourseRepository $courseRepository)
+    protected $courseRepository;
+    protected $logicCoursesRepository;
+
+    public function __construct(CourseRepository $courseRepository,LogicCoursesRepository $logicCoursesRepository)
+    {
+        $this->courseRepository = $courseRepository;
+        $this->logicCoursesRepository = $logicCoursesRepository;
+    }
+    public function index(Request $request)
     {
        $courses = Inertia::lazy(function () { return  Cache::remember('popularCourses', 60 * 60 , function () {
-            return app(\App\Http\Repositories\CourseRepository::class)->popularCourses();
+            return $this->courseRepository->popularCourses();
         }); });
 
-        $this->getCourses('all',$request->user()->id ?? null,$courseRepository);
+        $most_searched_courses = $request->user() ? Inertia::lazy(fn () =>  $this->logicCoursesRepository->coursesByUserSearch($request)) : null;
+        $recomendedCourses =  $request->user() ? Inertia::lazy(fn () =>  $this->logicCoursesRepository->recomendedCourses($request)) : null;
         return Inertia::render('Home', [
-            'courses' =>  $courses
+            'courses' =>  $courses,
+            'most_searched_courses' => $most_searched_courses,
+            'recomendedCourses' => $recomendedCourses,
+
         ]);
     }
 
 
 
+   
     public function getCourses($type ,$user_id = null,CourseRepository $courseRepository ,$get ='best_seller_courses'){
         // best seller
         $best_seller_courses = Course::whereHas('enrollments', function ($query) {
@@ -38,23 +51,7 @@ class HomeController extends Controller
             $query->where('status', 'completed');
         })->withCount('enrollments')->orderBy('enrollments_count', 'desc')->take(10)->get();
 
-        // by user search
-        $datasearc = Activity::whereType('search')->orderBy('count', 'desc')->distinct('data')->take(10)->get();
-        $most_search_courses_ids = [];
-        foreach ($datasearc as $key => $value) {
-            $course = Course::where('name', 'like', '%' . $value->data . '%')->
-            orWhere('details', 'like', '%' . $value->data . '%')->
-            orWhere('requirements', 'like', '%' . $value->data . '%')->
-            orWhere('about', 'like', '%' . $value->data . '%')->
-            orWhere('will_learn', 'like', '%' . $value->data . '%')->
-            orWhereHas('categories', function ($query) use ($value) {
-                $query->where('name', 'like', '%' . $value->data . '%');
-            })->get();
-            foreach ($course as $key => $value) {
-                array_push($most_search_courses_ids, $value->id);
-            }
-        }
-        $most_search_courses = Course::whereIn('id', $most_search_courses_ids)->take(10)->get();
+        
 
         // because user bought
         $user_enrollments = OrderHistory::where('user_id', $user_id)->where('status', 'completed')->take(2)->orderBy('created_at', 'desc')->get();
