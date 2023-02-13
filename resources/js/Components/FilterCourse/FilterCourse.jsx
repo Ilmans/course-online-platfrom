@@ -8,7 +8,7 @@ import Rating from "./Rating";
 
 function FilterCourse({
     rute,
-    subcategories = null,
+    subcategories = undefined,
     setSaveFilters,
     saveFilters,
     rating,
@@ -16,9 +16,11 @@ function FilterCourse({
     prices,
     levels,
 }) {
+
+
     const [kw, setKw] = useState("");
     const [showAll, setShowAll] = useState(false);
-    const [subcategorie, setSubcategorie] = useState(subcategories);
+    const [subcategorie, setSubcategorie] = useState(subcategories == undefined ? [] : subcategories);
 
     const [checkedSubCategories, setCheckedSubCategories] = useState(
         saveFilters.subcategorie ? saveFilters.subcategorie.split(",") : []
@@ -172,7 +174,7 @@ function FilterCourse({
                         </ul>
                     </FilterSection> */}
                     {/* end filter by category */}
-                    {subcategories != null && (
+                    {subcategories != undefined && (
                         <div
                             className={`rbt-single-widget rbt-widget-categories ${
                                 subcategorie.length > 5 && !showAll

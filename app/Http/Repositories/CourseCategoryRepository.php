@@ -49,7 +49,7 @@ class CourseCategoryRepository
         }
         $data['rating'] = $rating;
         //    price
-        $total = $filteredCollection->total();
+        $total = $filterredBuilder->count();
         $data['prices'] = fn() => [
             'All' => $total,
             'Free' => $filteredCollection->where('price', 0)->count(),

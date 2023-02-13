@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Activity;
 use App\Models\Category;
 use Closure;
 use Illuminate\Http\Request;
@@ -26,6 +27,18 @@ class FilterMiddleware
         // return redirect()->route('courses.search',['category'=>$category_id,'subcategorie'=> $request->subcategorie,'kw'=>$request->kw]);
         
         // }
+
+        if($request->kw && $request->user() && $request->user()->role == 'admin'){
+            Activity::updateOrCreate([
+                'user_id' => $request->user()->id,
+                'type' => 'search',
+                'data' => $request->kw
+            ],[
+                'count' => Activity::where('user_id',$request->user()->id)->where('type','search')->where('data',$request->kw)->exists() ? Activity::where('user_id',$request->user()->id)->where('type','search')->where('data',$request->kw)->first()->count + 1 : 1
+            ]);
+
+        }
+
 
         // filter parameters url not null or empty string
 

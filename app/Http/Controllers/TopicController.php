@@ -21,21 +21,26 @@ class TopicController extends Controller
     public function index(Category $category,CourseCategoryRepository $courseCategoryRepository, Request $request)
     {
         abort_if($category->parent_id != null, 404);
-        $course = Course::query()->whereHas('categories', function ($q) use ( $category) {  $q->where('category_id', $category->id);
-        });
-      
-        $filteredCourses = $this->courseRepository->filterCourses( $request,$course); // builder
-        $results = $this->courseRepository->getDataFilters($request, $course); // collection
-      
-     
 
-        $data = $courseCategoryRepository->courseFilterData($results,$filteredCourses);
-        $rating = $data['rating'];
-        $prices = $data['prices'];
-        $levels = $data['levels'];
+        $datac = Inertia::lazy(function()use($category,$request,$courseCategoryRepository){
+           
+            $course = Course::query()->whereHas('categories', function ($q) use ( $category) {  $q->where('category_id', $category->id);
+            });
+    
+            $filteredCourses = $this->courseRepository->filterCourses( $request,$course); // builder
+            $results = $this->courseRepository->getDataFilters($request, $course); // collection
+            $data = $courseCategoryRepository->courseFilterData($results,$filteredCourses);
+            $rating = $data['rating'];
+            $prices = $data['prices'];
+            $levels = $data['levels'];
+
+            return compact('results','rating',
+                'prices',
+                'levels');
+        });
+
     
        $popularr = Inertia::lazy(function()use($category){
-
            return Cache::remember('popularCourse-topic', 60 * 60 , function () use ($category) {
                return $this->courseRepository->popularCourses(6,Course::query()->whereHas('categories', function ($q) use ($category) { $q->where('category_id', $category->id); }));
            });
@@ -43,14 +48,20 @@ class TopicController extends Controller
       
 
         $filters = $request->all();
-        $subcategories = fn() => $courseCategoryRepository->getSubCategoriesByCourses($request,$category->id); 
+        $subcategories = Inertia::lazy(fn() => $courseCategoryRepository->getSubCategoriesByCourses($request,$category->id)); 
       
 
         return inertia(
             'Course/Topic',
-            compact('category','popularr', 'filters', 'results','subcategories','rating',
-                'prices',
-                'levels'
+            compact('category',
+            'popularr',
+             'filters', 
+                'datac',
+            // 'results',
+             'subcategories',
+           //  'rating',
+              //  'prices',
+               // 'levels'
             )
         );
     }

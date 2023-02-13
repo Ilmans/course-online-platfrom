@@ -61,10 +61,12 @@ class CourseRepository
         $query = $course != null ? self::relationsForList($course) : self::relationsForList(Course::query());
         // filter by keryword if exist
         $query->when($request->kw, function ($q) use ($request) {
-            if ($q->where('name', 'like', '%' . $request->kw . '%')) {
-                $q->where('name', 'like', '%' . $request->kw . '%');
+            $words = explode(' ', $request->kw);
+            foreach ($words as $word) {
+                $q->where('name', 'like', '%' . $word . '%')
+                    ->orWhere('details', 'like', '%' . $word . '%');
+                    
             }
-            $q->where('details', 'like', '%' . $request->kw . '%');
         });
         // filter by level if exist
         $query->when($request->rating, function ($q) use ($request) {
