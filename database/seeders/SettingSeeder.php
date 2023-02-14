@@ -83,6 +83,31 @@ class SettingSeeder extends Seeder
                 'type' => 'string',
                 'group' => 'social',
             ],
+            [
+                'key' => 'fee_checkout',
+                'value' => 8000,
+                'type' => 'integer',
+                'group' => 'transactions'
+            ],
+            // midtrans key and setting
+            [
+                'key' => 'midtrans_server_key',
+                'value' => 'SB-Mid-server-0ZQ2Z2Q2Z2Q2Z2Q2Z2Q2Z2Q2',
+                'type' => 'string',
+                'group' => 'midtrans',
+            ],
+            [
+                'key' => 'midtrans_client_key',
+                'value' => 'SB-Mid-client-0ZQ2Z2Q2Z2Q2Z2Q2Z2Q2Z2Q2',
+                'type' => 'string',
+                'group' => 'midtrans',
+            ],
+            [
+                'key' => 'midtrans_is_production',
+                'value' => false,
+                'type' => 'boolean',
+                'group' => 'midtrans',
+            ]
            
           
                

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\PaymentMethod;
+use App\Models\Setting;
 use Illuminate\Http\Request;
 
 class PaymentSettingsController extends Controller
@@ -11,7 +12,8 @@ class PaymentSettingsController extends Controller
     public function index(Request $request){
 
         $payment_methods = PaymentMethod::latest()->paginate(10);
-        return inertia('Admin/Payments', compact('payment_methods'));
+        $feeCheckout = Setting::where('key','fee_checkout')->exists() ? Setting::where('key','fee_checkout')->first()->value : 0;
+        return inertia('Admin/Payments', compact('payment_methods','feeCheckout'));
     }
 
     public function store(Request $request){

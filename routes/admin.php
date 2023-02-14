@@ -48,5 +48,6 @@ Route::middleware(['auth','admin'])->group(function(){
    //settings
     Route::get('/settings', [SettingController::class,'index'] )->name('admin.settings');
     Route::post('/settings',[SettingController::class,'update'])->name('admin.settings.update');
+    Route::put('/settings/update/fee_trx',[SettingController::class,'updateFeeCheckout'])->name('admin.settings.fee');
 })
 ?>

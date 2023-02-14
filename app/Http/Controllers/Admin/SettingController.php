@@ -11,7 +11,7 @@ class SettingController extends Controller
 {
     public function index (Request $request)
     {
-        $settings = Setting::whereIn('group',['contact','general','social'])->get()->mapWithKeys(fn ($item) => [$item->key => $item->value])->toArray();
+        $settings = Setting::whereIn('group',['contact','general','social','midtrans','transactions'])->get()->mapWithKeys(fn ($item) => [$item->key => $item->value])->toArray();
         return inertia('Admin/Settings',compact('settings'));
     }
 
@@ -47,5 +47,16 @@ class SettingController extends Controller
             ]]);
 
          
+    }
+
+
+    public function updateFeeCheckout(Request $request){
+        $fee = $request->fee_checkout ?? 0;
+        Setting::where('key','fee_checkout')->update(['value' => $fee]);
+
+        return redirect()->back()->with(['flash' => [
+            'type' => 'success',
+            'message' => __("Fee di perbarui.")
+        ]]);
     }
 }

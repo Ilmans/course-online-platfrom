@@ -5,6 +5,7 @@ namespace App\Services\Impl;
 
 use App\Models\Enrollment;
 use App\Models\OrderHistory;
+use App\Models\Setting;
 use App\Services\CheckoutService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
@@ -13,7 +14,7 @@ class CheckoutServiceImpl implements CheckoutService {
 
       public function getSummaryPrice($course) : array
       {
-          $fee = 8000;
+          $fee =Setting::where('key','fee_checkout')->exists() ?Setting::where('key','fee_checkout')->first()->value : 0;
           $price = $course->price;
           $discount = $course->discount;
           $discountPrice = 0;
