@@ -47,11 +47,8 @@ class HandleInertiaRequests extends Middleware
 
         $popularCourses = fn () => Cache::rememberForever('popularCoursesGlobal',fn () => app(CourseRepository::class)->popularCourses(4));
         $config = fn () => Cache::rememberForever('config', function () {
-            $settings = Setting::whereIn('group',['contact','general','social'])->get()->mapWithKeys(fn ($item) => [$item->key => $item->value])->toArray();
-            return array_merge($settings, [
-                'MIDTRANS_CLIENT_KEY' => env('MIDTRANS_CLIENT_KEY'),
-            ]);
-        
+           return Setting::whereIn('group',['contact','general','social','midtrans'])->get()->mapWithKeys(fn ($item) => [$item->key => $item->value])->toArray();
+            
         });
         
         return array_merge(parent::share($request), [

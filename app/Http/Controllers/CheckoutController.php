@@ -11,6 +11,7 @@ use App\Services\CheckoutService;
 use App\Services\MidtransService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Inertia\Inertia;
 
 class CheckoutController extends Controller
 {
@@ -24,13 +25,19 @@ class CheckoutController extends Controller
     public function index(Course $course,Request $request) 
     {
         $summary = $this->checkoutService->getSummaryPrice($course);
-        $orderId = 'MP-' . time();
-        try {
-            $snapToken = $summary['is_free'] ? null : app()->make(MidtransService::class)->getSnapToken($orderId,$summary['totalPrice']) ;
-        } catch (\Throwable $th) {
-           $snapToken = null;
-        }
+        $orderId = 'MP-' . rand(100000,999999);
 
+        $snapToken = Inertia::lazy(function () use ($orderId,$summary) {
+ try {
+            $midtrans = new MidtransService();
+          $snaptoken =  $summary['is_free'] ? null : $midtrans->getSnapToken($orderId,$summary['totalPrice']);
+          return $snaptoken;
+             } catch (\Throwable $th) {  
+               
+           return null;
+        }
+        });
+       
         $data = $course->categories()->pluck('name')->implode(' ') . ' ' . $course->name;
         app(ActivityRepository::class)->save($request,'checkout',$data); 
         return inertia('User/Checkout/Checkout',compact('course','summary','snapToken','orderId'));
@@ -39,10 +46,12 @@ class CheckoutController extends Controller
     public function doPayment(Request $request) 
     {
         
-      
+        $course = Course::findOrfail($request->course_id);
         $data = $request->all();
+        $data['seller_id'] = $course->user_id;
         $data['user_id'] = auth()->user()->id;
         $data['status'] =  $data['price'] == 0 ? 'success' : $data['status'];
+
         $data['payment_details'] = $data['payment_details'] != null ? json_encode($data['payment_details']) : null;
         $order_history = OrderHistory::create($data);
         if($data['status'] == 'success') {
@@ -60,8 +69,10 @@ class CheckoutController extends Controller
 
 
     public function success($orderiD,Request $request){
+      
        try {
-            $order_history = OrderHistory::find($orderiD)->firstOrFail();
+      
+            $order_history = OrderHistory::findOrFail($orderiD);
             abort_if($order_history->user_id != $request->user()->id, 404);
             if($order_history->status == 'success')
                 return redirect()->route('student.courses')->with(['flash' => ['type' => 'success' , 'message' => __("Pembayaran berhasil di konfirmasi, Selamat Belajar!")]]

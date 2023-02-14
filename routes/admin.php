@@ -3,6 +3,8 @@
 use App\Http\Controllers\Admin\AdminCategoryController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AdminCourseController;
+use App\Http\Controllers\Admin\AjaxController;
+use App\Http\Controllers\Admin\ManageEnrollmentsController;
 use App\Http\Controllers\Admin\PaymentSettingsController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\SettingController;
@@ -13,6 +15,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth','admin'])->group(function(){
     Route::get('/', [AdminController::class,'index'] )->name('admin.dashboard');
+    // ajax
+    Route::get('/ajax/users', [AjaxController::class,'getUsers'] )->name('admin.ajax.users');
+    Route::get('/ajax/courses', [AjaxController::class,'getCourses'] )->name('admin.ajax.courses');
 
    Route::get('/categories', [AdminCategoryController::class,'index'] )->name('admin.courses.categories');
    Route::post('/categories', [AdminCategoryController::class,'store'] )->name('admin.courses.categories.store');
@@ -21,6 +26,11 @@ Route::middleware(['auth','admin'])->group(function(){
    Route::get('/courses', [AdminCourseController::class,'index'] )->name('admin.courses');
    Route::get('/course/review/{course:slug}', [AdminCourseController::class,'review'] )->name('admin.course.review');
    Route::put('/course/{course:id}/set/{status}', [AdminCourseController::class,'set'] )->name('admin.course.set');
+
+   Route::get('/enrollments', [ManageEnrollmentsController::class,'index'] )->name('admin.enrollments');
+   Route::put('/enrollments/{enrollment:id}/toggle_completed', [ManageEnrollmentsController::class,'toggleCompleted'] )->name('admin.enrollments.toggle_completed');
+   Route::post('/enrollments',[ManageEnrollmentsController::class,'store'])->name("admin.enrollments.store");
+   Route::delete('/enrollments/{enrollment:id}/delete', [ManageEnrollmentsController::class,'destroy'] )->name('admin.enrollment.destroy');
 
    Route::get('/transactions', [TransactionController::class,'index'] )->name('admin.transactions');
    Route::put('/transactions/{id}/set/{status}', [TransactionController::class,'setStatus'] )->name('admin.transaction.set');
