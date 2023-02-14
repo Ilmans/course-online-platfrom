@@ -2,15 +2,21 @@
 
 
 namespace  App\Services;
+
+use App\Models\Setting;
+use Illuminate\Support\Facades\Cache;
 use Midtrans;
 use Midtrans\Snap;
 use Midtrans\Config;
    class MidtransService  {
        public  function  __construct() {
-          Config::$serverKey = env('MIDTRANS_SERVER_KEY');
-          Config::$isProduction =  env('MIDTRANS_IS_PRODUCTION');
+            $midtransSetting = Cache::rememberForever('midtranskey',function(){
+                return Setting::where('group',  'midtrans' )->get()->mapWithKeys(fn($item) => [$item->key => $item->value])->toArray();
+            }) ;
+          Config::$serverKey = $midtransSetting['midtrans_server_key'];
+          Config::$isProduction = $midtransSetting['midtrans_is_production'] == 'on' ? true : false;
           Config::$isSanitized =  env('MIDTRANS_IS_SANITIZED');
-          Config::$is3ds =  env('MIDTRANS_IS_3DS');
+          Config::$is3ds = env('MIDTRANS_IS_3DS');
        }
        public  function  getSnapToken($orderId, $amount) {
            $params =  array (

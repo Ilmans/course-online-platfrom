@@ -47,6 +47,8 @@ Route::middleware(['auth','admin'])->group(function(){
 
    //settings
     Route::get('/settings', [SettingController::class,'index'] )->name('admin.settings');
+    Route::get('/settings/third_party' ,[SettingController::class,'thirdParty'] )->name('admin.settings.third_party');
+    Route::put('/settings/update' ,[SettingController::class,'updateSettings'] )->name('admin.settings.put');
     Route::post('/settings',[SettingController::class,'update'])->name('admin.settings.update');
     Route::put('/settings/update/fee_trx',[SettingController::class,'updateFeeCheckout'])->name('admin.settings.fee');
 })
