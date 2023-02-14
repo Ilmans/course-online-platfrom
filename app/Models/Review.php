@@ -30,9 +30,12 @@ class Review extends Model
         return $this->morphTo();
     }
 
-    public function course()
+  
+
+    public function getCreatedAtAttribute($value)
     {
-        return $this->belongsTo(Course::class);
+        // return d m y
+        return \Carbon\Carbon::parse($value)->format('d M Y');
     }
 
 
@@ -61,6 +64,50 @@ class Review extends Model
 
         static::deleted(function ($review) {
          //   $review->reviewable->updateRating();
+        });
+    }
+
+
+
+
+
+
+    public function scopeFilter($reviews,$request){
+               $reviews->when($request->type == 'course', function ($query) use ($request) {
+            $query->where('reviewable_type', 'App\Models\Course');
+            $query->when($request->destination, function ($query) use ($request) {
+               return $query->WhereHasMorph('reviewable', 'App\Models\Course', function ($query) use ($request) {
+                   return $query->where('name', 'like', '%' . $request->destination . '%')
+                    ->orWhere('id', $request->destination);
+                });
+            });
+        });
+
+        $reviews->when($request->type == 'instructor', function ($query) use ($request) {
+            $query->where('reviewable_type', 'App\Models\User');
+            $query->when($request->destination, function ($query) use ($request) {
+               return $query->WhereHasMorph('reviewable', 'App\Models\User', function ($query) use ($request) {
+                   return $query->where('username', 'like', '%' . $request->destination . '%')
+                   ->orWhere('first_name', 'like', '%' . $request->destination . '%')
+                     ->orWhere('last_name', 'like', '%' . $request->destination . '%')
+                     ->orWhere('email', 'like', '%' . $request->destination . '%')
+                     ->orWhere('phone', $request->destination)
+                    ->orWhere('id', $request->destination);
+                });
+            });
+        });
+
+        $reviews->when($request->rating , function ($query) use ($request) {
+            $query->where('rating', $request->rating);
+        });
+
+        $reviews->when($request->rating , function ($query) use ($request) {
+            $query->where('rating', $request->rating);
+        });
+
+        $reviews->when($request->search, function ($query) use ($request) {
+             $query->orWhere('review', 'like', '%' . $request->search . '%');
+           
         });
     }
 
