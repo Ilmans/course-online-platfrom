@@ -45,7 +45,14 @@ function Checkout({ course, summary, snapToken, orderId }) {
     };
 
     const midtrans = (d) => {
-        if (d.snap !== null) {
+        if (d.snap === null) {
+            setTimeout(() => {
+                setProcessing(false);
+                toast.error(
+                    "Terjadi kesalahan,silahkan pilih metode pembayaran lainnya"
+                );
+            }, 1000);
+        } else {
             snap.pay(d.snapToken, {
                 onSuccess: function (result) {
                     setData({
@@ -76,6 +83,7 @@ function Checkout({ course, summary, snapToken, orderId }) {
                 },
             });
         }
+
     };
 
     return (

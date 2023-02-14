@@ -25,7 +25,11 @@ class CheckoutController extends Controller
     {
         $summary = $this->checkoutService->getSummaryPrice($course);
         $orderId = 'MP-' . time();
-        $snapToken = $summary['is_free'] ? null : app()->make(MidtransService::class)->getSnapToken($orderId,$summary['totalPrice']) ;
+        try {
+            $snapToken = $summary['is_free'] ? null : app()->make(MidtransService::class)->getSnapToken($orderId,$summary['totalPrice']) ;
+        } catch (\Throwable $th) {
+           $snapToken = null;
+        }
 
         $data = $course->categories()->pluck('name')->implode(' ') . ' ' . $course->name;
         app(ActivityRepository::class)->save($request,'checkout',$data); 

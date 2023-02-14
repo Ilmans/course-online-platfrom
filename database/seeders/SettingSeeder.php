@@ -107,7 +107,66 @@ class SettingSeeder extends Seeder
                 'value' => false,
                 'type' => 'boolean',
                 'group' => 'midtrans',
-            ]
+            ],
+            // amazon s3
+            [
+                'key' => 'aws_access_key_id',
+                'value' => 'AKIAIOSFODNN7EXAMPLE',
+                'type' => 'string',
+                'group' => 'aws',
+            ],
+            [
+                'key' => 'aws_secret_access_key',
+                'value' => 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY',
+                'type' => 'string',
+                'group' => 'aws',
+
+            ],
+                [
+                    'key' => 'aws_default_region',
+                    'value' => 'us-east-1',
+                    'type' => 'string',
+                    'group' => 'aws',
+                ],
+                [
+                    'key' => 'aws_bucket',
+                    'value' => 'mp-course',
+                    'type' => 'string',
+                    'group' => 'aws',
+                ],
+                //  email smtp
+                [
+                    'key' => 'mail_driver',
+                    'value' => 'smtp',
+                    'type' => 'string',
+                    'group' => 'smpt',
+                ],
+                [
+                    'key' => 'mail_host',
+                    'value' => 'smtp.mailtrap.io',
+                    'type' => 'string',
+                    'group' => 'smpt',
+                ],
+                [
+                    'key' => 'mail_port',
+                    'value' => 2525,
+                    'type' => 'integer',
+                    'group' => 'smpt',
+                ],
+                [
+                    'key' => 'mail_username',
+                    'value' => 'null',
+                    'type' => 'string',
+                    'group' => 'smpt',
+                ],
+                [
+                    'key' => 'mail_password',
+                    'value' => 'null',
+                    'type' => 'string',
+                    'group' => 'smpt',
+                ],
+                
+
            
           
                

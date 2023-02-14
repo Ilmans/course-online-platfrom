@@ -128,7 +128,9 @@ function Aside({
                         <div className="parent-icon">
                             <i className="fas fa-money-bill-wave" />
                         </div>
-                        <div className="menu-title">{__("Pembayaran Manual")}</div>
+                        <div className="menu-title">
+                            {__("Pembayaran Manual")}
+                        </div>
                     </Link>
                 </li>
                 <li
@@ -148,17 +150,62 @@ function Aside({
                 </li>
 
                 <li
-                    className={
-                        route().current("admin.settings") ? "mm-active" : ""
-                    }
+                    onClick={(e) => {
+                        const ul = e.target.closest("li").querySelector("ul");
+                        if (ul) {
+                            ul.classList.toggle("d-none");
+                        }
+                    }}
                 >
-                    <Link href={route("admin.settings")}>
+                    <Link href="#" className="has-arrow">
                         <div className="parent-icon">
-                            {/* users icon */}
-                            <i className="bi bi-gear-fill" />
+                            <i className="fa fa-cog" />
                         </div>
-                        <div className="menu-title">{__("Pengaturan Web")}</div>
+                        <div className="menu-title">{__("Pengaturan")}</div>
                     </Link>
+                    <ul
+                        className={`${
+                            route().current("admin.settings") ||
+                            route().current("admin.settings.third_party")
+                                ? ""
+                                : "d-none"
+                        }`}
+                    >
+                        <li
+                            className={
+                                route().current("admin.settings.third_party")
+                                    ? "mm-active"
+                                    : ""
+                            }
+                        >
+                            <Link href={route("admin.settings.third_party")}>
+                                <div className="parent-icon">
+                                    {/* user shield icon */}
+                                    <i className="fa fa-user-shield" />
+                                </div>
+                                <div className="menu-title">
+                                    {__("Pihak Ketiga")}
+                                </div>
+                            </Link>
+                        </li>
+                        <li
+                            className={
+                                route().current("admin.settings")
+                                    ? "mm-active"
+                                    : ""
+                            }
+                        >
+                            <Link href={route("admin.settings")}>
+                                <div className="parent-icon">
+                                    {/* wrench icon */}
+                                    <i className="fa fa-wrench" />
+                                </div>
+                                <div className="menu-title">
+                                    {__("Pengaturan Umum")}
+                                </div>
+                            </Link>
+                        </li>
+                    </ul>
                 </li>
             </ul>
             {/*end navigation*/}
