@@ -1,4 +1,6 @@
-<?php 
+<?php
+
+
 
 function convertSecondsTohuman($seconds)
 {
@@ -47,6 +49,8 @@ function convertNumberToHuman($total) {
         return round($total / $t, 1) . 't';
     }
 }
+
+
 
 
 

@@ -14,10 +14,11 @@ function CourseSidebar({ url_preview, course, can }) {
                     "_blank"
                 );
             } else {
-                router.visit(route("course.learn", course.slug));
+               
+                window.location.href = route("course.learn", course.slug);
             }
         } else {
-            router.visit(route("course.checkout", course.slug));
+            window.location.href = route("course.checkout", course.slug);
         }
     };
 

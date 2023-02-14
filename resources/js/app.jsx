@@ -14,7 +14,7 @@ import { resolvePageComponent } from "laravel-vite-plugin/inertia-helpers";
 
 
 createInertiaApp({
-    
+    progress: false,
     title: (title) => `${title}`,
     resolve: (name) =>
         resolvePageComponent(

@@ -134,6 +134,12 @@ class SettingSeeder extends Seeder
                     'type' => 'string',
                     'group' => 'aws',
                 ],
+                [
+                    'key' => 'aws_url',
+                    'value' => 'https://mp-course.s3.amazonaws.com/',
+                    'type' => 'string',
+                    'group' => 'aws',
+                ],
                 //  email smtp
                 [
                     'key' => 'mail_driver',
@@ -165,6 +171,7 @@ class SettingSeeder extends Seeder
                     'type' => 'string',
                     'group' => 'smpt',
                 ],
+               
                 
 
            

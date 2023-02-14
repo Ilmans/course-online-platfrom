@@ -28,7 +28,8 @@ class TopicController extends Controller
             $course = Course::query()->whereHas('categories', function ($q) use ( $category) {  $q->where('category_id', $category->id);
             });
     
-            $results  = CoursesResource::collection($this->courseRepository->filterCourses($request,$course)->published ()->paginate(12)->withQueryString());
+            $results  = CoursesResource::collection($this->courseRepository->filterCourses($request,Course::query()->whereHas('categories', function ($q) use ( $category) {  $q->where('category_id', $category->id);
+            }))->published ()->paginate(12)->withQueryString());
             $filteredCoursesBuilder = $this->courseRepository->filterCourses( $request,$course); // builder
             $filterCollection = $this->courseRepository->getDataFilters($request, $course); // collection
             $data = $courseCategoryRepository->getTotalDataForFilter($filterCollection,$filteredCoursesBuilder);

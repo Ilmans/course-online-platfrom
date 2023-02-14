@@ -38,8 +38,10 @@ class ManageCourseServiceImpl implements ManageCourseService
 
     public function updateBasics($data, $course) : void
     {
-        $request['requirements'] = $data['requirements'] ? json_encode($data['requirements']) : null;
-        $request['will_learn'] = $data['will_learn'] ? json_encode($data['will_learn']) : null;
+    
+      if (array_key_exists('requirements',$data)) $data['requirements'] = json_encode($data['requirements']);
+      if (array_key_exists('will_learn',$data))$data['will_learn'] = json_encode($data['will_learn']);
+       
         
         // set discount if discount is null
         if($data['discount'] != null){
