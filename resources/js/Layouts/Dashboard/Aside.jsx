@@ -72,7 +72,7 @@ function Aside({
                         >
                             {" "}
                             <Link href={route("admin.courses.categories")}>
-                                <i className="bi bi-circle" />
+                                <i className="fa fa-list" />
                                 {__("Kategori")}
                             </Link>
                         </li>
@@ -85,7 +85,7 @@ function Aside({
                         >
                             {" "}
                             <Link href={route("admin.courses")}>
-                                <i className="bi bi-circle" />
+                                <i className="fa fa-book" />
                                 {__("Semua Kursus")}
                             </Link>
                         </li>
@@ -98,8 +98,22 @@ function Aside({
                         >
                             {" "}
                             <Link href={route("admin.enrollments")}>
-                                <i className="fa fa-circle" />
+                                {/* lesson icon */}
+                                <i className="fa fa-graduation-cap" />
                                 {__("Enrollments")}
+                            </Link>
+                        </li>
+                        <li
+                            className={
+                                route().current("admin.discounts")
+                                    ? "mm-active"
+                                    : ""
+                            }
+                        >
+                            {" "}
+                            <Link href={route("admin.discounts")}>
+                                <i className="fa fa-percent" />
+                                {__("Diskon")}
                             </Link>
                         </li>
                     </ul>
