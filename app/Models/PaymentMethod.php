@@ -8,4 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class PaymentMethod extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'bank_type',
+        'bank_name',
+        'bank_number',
+        'status',
+    ];
 }

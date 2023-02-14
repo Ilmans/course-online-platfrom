@@ -116,9 +116,19 @@ function Aside({
                         <div className="parent-icon">
                             <i className="bi bi-star-fill" />
                         </div>
-                        <div className="menu-title">
-                            {__("Reviews")}
+                        <div className="menu-title">{__("Reviews")}</div>
+                    </Link>
+                </li>
+                <li
+                    className={
+                        route().current("admin.payments") ? "mm-active" : ""
+                    }
+                >
+                    <Link href={route("admin.payments")}>
+                        <div className="parent-icon">
+                            <i className="fas fa-money-bill-wave" />
                         </div>
+                        <div className="menu-title">{__("Pembayaran Manual")}</div>
                     </Link>
                 </li>
                 <li
@@ -136,6 +146,7 @@ function Aside({
                         </div>
                     </Link>
                 </li>
+
                 <li
                     className={
                         route().current("admin.settings") ? "mm-active" : ""
@@ -146,9 +157,7 @@ function Aside({
                             {/* users icon */}
                             <i className="bi bi-gear-fill" />
                         </div>
-                        <div className="menu-title">
-                            {__("Pengaturan Web")}
-                        </div>
+                        <div className="menu-title">{__("Pengaturan Web")}</div>
                     </Link>
                 </li>
             </ul>
