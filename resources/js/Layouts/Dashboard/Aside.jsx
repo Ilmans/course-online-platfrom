@@ -89,6 +89,19 @@ function Aside({
                                 {__("Semua Kursus")}
                             </Link>
                         </li>
+                        <li
+                            className={
+                                route().current("admin.enrollments")
+                                    ? "mm-active"
+                                    : ""
+                            }
+                        >
+                            {" "}
+                            <Link href={route("admin.enrollments")}>
+                                <i className="fa fa-circle" />
+                                {__("Enrollments")}
+                            </Link>
+                        </li>
                     </ul>
                 </li>
 

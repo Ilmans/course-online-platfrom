@@ -38,52 +38,61 @@ function Checkout({ course, summary, snapToken, orderId }) {
         }
         setProcessing(true);
         if (data.payment_method === "automatic") {
-            midtrans({ snapToken });
+            midtrans();
         } else {
             setData({ ...data, status: "pending" });
         }
     };
 
-    const midtrans = (d) => {
-        if (d.snap === null) {
-            setTimeout(() => {
+    const midtrans = () => {
+        router.reload({
+            only: ["snapToken"],
+            replace: true,
+            onSuccess: function ({ props }) {
+                if (props.snapToken == null || props.snapToken == "") {
+                    toast.error(
+                        "Terjadi kesalahan,silahkan pilih metode pembayaran lainnya"
+                    );
+                    setProcessing(false);
+
+                    return;
+                } else {
+                    snapMidtrans(props.snapToken);
+                }
+            },
+        });
+    };
+
+    const snapMidtrans = (snaptoken) => {
+        snap.pay(snaptoken, {
+            onSuccess: function (result) {
+                setData({
+                    ...data,
+                    payment_details: result,
+                    status: "success",
+                });
+                setProcessing(false);
+            },
+            onPending: function (result) {
+                setData({
+                    ...data,
+                    payment_details: result,
+                    status: "pending",
+                });
+                setProcessing(false);
+            },
+            onClose: () => {
+                setProcessing(false);
+                window.location.reload();
+            },
+
+            onError: function (result) {
                 setProcessing(false);
                 toast.error(
                     "Terjadi kesalahan,silahkan pilih metode pembayaran lainnya"
                 );
-            }, 1000);
-        } else {
-            snap.pay(d.snapToken, {
-                onSuccess: function (result) {
-                    setData({
-                        ...data,
-                        payment_details: result,
-                        status: "success",
-                    });
-                    setProcessing(false);
-                },
-                onPending: function (result) {
-                    setData({
-                        ...data,
-                        payment_details: result,
-                        status: "pending",
-                    });
-                    setProcessing(false);
-                },
-                onClose: () => {
-                    setProcessing(false);
-                    router.reload();
-                },
-
-                onError: function (result) {
-                    setProcessing(false);
-                    toast.error(
-                        "Terjadi kesalahan,silahkan pilih metode pembayaran lainnya"
-                    );
-                },
-            });
-        }
-
+            },
+        });
     };
 
     return (
@@ -93,7 +102,7 @@ function Checkout({ course, summary, snapToken, orderId }) {
                 <title>{__("Checkout")}</title>
                 <script
                     src="https://app.sandbox.midtrans.com/snap/snap.js"
-                    data-client-key={config.MIDTRANS_CLIENT_KEY}
+                    data-client-key={config.midtrans_client_key}
                 ></script>
             </Head>
             <div className="checkout_area bg-color-white rbt-section-gap">
@@ -245,6 +254,7 @@ function Checkout({ course, summary, snapToken, orderId }) {
                                 {/* Payment Method */}
                                 <div className="plceholder-button mt--50">
                                     <button
+                                        disabled={processing}
                                         onClick={doPayment}
                                         className="rbt-btn btn-gradient hover-icon-reverse"
                                     >
