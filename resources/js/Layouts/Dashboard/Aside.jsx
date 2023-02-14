@@ -109,6 +109,20 @@ function Aside({
                 </li>
                 <li
                     className={
+                        route().current("admin.reviews") ? "mm-active" : ""
+                    }
+                >
+                    <Link href={route("admin.reviews")}>
+                        <div className="parent-icon">
+                            <i className="bi bi-star-fill" />
+                        </div>
+                        <div className="menu-title">
+                            {__("Reviews")}
+                        </div>
+                    </Link>
+                </li>
+                <li
+                    className={
                         route().current("admin.users") ? "mm-active" : ""
                     }
                 >

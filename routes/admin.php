@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdminCategoryController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AdminCourseController;
+use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\UserController;
@@ -24,6 +25,12 @@ Route::middleware(['auth','admin'])->group(function(){
    Route::put('/transactions/{id}/set/{status}', [TransactionController::class,'setStatus'] )->name('admin.transaction.set');
    Route::delete('/transactions/{id}', [TransactionController::class,'destroy'] )->name('admin.transaction.destroy');
 
+   //review
+    Route::get('/reviews', [ReviewController::class,'index'] )->name('admin.reviews');
+    Route::put('/reviews/{review:id}/update', [ReviewController::class,'update'] )->name('admin.review.update');
+    Route::delete('/reviews/{review:id}/delete', [ReviewController::class,'destroy'] )->name('admin.review.destroy');
+
+   // user 
    Route::get('/users', [UserController::class,'index'] )->name('admin.users');
    Route::get('/user/{user:id}/edit', [UserController::class,'edit'] )->name('admin.user.edit');
     Route::put('/user/{user:id}/update', [UserController::class,'update'] )->name('admin.user.update');

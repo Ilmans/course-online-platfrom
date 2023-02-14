@@ -2047,3 +2047,10 @@ a {
   width: 100%;
   background-color: rgb(255, 255, 255);
 }
+
+.rating .fa-star {
+	color: #f1c40f;
+}
+.rating .fa-star.off {
+	color: #ccc;
+}
