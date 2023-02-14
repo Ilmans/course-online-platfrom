@@ -63,6 +63,7 @@ class SettingController extends Controller
                 }
                 Cache::forget('config');
                 Cache::forget('midtranskey');
+                Cache::forget('awskey');
                 return redirect()->back()->with(['flash' => [
                     'type' => 'success',
                     'message' => __("Pengaturan berhasil diperbarui")
