@@ -62,7 +62,7 @@ class CheckoutController extends Controller
             if($order_history->status == 'success')
                 return redirect()->route('student.courses')->with(['flash' => ['type' => 'success' , 'message' => __("Pembayaran berhasil di konfirmasi, Selamat Belajar!")]]
             );
-            $bank_list = $order_history->payment_details == null ?  PaymentMethod::get() : null;
+            $bank_list = $order_history->payment_details == null ?  PaymentMethod::whereStatus('active')->get() : null;
           
         } catch (\Throwable $th) {
            abort(404);

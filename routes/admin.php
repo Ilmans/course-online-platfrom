@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdminCategoryController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AdminCourseController;
+use App\Http\Controllers\Admin\PaymentSettingsController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TransactionController;
@@ -29,6 +30,12 @@ Route::middleware(['auth','admin'])->group(function(){
     Route::get('/reviews', [ReviewController::class,'index'] )->name('admin.reviews');
     Route::put('/reviews/{review:id}/update', [ReviewController::class,'update'] )->name('admin.review.update');
     Route::delete('/reviews/{review:id}/delete', [ReviewController::class,'destroy'] )->name('admin.review.destroy');
+
+    //payment
+    Route::get('/payments', [PaymentSettingsController::class,'index'] )->name('admin.payments');
+    Route::post('/payments', [PaymentSettingsController::class,'store'] )->name('admin.payments.store');
+    Route::put('/payment/{id}/set_status', [PaymentSettingsController::class,'setStatus'] )->name('admin.payment.setStatus');
+    Route::delete('/payment/{id}/delete', [PaymentSettingsController::class,'destroy'] )->name('admin.payment.destroy');
 
    // user 
    Route::get('/users', [UserController::class,'index'] )->name('admin.users');
