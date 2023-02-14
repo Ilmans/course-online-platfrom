@@ -7,6 +7,7 @@ import { useForm } from "@inertiajs/react";
 import { __ } from "../../Libs/Lang";
 import { toast } from "react-toastify";
 import Toaster from "../../Components/Libs/Toaster";
+import Trx from "./Settings/Trx";
 function Settings({ settings }) {
     const [siteImage, setSiteImage] = React.useState(
         `/images/logo/${settings.site_logo}`
@@ -149,6 +150,7 @@ function Settings({ settings }) {
                                                     />
                                                 </div>
                                             </form>
+                                          
                                         </div>
                                     </div>
                                 </div>
@@ -239,7 +241,6 @@ function Settings({ settings }) {
                                                     errors={errors}
                                                 />
                                             </div>
-                                            {/*end row*/}
                                         </div>
                                     </div>
                                 </div>

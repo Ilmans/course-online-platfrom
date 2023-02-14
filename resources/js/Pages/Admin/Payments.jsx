@@ -8,7 +8,8 @@ import { Modal } from "react-bootstrap";
 import InputWithLabel from "../../Components/Dashboard/InputWithLabel";
 import { Link, router, useForm } from "@inertiajs/react";
 import Toaster from "../../Components/Libs/Toaster";
-function Payments({ payment_methods }) {
+import Trx from "./../Admin/Settings/Trx";
+function Payments({ payment_methods, feeCheckout }) {
     const [show, setShow] = React.useState(false);
     const { data, setData, post, errors, processing } = useForm({
         bank_type: "",
@@ -136,6 +137,13 @@ function Payments({ payment_methods }) {
             </Modal>
 
             <div className="row">
+                <div className="col-12" col-lg-12>
+                    <div className="card w-100">
+                        <div className="card-header py-3">
+                            <Trx feeCheckout={feeCheckout} />
+                        </div>
+                    </div>
+                </div>
                 <div className="col-12 col-lg-12 d-flex">
                     <div className="card w-100">
                         <div className="card-header py-3">
