@@ -21,6 +21,16 @@ class Discount extends Model
     {
        return Carbon::parse($value)->format('d M');
     }
+    public function getCreatedAtAttribute($value)
+    {
+       return Carbon::parse($value)->format('d M');
+    }
+
+    public function course()
+    {
+        return $this->belongsTo(Course::class);
+    }
+
 
     
 }

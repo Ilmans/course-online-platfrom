@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminCategoryController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\AdminCourseController;
 use App\Http\Controllers\Admin\AjaxController;
+use App\Http\Controllers\Admin\DiscountController;
 use App\Http\Controllers\Admin\ManageEnrollmentsController;
 use App\Http\Controllers\Admin\PaymentSettingsController;
 use App\Http\Controllers\Admin\ReviewController;
@@ -31,6 +32,9 @@ Route::middleware(['auth','admin'])->group(function(){
    Route::put('/enrollments/{enrollment:id}/toggle_completed', [ManageEnrollmentsController::class,'toggleCompleted'] )->name('admin.enrollments.toggle_completed');
    Route::post('/enrollments',[ManageEnrollmentsController::class,'store'])->name("admin.enrollments.store");
    Route::delete('/enrollments/{enrollment:id}/delete', [ManageEnrollmentsController::class,'destroy'] )->name('admin.enrollment.destroy');
+
+   Route::get('/discounts',[DiscountController::class,'index'])->name('admin.discounts');
+   Route::post('/discount',[DiscountController::class,'store'])->name('admin.discount.store');
 
    Route::get('/transactions', [TransactionController::class,'index'] )->name('admin.transactions');
    Route::put('/transactions/{id}/set/{status}', [TransactionController::class,'setStatus'] )->name('admin.transaction.set');
