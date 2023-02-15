@@ -22,4 +22,12 @@ class Payout extends Model
 
 
     ];
+
+    public function getCreatedAtAttribute ($value){
+        return date('d M Y',strtotime($value));
+    }
+
+    public function user (){
+        return $this->belongsTo(User::class);
+    }
 }
