@@ -2,10 +2,10 @@ import React, { Children } from 'react'
 import "../../scss/style.scss";
 import Header from './Header'
 import Footer from './Footer'
-function App({ footer = true, children }) {
+function App({ footer = true, children ,headerTop = true }) {
     return (
         <>
-            <Header />
+            <Header headerTop={headerTop} />
 
             {children}
             <div className="rbt-separator-mid">

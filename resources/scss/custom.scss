@@ -530,3 +530,35 @@
 .review-list button.load-more:hover {
   text-decoration: underline;
 }
+
+
+.radius-30 {
+    border-radius: 30px;
+}
+
+.login-separater span {
+    position: relative;
+    top: 26px;
+    margin-top: -10px;
+    background: #fff;
+    padding: 5px;
+    font-size: 12px;
+    color: #cbcbcb;
+    z-index: 1;
+}
+
+.btn-white {
+    background-color: #fff;
+    color: #000;
+    border: 1px solid #000;
+ 
+}
+.btn-md {
+    padding: 10px 20px;
+    font-size: 14px;
+    border-radius: 30px;
+}
+
+.ps-5 {
+    padding-left: 5px;
+}

@@ -6,6 +6,8 @@ interface AuthService
     public function login($email, $password) : bool;
 
     public function logout() : bool;
+
+    public function loginSocialite($user) : bool;
     
 }
 ?>

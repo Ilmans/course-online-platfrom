@@ -177,6 +177,26 @@ class SettingSeeder extends Seeder
                     'type' => 'string',
                     'group' => 'smpt',
                 ],
+                // google socialite
+                [
+                    'key' => 'google_client_id',
+                    'value' => 'null',
+                    'type' => 'string',
+                    'group' => 'google',
+
+                ],[
+                    'key' => 'google_client_secret',
+                    'value' => 'null',
+                    'type' => 'string',
+                    'group' => 'google',
+                ],
+                [
+                    'key' => 'google_redirect',
+                    'value' => 'http://localhost:8000/login/google/callback',
+                    'type' => 'string',
+                    'group' => 'google',
+                ],
+                
                
                 
 

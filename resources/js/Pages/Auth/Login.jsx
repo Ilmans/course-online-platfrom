@@ -27,20 +27,148 @@ function Login() {
         post(route("authenticate"), {
             preserveState: true,
             preserveScroll: true,
+            onSuccess: () => {
+                setData({ ...data, password: "" });
+            },
         });
     };
     return (
         <>
-        <Toaster />
+            <Toaster />
             <Auth title="Login">
-                {flash && flash.message && !processing && (
-                    <div className="mt-4 mb-4">
-                        <AlertBootstrap variant={flash.type} isShow={true} dismissable={false}>
-                            <p>{flash.message}</p>
-                        </AlertBootstrap>
+                <form onSubmit={submitForm} className="">
+                    {/* {flash && flash.message && !processing && (
+                        <div className="mt-4 mb-4">
+                            <AlertBootstrap
+                                variant={flash.type}
+                                isShow={true}
+                                dismissable={false}
+                            >
+                                <p>{flash.message}</p>
+                            </AlertBootstrap>
+                        </div>
+                    )} */}
+                    <div className="d-grid">
+                        <a
+                            className="btn btn-white btn-md radius-30"
+                            href={route("google.login")}
+                        >
+                            <span className="d-flex justify-content-center align-items-center">
+                                <i className="bi bi-google me-2" />
+                                <span>
+                                    {__("Login / Register dengan Google")}
+                                </span>
+                            </span>
+                        </a>
                     </div>
-                )}
-                <form onSubmit={submitForm} className="max-width-auto ">
+                    <div className="login-separater text-center mb-4">
+                        {" "}
+                        <span>OR SIGN IN WITH EMAIL</span>
+                        <hr />
+                    </div>
+                    <div className="row g-3">
+                        <div className="col-12">
+                            <label
+                                htmlFor="inputEmailAddress"
+                                className="form-label"
+                            >
+                                {__("Alamat Email")}
+                            </label>
+                            <div className="ms-auto position-relative">
+                                <div className="position-absolute top-50 translate-middle-y search-icon px-3">
+                                    <i className="bi bi-envelope-fill" />
+                                </div>
+                                <input
+                                    type="email"
+                                    onChange={handleChanged}
+                                    value={data.email}
+                                    name="email"
+                                    className={`form-control radius-30 ps-5 ${
+                                        errors.email ? "is-invalid" : ""
+                                    } `}
+                                    id="inputEmailAddress"
+                                    placeholder="Email Address"
+                                />
+                            </div>
+                            <div className="invalid-feedbac text-sm text-danger ">
+                                {errors.email ? errors.email : ""}
+                            </div>
+                        </div>
+                        <div className="col-12">
+                            <label
+                                htmlFor="inputChoosePassword"
+                                className="form-label"
+                            >
+                                {__("Masukan Password")}
+                            </label>
+                            <div className="ms-auto position-relative">
+                                <div className="position-absolute top-50 translate-middle-y search-icon px-3">
+                                    <i className="bi bi-lock-fill" />
+                                </div>
+                                <input
+                                    type="password"
+                                    onChange={handleChanged}
+                                    value={data.password}
+                                    name="password"
+                                    className="form-control radius-30 ps-5"
+                                    id="inputChoosePassword"
+                                    placeholder="Enter Password"
+                                />
+                            </div>
+                        </div>
+                        <div className="col-6">
+                            <div className="form-check form-switch">
+                                <input
+                                    className="form-check-input"
+                                    type="checkbox"
+                                    id="flexSwitchCheckChecked"
+                                    defaultChecked
+                                />
+                                <label
+                                    className="form-check-label"
+                                    htmlFor="flexSwitchCheckChecked"
+                                >
+                                    Remember Me
+                                </label>
+                            </div>
+                        </div>
+                        <div className="col-6 text-end">
+                            {" "}
+                            <a href="authentication-forgot-password.html">
+                                Forgot Password ?
+                            </a>
+                        </div>
+                        <div className="col-12">
+                            <div className="d-grid">
+                                <button
+                                    disabled={processing}
+                                    type="submit"
+                                    className="btn btn-md btn-primary radius-30"
+                                >
+                                    {processing ? (
+                                        <span
+                                            className="spinner-border spinner-border-sm"
+                                            role="status"
+                                            aria-hidden="true"
+                                        ></span>
+                                    ) : (
+                                        <> {__("Login")}</>
+                                    )}
+                                </button>
+                            </div>
+                        </div>
+                        <div className="col-12">
+                            <p className="mb-0">
+                                {__("Belum punya akun?")}{" "}
+                                <Link href={route("register")}>
+                                    {__("Daftar Sekarang")}
+                                </Link>
+                            </p>
+                        </div>
+                    </div>
+                </form>
+
+                {/* <form onSubmit={submitForm} className="max-width-auto ">
                     <InputGroup
                         label="Email"
                         name="email"
@@ -105,12 +233,13 @@ function Login() {
                                 </span>
                             )}
                         </button>
+                        
                     </div>
-                </form>
+                </form> */}
             </Auth>
         </>
     );
 }
 
-Login.layout = (page) => <App children={page} />;
+Login.layout = (page) => <App children={page} headerTop={false} />;
 export default Login;
