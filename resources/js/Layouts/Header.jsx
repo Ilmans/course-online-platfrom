@@ -12,14 +12,13 @@ import SearchDropdown from "../Components/SearchDropdown";
 import { __ } from "../Libs/lang";
 
 
-const Header = () => {
+const Header = ({ headerTop = true }) => {
     const { categoriesHeader } = usePage().props;
     const [showMobileMenu, setShowMobileMenu] = useState(false);
     const [showMobileCategory, setShowMobileCategory] = useState(false);
     const [showDropdownSearch, setShowDropdownSearch] = useState(false);
     const { user } = usePage().props;
 
-    
     useEffect(() => {
         setShowDropdownSearch(false);
     }, [route().current()]);
@@ -29,7 +28,8 @@ const Header = () => {
             <header className="rbt-header rbt-header-10 ">
                 <div className="rbt-sticky-placeholder" />
 
-                <HeaderTop />
+                {headerTop && <HeaderTop />}
+
                 <div className="rbt-header-wrapper header-space-betwween header-sticky">
                     <div className="container-fluid">
                         <div className="mainbar-row rbt-navigation-center align-items-center">
@@ -90,8 +90,9 @@ const Header = () => {
                                     </li>
                                     <li className="access-icon">
                                         <Link
-                                        href={route('student.wishlists')}
-                                        className="search-trigger-active rbt-round-btn">
+                                            href={route("student.wishlists")}
+                                            className="search-trigger-active rbt-round-btn"
+                                        >
                                             {/* love icon */}
                                             <i className="feather-heart" />
                                         </Link>
@@ -192,6 +193,6 @@ const Header = () => {
             />
         </div>
     );
-}
+};
 
 export default Header;

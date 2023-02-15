@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DownloadablePageController;
@@ -40,8 +41,11 @@ Route::get('/user/{user:username}', ShowProfileController::class)->name('user.sh
 Route::middleware('guest')->group(function () {
     Route::get('/login', [App\Http\Controllers\Auth\LoginController::class,'index'])->name('login');
     Route::post('/login', [LoginController::class,'authenticate'])->name('authenticate');
-    Route::get('/register', [AuthController::class,'register'])->name('register');
-    Route::post('/register', [AuthController::class,'store'])->name('store');
+    //LOGIN GOOGLE
+    Route::get('/login/google', [LoginController::class,'redirectToGoogle'])->name('google.login');
+    Route::get('/login/google/callback', [LoginController::class,'handleGoogleCallback'])->name('google.callback');
+    Route::get('/register', [RegisterController::class,'index'])->name('register');
+    Route::post('/register', [RegisterController::class,'store'])->name('register.store');
 });
 Route::get('/contact_us', [PageController::class,'contactUs'] )->name('contact_us');
 Route::get('/{page:slug}', [PageController::class,'index'] )->name('page');
