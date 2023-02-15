@@ -10,6 +10,7 @@ use App\Http\Controllers\Instructor\ContentController;
 use App\Http\Controllers\Instructor\DashboardController;
 use App\Http\Controllers\Instructor\InstructorController;
 use App\Http\Controllers\Instructor\ManageCourseController;
+use App\Http\Controllers\Instructor\PayoutController;
 use App\Http\Controllers\MidtransCallbackController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\setLocale;
@@ -85,6 +86,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/instructor/dashboard',[DashboardController::class,'index'])->name('instructor.dashboard')->middleware('instructor');
     Route::get('/instructor/courses',[InstructorController::class,'courses'])->name('instructor.courses')->middleware('instructor');
     Route::post('instructor/course/create',[ManageCourseController::class,'store'])->name('instructor.course.store')->middleware('instructor');
+
+    Route::get('/instructor/payouts',[PayoutController::class,'index'])->name('instructor.payouts')->middleware('instructor');
+    Route::post('/instructor/payouts',[PayoutController::class,'request'])->name('instructor.payout.request')->middleware('instructor');
 
 
     Route::middleware('manage.contents')->group(function (

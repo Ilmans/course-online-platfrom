@@ -38,7 +38,9 @@ function AsideInstructor({
             <ul className="metismenu " id="menu">
                 <li
                     className={` ${
-                        route().current("instructor.dashboard") ? "mm-active" : ""
+                        route().current("instructor.dashboard")
+                            ? "mm-active"
+                            : ""
                     }`}
                 >
                     <Link href={route("instructor.dashboard")}>
@@ -55,9 +57,21 @@ function AsideInstructor({
                 >
                     <Link href={route("instructor.courses")}>
                         <div className="parent-icon">
-                          <i className="bi bi-book" />
+                            <i className="bi bi-book" />
                         </div>
                         <div className="menu-title">{__("Kursus Saya")}</div>
+                    </Link>
+                </li>
+                <li
+                    className={` ${
+                        route().current("instructor.payouts") ? "mm-active" : ""
+                    }`}
+                >
+                    <Link href={route("instructor.payouts")}>
+                        <div className="parent-icon">
+                            <i className="bi bi-cash" />
+                        </div>
+                        <div className="menu-title">{__("Penarikan Dana")}</div>
                     </Link>
                 </li>
             </ul>
