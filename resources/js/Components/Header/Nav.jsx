@@ -12,7 +12,9 @@ function Nav() {
                   </a>
               </li>
               <li className="with-megamenu  position-static">
-                  <Link href="#">{__("Pembelajaran Anda")}</Link>
+                  <Link href={route("student.courses")}>
+                      {__("Pembelajaran Anda")}
+                  </Link>
               </li>
 
               <li className="has-dropdown has-menu-child-item">

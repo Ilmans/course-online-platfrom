@@ -1,5 +1,6 @@
 import { Link, usePage } from "@inertiajs/react";
 import React from "react";
+import { __ } from "../Libs/Lang";
 
 function Footer() {
     const { config, pages, user } = usePage().props;
@@ -13,12 +14,12 @@ function Footer() {
                             <div className="col-lg-4 col-md-6 col-sm-6 col-12">
                                 <div className="footer-widget">
                                     <div className="logo">
-                                        <a href="index.html">
+                                        <Link href={route('home')}>
                                             <img
-                                                src="assets/images/logo/logo.png"
+                                                src={`/images/logo/${config.site_logo}`}
                                                 alt="Edu-cause"
                                             />
-                                        </a>
+                                        </Link>
                                     </div>
                                     <p className="description mt--20">
                                         {config.site_description}
@@ -87,28 +88,24 @@ function Footer() {
                                     <ul className="ft-link">
                                         <li>
                                             <Link href={route("contact_us")}>
-                                                Contact Us
+                                                {__("Kontak Kami")}
                                             </Link>
                                         </li>
                                         <li>
-                                            <a href="become-a-teacher.html">
-                                                Become Teacher
+                                            <a href={route('instructor.courses')} >
+                                               {__("Buat Kursus")}
                                             </a>
                                         </li>
+                                      
                                         <li>
-                                            <a href="blog.html">Blog</a>
-                                        </li>
-                                        <li>
-                                            <a href="instructor.html">
+                                            <a href={route('instructor.dashboard')} >
                                                 Instructor
                                             </a>
                                         </li>
+                                     
                                         <li>
-                                            <a href="event-list.html">Events</a>
-                                        </li>
-                                        <li>
-                                            <a href="course-filter-one-toggle.html">
-                                                Course
+                                            <a href={route('courses.search')} >
+                                                Cari Kursus
                                             </a>
                                         </li>
                                        
@@ -117,7 +114,7 @@ function Footer() {
                             </div>
                             <div className="col-lg-4 col-md-6 col-sm-6 col-12">
                                 <div className="footer-widget">
-                                    <h5 className="ft-title">Kontak</h5>
+                                    <h5 className="ft-title">{__("Kontak")}</h5>
                                     <ul className="ft-link">
                                         <li>
                                             <span>Phone:</span>{" "}

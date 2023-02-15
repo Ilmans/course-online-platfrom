@@ -89,7 +89,9 @@ const Header = () => {
                                         </Link>
                                     </li>
                                     <li className="access-icon">
-                                        <Link className="search-trigger-active rbt-round-btn">
+                                        <Link
+                                        href={route('student.wishlists')}
+                                        className="search-trigger-active rbt-round-btn">
                                             {/* love icon */}
                                             <i className="feather-heart" />
                                         </Link>

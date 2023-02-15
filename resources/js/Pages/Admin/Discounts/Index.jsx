@@ -107,24 +107,24 @@ function Index({ discounts }) {
                                                 <td>{discount.created_at}</td>
                                                 <td>
                                                     <div className="d-flex align-items-center gap-3 fs-6">
-                                                        {/* <button
-                                                                        onClick={() =>
-                                                                            router.delete(
-                                                                                route(
-                                                                                    "admin.review.destroy",
-                                                                                    review.id
-                                                                                )
-                                                                            )
-                                                                        }
-                                                                        className="btn text-danger"
-                                                                        data-bs-toggle="tooltip"
-                                                                        data-bs-placement="bottom"
-                                                                        title
-                                                                        data-bs-original-title="Delete"
-                                                                        aria-label="Delete"
-                                                                    >
-                                                                        <i className="bi bi-trash-fill" />
-                                                                    </button> */}
+                                                        <button
+                                                            onClick={() =>
+                                                                router.delete(
+                                                                    route(
+                                                                        "admin.discount.destroy",
+                                                                        discount.id
+                                                                    )
+                                                                )
+                                                            }
+                                                            className="btn text-danger"
+                                                            data-bs-toggle="tooltip"
+                                                            data-bs-placement="bottom"
+                                                            title
+                                                            data-bs-original-title="Delete"
+                                                            aria-label="Delete"
+                                                        >
+                                                            <i className="bi bi-trash-fill" />
+                                                        </button>
                                                     </div>
                                                 </td>
                                             </tr>

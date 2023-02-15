@@ -162,8 +162,8 @@ function Wishlists({ wishlists }) {
                                                                                         .course
                                                                                         .discount !=
                                                                                     null
-                                                                                        ? wishlist.course.discount.price.toLocaleString()
-                                                                                        : wishlist.course.price.toLocaleString()}
+                                                                                        ? wishlist.course.discount.price && wishlist.course.discount.price.toLocaleString()
+                                                                                        : wishlist.course.price && wishlist.course.price.toLocaleString()}
                                                                                 </span>
                                                                                 <span className="off-price">
                                                                                     {wishlist

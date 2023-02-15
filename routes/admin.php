@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\UserController;
+use App\Models\Discount;
 use Illuminate\Support\Facades\Route;
 
 
@@ -35,6 +36,7 @@ Route::middleware(['auth','admin'])->group(function(){
 
    Route::get('/discounts',[DiscountController::class,'index'])->name('admin.discounts');
    Route::post('/discount',[DiscountController::class,'store'])->name('admin.discount.store');
+   Route::delete('/discount/{discount:id}',[DiscountController::class,'destroy'])->name('admin.discount.destroy');
 
    Route::get('/transactions', [TransactionController::class,'index'] )->name('admin.transactions');
    Route::put('/transactions/{id}/set/{status}', [TransactionController::class,'setStatus'] )->name('admin.transaction.set');
