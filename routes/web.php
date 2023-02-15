@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -46,6 +47,13 @@ Route::middleware('guest')->group(function () {
     Route::get('/login/google/callback', [LoginController::class,'handleGoogleCallback'])->name('google.callback');
     Route::get('/register', [RegisterController::class,'index'])->name('register');
     Route::post('/register', [RegisterController::class,'store'])->name('register.store');
+
+    Route::get('/reset_password', [ForgotPasswordController::class,'index'])->name('password.request');
+    Route::post('/reset_password', [ForgotPasswordController::class,'sendResetLinkEmail'])->name('password.email');
+    Route::get('/reset_password/{token}', [ForgotPasswordController::class,'showResetForm'])->name('password.reset');
+    Route::post('/reset_password/{token}', [ForgotPasswordController::class,'reset'])->name('password.update');
+
+    
 });
 Route::get('/contact_us', [PageController::class,'contactUs'] )->name('contact_us');
 Route::get('/{page:slug}', [PageController::class,'index'] )->name('page');
