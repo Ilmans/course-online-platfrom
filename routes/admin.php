@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\AdminCourseController;
 use App\Http\Controllers\Admin\AjaxController;
 use App\Http\Controllers\Admin\DiscountController;
 use App\Http\Controllers\Admin\ManageEnrollmentsController;
+use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PaymentSettingsController;
 use App\Http\Controllers\Admin\PayoutController;
 use App\Http\Controllers\Admin\ReviewController;
@@ -73,5 +74,12 @@ Route::middleware(['auth','admin'])->group(function(){
     Route::put('/settings/update' ,[SettingController::class,'updateSettings'] )->name('admin.settings.put');
     Route::post('/settings',[SettingController::class,'update'])->name('admin.settings.update');
     Route::put('/settings/update/fee_trx',[SettingController::class,'updateFeeCheckout'])->name('admin.settings.fee');
+
+    Route::get('/pages',[PageController::class,'index'])->name('admin.pages');
+    Route::get('/page/create',[PageController::class,'create'])->name('admin.page.create');
+    Route::post('/page',[PageController::class,'store'])->name('admin.page.store');
+    Route::get('/page/{page:id}/edit',[PageController::class,'edit'])->name('admin.page.edit');
+    Route::put('/page/{page:id}/update',[PageController::class,'update'])->name('admin.page.update');
+    Route::delete('/page/{page:id}/delete',[PageController::class,'destroy'])->name('admin.page.destroy');
 })
 ?>

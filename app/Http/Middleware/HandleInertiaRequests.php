@@ -59,7 +59,7 @@ class HandleInertiaRequests extends Middleware
             },
            
             'config' => $config,
-            'pages' => fn () => Cache::rememberForever('pages', fn () => Page::all() ),
+            'pages' => fn () => Cache::rememberForever('pagesGlobal', fn () => Page::whereStatus('published')->get()),
             'flash' => fn () => $request->session()->get('flash'),
             'user' => fn () => $request->user() ? Cache::rememberForever('user'.$request->user()->id, fn () => $request->user()->only('id', 'name','username', 'email', 'image', 'role','cover','first_name','last_name','sign')) : null,
             'categoriesHeader' => Cache::rememberForever('categories', fn () => Category::category()->with(['children'])->get()),

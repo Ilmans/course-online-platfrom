@@ -214,6 +214,23 @@ function Aside({
                     >
                         <li
                             className={
+                                route().current("admin.pages")
+                                    ? "mm-active"
+                                    : ""
+                            }
+                        >
+                            <Link href={route("admin.pages")}>
+                                <div className="parent-icon">
+                                    {/* user shield icon */}
+                                    <i className="fa fa-file" />
+                                </div>
+                                <div className="menu-title">
+                                    {__("Halaman")}
+                                </div>
+                            </Link>
+                        </li>
+                        <li
+                            className={
                                 route().current("admin.settings.third_party")
                                     ? "mm-active"
                                     : ""
