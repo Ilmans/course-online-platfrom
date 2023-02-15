@@ -93,6 +93,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(Wishlist::class);
     }
+    public function payouts()
+    {
+        return $this->hasMany(Payout::class);
+    }
     // relation to progress video
     public function progresVideos()
     {

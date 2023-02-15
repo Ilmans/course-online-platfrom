@@ -89,6 +89,12 @@ class SettingSeeder extends Seeder
                 'type' => 'integer',
                 'group' => 'transactions'
             ],
+            [
+                'key' => 'fee_withdraw',
+                'value' => 10000,
+                'type' => 'integer',
+                'group' => 'transactions'
+            ],
             // midtrans key and setting
             [
                 'key' => 'midtrans_server_key',
