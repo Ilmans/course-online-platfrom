@@ -40,4 +40,14 @@ class DiscountController extends Controller
             'message' => __("Diskon berhasil ditambahkan")
         ]]);
     }
+
+
+    public function destroy(Discount $discount,Request $request){
+        $discount->delete();
+         return redirect()->back()->with(['flash' => [
+            'type' => 'success',
+            'message' => __("Diskon berhasil dihapus")
+        ]]);
+
+    }
 }
