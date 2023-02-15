@@ -27,7 +27,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         $awsConfig = Cache::rememberForever('awskey',function(){
-            return Setting::whereIn('group',[ 'aws','google'])->get()->mapWithKeys(fn($item) => [$item->key => $item->value])->toArray();
+            return Setting::whereIn('group',[ 'aws','google','smpt'])->get()->mapWithKeys(fn($item) => [$item->key => $item->value])->toArray();
         });
         if($awsConfig['aws_access_key_id'] && $awsConfig['aws_secret_access_key'] && $awsConfig['aws_default_region'] && $awsConfig['aws_bucket']){
             config([
@@ -47,6 +47,13 @@ class AppServiceProvider extends ServiceProvider
                     // devlopment
                     'redirect_uri' => $awsConfig['google_redirect'],
                 ],
+
+                // smtp 
+                // 'mail.driver' => $awsConfig['mail_driver'],
+                // 'mail.host' => $awsConfig['mail_host'],
+                // 'mail.port' => $awsConfig['mail_port'],
+                // 'mail.username' => $awsConfig['mail_username'],
+                // 'mail.password' => $awsConfig['mail_password'],
             ]);
         }
       

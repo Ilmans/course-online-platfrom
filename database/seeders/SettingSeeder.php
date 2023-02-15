@@ -196,6 +196,7 @@ class SettingSeeder extends Seeder
                     'type' => 'string',
                     'group' => 'google',
                 ],
+  // smtp
                 
                
                 

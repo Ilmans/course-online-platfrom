@@ -134,7 +134,10 @@ function Login() {
                         </div>
                         <div className="col-6 text-end">
                             {" "}
-                            <a href="authentication-forgot-password.html">
+                            <a
+                                href={route("password.request")}
+                                className="text-dark"
+                            >
                                 Forgot Password ?
                             </a>
                         </div>
