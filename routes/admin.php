@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\AjaxController;
 use App\Http\Controllers\Admin\DiscountController;
 use App\Http\Controllers\Admin\ManageEnrollmentsController;
 use App\Http\Controllers\Admin\PaymentSettingsController;
+use App\Http\Controllers\Admin\PayoutController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TransactionController;
@@ -52,6 +53,11 @@ Route::middleware(['auth','admin'])->group(function(){
     Route::post('/payments', [PaymentSettingsController::class,'store'] )->name('admin.payments.store');
     Route::put('/payment/{id}/set_status', [PaymentSettingsController::class,'setStatus'] )->name('admin.payment.setStatus');
     Route::delete('/payment/{id}/delete', [PaymentSettingsController::class,'destroy'] )->name('admin.payment.destroy');
+
+    //payout
+    Route::get('/payouts',[PayoutController::class,'index'])->name('admin.payouts');
+    Route::delete('/payouts/{payout:id}/delete',[PayoutController::class,'destroy'])->name('admin.payout.destroy');
+    Route::put('/payouts/{payout:id}/set_status',[PayoutController::class,'setStatus'])->name('admin.payout.setStatus');
 
    // user 
    Route::get('/users', [UserController::class,'index'] )->name('admin.users');

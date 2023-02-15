@@ -162,6 +162,20 @@ function Aside({
                 </li>
                 <li
                     className={
+                        route().current("admin.payouts") ? "mm-active" : ""
+                    }
+                >
+                    <Link href={route("admin.payouts")}>
+                        <div className="parent-icon">
+                            <i className="bi bi-cash-stack" />
+                        </div>
+                        <div className="menu-title">
+                            {__("Request Penarikan")}
+                        </div>
+                    </Link>
+                </li>
+                <li
+                    className={
                         route().current("admin.users") ? "mm-active" : ""
                     }
                 >
