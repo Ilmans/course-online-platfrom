@@ -22,9 +22,9 @@ class InstructorController extends Controller
          }
         });
 
-        $courses = $courses->paginate(10);
+        $coursesdata = $courses->paginate(10);
         $filters = $request->only(['search','status']);
-        return inertia('Instructor/Courses',compact('courses','filters'));
+        return inertia('Instructor/Courses',compact('coursesdata','filters'));
     }
 
 

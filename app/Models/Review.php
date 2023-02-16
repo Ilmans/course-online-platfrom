@@ -106,7 +106,13 @@ class Review extends Model
         });
 
         $reviews->when($request->search, function ($query) use ($request) {
-             $query->orWhere('review', 'like', '%' . $request->search . '%');
+             $query->orWhere('review', 'like', '%' . $request->search . '%')->
+             orWhereHas('user', function ($query) use ($request) {
+                 return $query->where('first_name', 'like', '%' . $request->search . '%')
+                     ->orWhere('last_name', 'like', '%' . $request->search . '%')
+                     ->orWhere('email', 'like', '%' . $request->search . '%')
+                     ->orWhere('username', 'like', '%' . $request->search . '%');
+             });
            
         });
     }

@@ -46,7 +46,8 @@ class OrderHistory extends Model
             return $q->whereHas('user', function ($q) use($request){
                 return $q->where('first_name','like','%'.$request->search.'%')
                     ->orWhere('last_name','like','%'.$request->search.'%')
-                    ->orWhere('email','like','%'.$request->search.'%');
+                    ->orWhere('email','like','%'.$request->search.'%')
+                    ->orWhere('username','like','%'.$request->search.'%');
             })->orWhereHas('course', function ($q) use($request){
                 return $q->where('name','like','%'.$request->search.'%');
             })->orWhere('order_reference','like','%'.$request->search.'%');

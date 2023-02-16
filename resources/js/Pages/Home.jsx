@@ -260,7 +260,6 @@ function Home({
                                                                     course={
                                                                         course
                                                                     }
-                                                                    key={index}
                                                                 />
                                                             )
                                                         )}

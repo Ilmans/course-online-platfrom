@@ -27,7 +27,9 @@ function Index({ order_histories, filters }) {
     );
 
     React.useEffect(() => {
-        getData(saveFilters);
+        if (saveFilters != filters) {
+            getData(saveFilters);
+        }
     }, [saveFilters]);
 
     const setStatus = (e, id) => {
@@ -64,7 +66,7 @@ function Index({ order_histories, filters }) {
                                             className="form-control ps-5"
                                             type="text"
                                             onChange={search}
-                                            value={saveFilters.search}
+                                            defaultValue={saveFilters.search}
                                             placeholder="search transactions"
                                         />
                                     </div>
