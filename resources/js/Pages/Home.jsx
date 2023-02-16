@@ -14,7 +14,12 @@ import AbsoluteLoad from "../Components/AbsoluteLoad";
 import { Link, router } from "@inertiajs/react";
 import CourseLoad from "../Components/CourseLoad";
 
-function Home({ courses, most_searched_courses, recomendedCourses }) {
+function Home({
+    courses,
+    most_searched_courses,
+    recomendedCourses,
+    newestCourses,
+}) {
     const mostSearchRef = React.useRef();
 
     const reload = (only) => {
@@ -26,7 +31,7 @@ function Home({ courses, most_searched_courses, recomendedCourses }) {
     };
     useEffect(() => {
         setTimeout(() => {
-            reload(["courses"]);
+            reload(["courses", "newestCourses"]);
         }, 0);
     }, []);
 
@@ -154,7 +159,10 @@ function Home({ courses, most_searched_courses, recomendedCourses }) {
                                                 {courses.data.map(
                                                     (course, index) => (
                                                         <SingleCourse
-                                                            only={['courses','flash']}
+                                                            only={[
+                                                                "courses",
+                                                                "flash",
+                                                            ]}
                                                             className={"m-4"}
                                                             course={course}
                                                             key={index}
@@ -263,7 +271,10 @@ function Home({ courses, most_searched_courses, recomendedCourses }) {
                                                         {most_searched_courses.courses.data.map(
                                                             (course, index) => (
                                                                 <SingleCourse
-                                                                    only={['datac','flash']}
+                                                                    only={[
+                                                                        "datac",
+                                                                        "flash",
+                                                                    ]}
                                                                     key={index}
                                                                     className={
                                                                         "m-4"
@@ -297,15 +308,13 @@ function Home({ courses, most_searched_courses, recomendedCourses }) {
                                 <div className="col-lg-6 col-md-6 col-12">
                                     <div className="section-title text-start">
                                         <h4 className="title text-xl">
-                                            {recomendedCourses ===
-                                            undefined ? (
+                                            {recomendedCourses === undefined ? (
                                                 <Skeleton count={2} />
                                             ) : (
                                                 <>
                                                     {__(
                                                         "Rekomendasi kursus untuk anda : "
                                                     )}
-                                                  
                                                 </>
                                             )}
                                             <span className="color-primary"></span>
@@ -374,14 +383,16 @@ function Home({ courses, most_searched_courses, recomendedCourses }) {
                                                             (course, index) => (
                                                                 <SingleCourse
                                                                     key={index}
-                                                                    only={['datac','flash']}
+                                                                    only={[
+                                                                        "datac",
+                                                                        "flash",
+                                                                    ]}
                                                                     className={
                                                                         "m-4"
                                                                     }
                                                                     course={
                                                                         course
                                                                     }
-                                                              
                                                                 />
                                                             )
                                                         )}
@@ -394,6 +405,85 @@ function Home({ courses, most_searched_courses, recomendedCourses }) {
                             </div>
                         </>
                     )}
+
+                    <div
+                        //
+                        className="row mb--55 g-5 align-items-end "
+                        style={{
+                            marginTop: "100px",
+                        }}
+                    >
+                        <div className="row mb--55 g-5 align-items-end">
+                            <div className="col-lg-6 col-md-6 col-12">
+                                <div className="section-title text-start">
+                                    {newestCourses == undefined ? (
+                                        <>
+                                            <Skeleton height={35} width={150} />
+                                            <h4 className="title text-xl">
+                                                <Skeleton count={2} />
+                                            </h4>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <h4 className="title text-xl">
+                                                {__(
+                                                    "Kursus terbaru yang mungkin anda sukai : "
+                                                )}
+                                                <span className="color-primary"></span>
+                                            </h4>
+                                        </>
+                                    )}
+                                </div>
+                            </div>
+                            <div className="col-lg-6 col-md-6 col-12">
+                                <div className="load-more-btn text-start text-md-end">
+                                    <a
+                                        className="rbt-btn rbt-switch-btn bg-primary-opacity"
+                                        href={route("courses.search")}
+                                    >
+                                        <span data-text="View All Course">
+                                            Lihat Semua Kursus
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="col-lg-6 col-md-6 col-12">
+                            <div className="section-title text-start">
+                                <h4 className="title text-xl">
+                                    {newestCourses === undefined ? (
+                                        <Skeleton count={2} />
+                                    ) : (
+                                        <>{__("Kursus terbaru : ")}</>
+                                    )}
+                                    <span className="color-primary"></span>
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        className="row"
+                        style={{
+                            marginTop: "-100px",
+                        }}
+                    >
+                        {newestCourses === undefined ? (
+                            <CourseLoad count={4} />
+                        ) : (
+                            <div className="row ">
+                                {newestCourses.data.map((course, index) => (
+                                    <SingleCourse
+                                        responsive={`col-lg-3 col-md-6 col-12 mt-4`}
+                                        key={index}
+                                        only={["datac", "flash"]}
+                                        className={"m-4"}
+                                        course={course}
+                                    />
+                                ))}
+                            </div>
+                        )}
+                    </div>
                 </div>
                 {/*  */}
             </div>

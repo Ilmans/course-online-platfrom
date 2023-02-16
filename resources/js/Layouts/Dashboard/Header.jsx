@@ -1,12 +1,17 @@
-import { usePage } from "@inertiajs/react";
+import { router, usePage } from "@inertiajs/react";
 import React from "react";
 
-function Header({}) {
+function Header({ sidebarToggled, setSidebarToggled }) {
     const { user } = usePage().props;
     return (
         <header className="top-header">
             <nav className="navbar navbar-expand gap-3 align-items-center">
-                <div className="mobile-toggle-icon fs-3">
+                <div
+                    onClick={() => {
+                        setSidebarToggled(!sidebarToggled);
+                    }}
+                    className="mobile-toggle-icon fs-3"
+                >
                     <i className="bi bi-list" />
                 </div>
                 <form className="searchbar">
@@ -14,6 +19,7 @@ function Header({}) {
                         <i className="bi bi-search" />
                     </div>
                     <input
+                        readOnly
                         className="form-control"
                         type="text"
                         placeholder="Type here to search"
@@ -31,131 +37,8 @@ function Header({}) {
                                 </div>
                             </a>
                         </li>
-                        <li className="nav-item dropdown dropdown-large">
-                            <a
-                                className="nav-link dropdown-toggle dropdown-toggle-nocaret"
-                                href="#"
-                                data-bs-toggle="dropdown"
-                            >
-                                <div className="projects">
-                                    <i className="bi bi-grid-3x3-gap-fill" />
-                                </div>
-                            </a>
-                            <div className="dropdown-menu dropdown-menu-end">
-                                <div className="row row-cols-3 gx-2">
-                                    <div className="col">
-                                        <a href="ecommerce-orders.html">
-                                            <div className="apps p-2 radius-10 text-center">
-                                                <div className="apps-icon-box mb-1 text-white bg-gradient-purple">
-                                                    <i className="bi bi-basket2-fill" />
-                                                </div>
-                                                <p className="mb-0 apps-name">
-                                                    Orders
-                                                </p>
-                                            </div>
-                                        </a>
-                                    </div>
-                                    <div className="col">
-                                        <a href="javascript:;">
-                                            <div className="apps p-2 radius-10 text-center">
-                                                <div className="apps-icon-box mb-1 text-white bg-gradient-info">
-                                                    <i className="bi bi-people-fill" />
-                                                </div>
-                                                <p className="mb-0 apps-name">
-                                                    Users
-                                                </p>
-                                            </div>
-                                        </a>
-                                    </div>
-                                    <div className="col">
-                                        <a href="ecommerce-products-grid.html">
-                                            <div className="apps p-2 radius-10 text-center">
-                                                <div className="apps-icon-box mb-1 text-white bg-gradient-success">
-                                                    <i className="bi bi-trophy-fill" />
-                                                </div>
-                                                <p className="mb-0 apps-name">
-                                                    Products
-                                                </p>
-                                            </div>
-                                        </a>
-                                    </div>
-                                    <div className="col">
-                                        <a href="component-media-object.html">
-                                            <div className="apps p-2 radius-10 text-center">
-                                                <div className="apps-icon-box mb-1 text-white bg-gradient-danger">
-                                                    <i className="bi bi-collection-play-fill" />
-                                                </div>
-                                                <p className="mb-0 apps-name">
-                                                    Media
-                                                </p>
-                                            </div>
-                                        </a>
-                                    </div>
-                                    <div className="col">
-                                        <a href="pages-user-profile.html">
-                                            <div className="apps p-2 radius-10 text-center">
-                                                <div className="apps-icon-box mb-1 text-white bg-gradient-warning">
-                                                    <i className="bi bi-person-circle" />
-                                                </div>
-                                                <p className="mb-0 apps-name">
-                                                    Account
-                                                </p>
-                                            </div>
-                                        </a>
-                                    </div>
-                                    <div className="col">
-                                        <a href="javascript:;">
-                                            <div className="apps p-2 radius-10 text-center">
-                                                <div className="apps-icon-box mb-1 text-white bg-gradient-voilet">
-                                                    <i className="bi bi-file-earmark-text-fill" />
-                                                </div>
-                                                <p className="mb-0 apps-name">
-                                                    Docs
-                                                </p>
-                                            </div>
-                                        </a>
-                                    </div>
-                                    <div className="col">
-                                        <a href="ecommerce-orders-detail.html">
-                                            <div className="apps p-2 radius-10 text-center">
-                                                <div className="apps-icon-box mb-1 text-white bg-gradient-branding">
-                                                    <i className="bi bi-credit-card-fill" />
-                                                </div>
-                                                <p className="mb-0 apps-name">
-                                                    Payment
-                                                </p>
-                                            </div>
-                                        </a>
-                                    </div>
-                                    <div className="col">
-                                        <a href="javascript:;">
-                                            <div className="apps p-2 radius-10 text-center">
-                                                <div className="apps-icon-box mb-1 text-white bg-gradient-desert">
-                                                    <i className="bi bi-calendar-check-fill" />
-                                                </div>
-                                                <p className="mb-0 apps-name">
-                                                    Events
-                                                </p>
-                                            </div>
-                                        </a>
-                                    </div>
-                                    <div className="col">
-                                        <a href="javascript:;">
-                                            <div className="apps p-2 radius-10 text-center">
-                                                <div className="apps-icon-box mb-1 text-white bg-gradient-amour">
-                                                    <i className="bi bi-book-half" />
-                                                </div>
-                                                <p className="mb-0 apps-name">
-                                                    Story
-                                                </p>
-                                            </div>
-                                        </a>
-                                    </div>
-                                </div>
-                                {/*end row*/}
-                            </div>
-                        </li>
-                        <li className="nav-item dropdown dropdown-large">
+
+                        {/* <li className="nav-item dropdown dropdown-large">
                             <a
                                 className="nav-link dropdown-toggle dropdown-toggle-nocaret"
                                 href="#"
@@ -386,7 +269,7 @@ function Header({}) {
                                     </a>
                                 </div>
                             </div>
-                        </li>
+                        </li> */}
                         <li className="nav-item dropdown dropdown-large">
                             <a
                                 className="nav-link dropdown-toggle dropdown-toggle-nocaret"
@@ -421,192 +304,23 @@ function Header({}) {
                                             </div>
                                         </div>
                                     </a>
-                                    <a className="dropdown-item" href="#">
-                                        <div className="d-flex align-items-center">
-                                            <div className="notification-box bg-light-purple text-purple">
-                                                <i className="bi bi-people-fill" />
-                                            </div>
-                                            <div className="ms-3 flex-grow-1">
-                                                <h6 className="mb-0 dropdown-msg-user">
-                                                    New Customers{" "}
-                                                    <span className="msg-time float-end text-secondary">
-                                                        7 m
-                                                    </span>
-                                                </h6>
-                                                <small className="mb-0 dropdown-msg-text text-secondary d-flex align-items-center">
-                                                    5 new user registered
-                                                </small>
-                                            </div>
+
+                                    <div className="d-flex align-items-center">
+                                        <div className="notification-box bg-light-bronze text-bronze">
+                                            <i className="bi bi-briefcase-fill" />
                                         </div>
-                                    </a>
-                                    <a className="dropdown-item" href="#">
-                                        <div className="d-flex align-items-center">
-                                            <div className="notification-box bg-light-success text-success">
-                                                <i className="bi bi-file-earmark-bar-graph-fill" />
-                                            </div>
-                                            <div className="ms-3 flex-grow-1">
-                                                <h6 className="mb-0 dropdown-msg-user">
-                                                    24 PDF File{" "}
-                                                    <span className="msg-time float-end text-secondary">
-                                                        2 h
-                                                    </span>
-                                                </h6>
-                                                <small className="mb-0 dropdown-msg-text text-secondary d-flex align-items-center">
-                                                    The pdf files generated
-                                                </small>
-                                            </div>
+                                        <div className="ms-3 flex-grow-1">
+                                            <h6 className="mb-0 dropdown-msg-user">
+                                                All Documents Uploaded{" "}
+                                                <span className="msg-time float-end text-secondary">
+                                                    1 mo
+                                                </span>
+                                            </h6>
+                                            <small className="mb-0 dropdown-msg-text text-secondary d-flex align-items-center">
+                                                Sussessfully uploaded all files
+                                            </small>
                                         </div>
-                                    </a>
-                                    <a className="dropdown-item" href="#">
-                                        <div className="d-flex align-items-center">
-                                            <div className="notification-box bg-light-orange text-orange">
-                                                <i className="bi bi-collection-play-fill" />
-                                            </div>
-                                            <div className="ms-3 flex-grow-1">
-                                                <h6 className="mb-0 dropdown-msg-user">
-                                                    Time Response{" "}
-                                                    <span className="msg-time float-end text-secondary">
-                                                        3 h
-                                                    </span>
-                                                </h6>
-                                                <small className="mb-0 dropdown-msg-text text-secondary d-flex align-items-center">
-                                                    5.1 min avarage time
-                                                    response
-                                                </small>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a className="dropdown-item" href="#">
-                                        <div className="d-flex align-items-center">
-                                            <div className="notification-box bg-light-info text-info">
-                                                <i className="bi bi-cursor-fill" />
-                                            </div>
-                                            <div className="ms-3 flex-grow-1">
-                                                <h6 className="mb-0 dropdown-msg-user">
-                                                    New Product Approved{" "}
-                                                    <span className="msg-time float-end text-secondary">
-                                                        1 d
-                                                    </span>
-                                                </h6>
-                                                <small className="mb-0 dropdown-msg-text text-secondary d-flex align-items-center">
-                                                    Your new product has
-                                                    approved
-                                                </small>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a className="dropdown-item" href="#">
-                                        <div className="d-flex align-items-center">
-                                            <div className="notification-box bg-light-pink text-pink">
-                                                <i className="bi bi-gift-fill" />
-                                            </div>
-                                            <div className="ms-3 flex-grow-1">
-                                                <h6 className="mb-0 dropdown-msg-user">
-                                                    New Comments{" "}
-                                                    <span className="msg-time float-end text-secondary">
-                                                        2 w
-                                                    </span>
-                                                </h6>
-                                                <small className="mb-0 dropdown-msg-text text-secondary d-flex align-items-center">
-                                                    New customer comments
-                                                    recived
-                                                </small>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a className="dropdown-item" href="#">
-                                        <div className="d-flex align-items-center">
-                                            <div className="notification-box bg-light-warning text-warning">
-                                                <i className="bi bi-droplet-fill" />
-                                            </div>
-                                            <div className="ms-3 flex-grow-1">
-                                                <h6 className="mb-0 dropdown-msg-user">
-                                                    New 24 authors
-                                                    <span className="msg-time float-end text-secondary">
-                                                        1 m
-                                                    </span>
-                                                </h6>
-                                                <small className="mb-0 dropdown-msg-text text-secondary d-flex align-items-center">
-                                                    24 new authors joined last
-                                                    week
-                                                </small>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a className="dropdown-item" href="#">
-                                        <div className="d-flex align-items-center">
-                                            <div className="notification-box bg-light-primary text-primary">
-                                                <i className="bi bi-mic-fill" />
-                                            </div>
-                                            <div className="ms-3 flex-grow-1">
-                                                <h6 className="mb-0 dropdown-msg-user">
-                                                    Your item is shipped{" "}
-                                                    <span className="msg-time float-end text-secondary">
-                                                        7 m
-                                                    </span>
-                                                </h6>
-                                                <small className="mb-0 dropdown-msg-text text-secondary d-flex align-items-center">
-                                                    Successfully shipped your
-                                                    item
-                                                </small>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a className="dropdown-item" href="#">
-                                        <div className="d-flex align-items-center">
-                                            <div className="notification-box bg-light-success text-success">
-                                                <i className="bi bi-lightbulb-fill" />
-                                            </div>
-                                            <div className="ms-3 flex-grow-1">
-                                                <h6 className="mb-0 dropdown-msg-user">
-                                                    Defense Alerts{" "}
-                                                    <span className="msg-time float-end text-secondary">
-                                                        2 h
-                                                    </span>
-                                                </h6>
-                                                <small className="mb-0 dropdown-msg-text text-secondary d-flex align-items-center">
-                                                    45% less alerts last 4 weeks
-                                                </small>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a className="dropdown-item" href="#">
-                                        <div className="d-flex align-items-center">
-                                            <div className="notification-box bg-light-info text-info">
-                                                <i className="bi bi-bookmark-heart-fill" />
-                                            </div>
-                                            <div className="ms-3 flex-grow-1">
-                                                <h6 className="mb-0 dropdown-msg-user">
-                                                    4 New Sign Up{" "}
-                                                    <span className="msg-time float-end text-secondary">
-                                                        2 w
-                                                    </span>
-                                                </h6>
-                                                <small className="mb-0 dropdown-msg-text text-secondary d-flex align-items-center">
-                                                    New 4 user registartions
-                                                </small>
-                                            </div>
-                                        </div>
-                                    </a>
-                                    <a className="dropdown-item" href="#">
-                                        <div className="d-flex align-items-center">
-                                            <div className="notification-box bg-light-bronze text-bronze">
-                                                <i className="bi bi-briefcase-fill" />
-                                            </div>
-                                            <div className="ms-3 flex-grow-1">
-                                                <h6 className="mb-0 dropdown-msg-user">
-                                                    All Documents Uploaded{" "}
-                                                    <span className="msg-time float-end text-secondary">
-                                                        1 mo
-                                                    </span>
-                                                </h6>
-                                                <small className="mb-0 dropdown-msg-text text-secondary d-flex align-items-center">
-                                                    Sussessfully uploaded all
-                                                    files
-                                                </small>
-                                            </div>
-                                        </div>
-                                    </a>
+                                    </div>
                                 </div>
                                 <div className="p-2">
                                     <div>
@@ -663,7 +377,7 @@ function Header({}) {
                                 <li>
                                     <a
                                         className="dropdown-item"
-                                        href="pages-user-profile.html"
+                                        href={route("user.show", user.username)}
                                     >
                                         <div className="d-flex align-items-center">
                                             <div className>
@@ -676,7 +390,10 @@ function Header({}) {
                                     </a>
                                 </li>
                                 <li>
-                                    <a className="dropdown-item" href="#">
+                                    <a
+                                        className="dropdown-item"
+                                        href={route("user.settings")}
+                                    >
                                         <div className="d-flex align-items-center">
                                             <div className>
                                                 <i className="bi bi-gear-fill" />
@@ -687,14 +404,16 @@ function Header({}) {
                                         </div>
                                     </a>
                                 </li>
-                               
+
                                 <li>
                                     <hr className="dropdown-divider" />
                                 </li>
                                 <li>
-                                    <a
+                                    <button
                                         className="dropdown-item"
-                                        href="authentication-signup-with-header-footer.html"
+                                        onClick={() => {
+                                            router.post(route("logout"));
+                                        }}
                                     >
                                         <div className="d-flex align-items-center">
                                             <div className>
@@ -704,7 +423,7 @@ function Header({}) {
                                                 <span>Logout</span>
                                             </div>
                                         </div>
-                                    </a>
+                                    </button>
                                 </li>
                             </ul>
                         </li>

@@ -7,6 +7,8 @@ import Toaster from "../../../Components/Libs/Toaster";
 import Admin from "../../../Layouts/Admin";
 import { __ } from "../../../Libs/Lang";
 import AwsSetting from "./AwsSetting";
+import Google from "./Google";
+import Smtp from "./Smtp";
 
 function ThirdParty({ settings }) {
     const [midtransProduction, setMidtransProduction] = React.useState(
@@ -110,9 +112,13 @@ function ThirdParty({ settings }) {
                             </div>
                         </div>
                     </div>
+                    <div className="card">
+                        <Smtp settings={settings} />
+                    </div>
                 </div>
                 <div className="col-lg-6">
                     <AwsSetting settings={settings} />
+                    <Google settings={settings} />
                 </div>
             </div>
         </>

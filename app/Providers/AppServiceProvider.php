@@ -49,11 +49,13 @@ class AppServiceProvider extends ServiceProvider
                 ],
 
                 // smtp 
-                // 'mail.driver' => $awsConfig['mail_driver'],
-                // 'mail.host' => $awsConfig['mail_host'],
-                // 'mail.port' => $awsConfig['mail_port'],
-                // 'mail.username' => $awsConfig['mail_username'],
-                // 'mail.password' => $awsConfig['mail_password'],
+                'mail.driver' => $awsConfig['mail_driver'],
+                'mail.host' => $awsConfig['mail_host'],
+                'mail.port' => $awsConfig['mail_port'],
+                'mail.username' => $awsConfig['mail_username'],
+                'mail.password' => $awsConfig['mail_password'],
+                'mail.encryption' => $awsConfig['mail_encryption'],
+                
             ]);
         }
       

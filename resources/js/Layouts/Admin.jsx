@@ -17,7 +17,10 @@ function Admin({ children }) {
                 sidebarHovered ? "sidebar-hovered" : ""
             }`}
         >
-            <Header />
+            <Header
+                sidebarToggled={sidebarToggled}
+                setSidebarToggled={setSidebarToggled}
+            />
 
             <Aside
                 setSidebarHovered={setSidebarHovered}

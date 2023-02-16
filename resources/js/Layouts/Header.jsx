@@ -69,8 +69,30 @@ const Header = ({ headerTop = true }) => {
                             </div>
                             <div className="header-right">
                                 {/* Navbar Icons */}
-                                <ul className="quick-access">
+                                <ul
+                                    onClick={() => {
+                                        setShowDropdownSearch((prev) => !prev);
+                                    }}
+                                    className="quick-access"
+                                >
                                     <li className="access-icon">
+                                        <div class="rbt-search-field icon-search-for-desktop">
+                                            <div class="search-field">
+                                                <input
+                                                    autoFocus
+                                                    readOnly
+                                                    type="text"
+                                                    placeholder="Search Course "
+                                                />
+                                                <button
+                                                    class="rbt-round-btn serach-btn"
+                                                    type="submit"
+                                                >
+                                                    <i class="feather-search"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+
                                         <Link
                                             onClick={(e) => {
                                                 e.preventDefault();
@@ -79,7 +101,7 @@ const Header = ({ headerTop = true }) => {
                                                     (prev) => !prev
                                                 );
                                             }}
-                                            className="search-trigger-active rbt-round-btn"
+                                            className="search-trigger-active rbt-round-btn icon-search-for-mobile"
                                         >
                                             {showDropdownSearch ? (
                                                 <i className="feather-x" />
@@ -143,14 +165,14 @@ const Header = ({ headerTop = true }) => {
                                     )}
                                 </ul>
                                 <div className="rbt-btn-wrapper d-none d-xl-block">
-                                    <Link
+                                    <a
                                         className="a rbt-btn rbt-marquee-btn marquee-auto btn-border-gradient radius-round btn-sm hover-transform-none"
-                                        href="#"
+                                        href={route("courses.search")}
                                     >
                                         <span data-text="Enroll Now">
                                             Enroll Now
                                         </span>
-                                    </Link>
+                                    </a>
                                 </div>
                                 {/* Start Mobile-Menu-Bar */}
                                 <div className="mobile-menu-bar d-block d-xl-none">
