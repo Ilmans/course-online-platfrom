@@ -9,6 +9,7 @@ import Select from "react-select";
 import InputWithLabel from "../../Components/Dashboard/InputWithLabel";
 import { useForm } from "@inertiajs/react";
 import Toaster from "../../Components/Libs/Toaster";
+import { Alert } from "react-bootstrap";
 const banks = [
     { label: "BNI", value: "bni" },
     { label: "BRI", value: "bri" },
@@ -24,7 +25,7 @@ const banks = [
     { label: "LinkAja", value: "linkaja" },
 ];
 
-function Payouts({ payouts, tenLastHistory }) {
+function Payouts({ payouts, tenLastHistory, balance }) {
     const [fromHistory, setFromHistory] = useState(false);
     const [optionsHistory, setOptionsHistory] = useState([]);
     // setOptionsHistory(tenLastHistory);
@@ -74,6 +75,11 @@ function Payouts({ payouts, tenLastHistory }) {
             <Toaster />
 
             <div className="row">
+                <div className="col-12">
+                    <Alert variant="info">
+                        <p> Saldo Anda : Rp {balance.toLocaleString()}</p>
+                    </Alert>
+                </div>
                 <div className="col-12 col-lg-9 d-flex">
                     <div className="card w-100">
                         <div className="card-header py-3">
