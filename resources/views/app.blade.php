@@ -25,7 +25,9 @@
         </head>
         <body class="" data-topbar="dark">
         @inertia
-        <script>const global = globalThis;</script>
+        <script>const global = globalThis;
+       
+        </script>
         </body>
 </html>
 
