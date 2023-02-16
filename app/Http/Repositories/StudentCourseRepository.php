@@ -12,7 +12,7 @@ class StudentCourseRepository
     {
         $courses = $user
             ->enrolledCourses()
-            ->select('courses.name', 'courses.user_id')
+            ->select('courses.name', 'courses.user_id','enrollments.id as enrollment_id')
             ->withCount('videos')
             ->with(['reviews' => function ($q) use ($user) {
                 $q->whereUserId($user->id);
@@ -25,6 +25,7 @@ class StudentCourseRepository
             ->whereIsCompleted($iscompleted)
             ->orderBy('enrollments.created_at', 'desc')
             ->paginate(12);
+         
 
          
            

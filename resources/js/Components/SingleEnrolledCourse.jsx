@@ -3,7 +3,7 @@ import RatingStar from "@/Components/RatingStar";
 import { Link } from "@inertiajs/react";
 import { __ } from "../Libs/lang";
 function SingleEnrolledCourse({ course, onReviewClick, ...props }) {
-  
+
     return (
         <div {...props} className="col-lg-4 col-md-6 col-12">
             <div className="rbt-card variation-01 rbt-hover">
@@ -75,12 +75,17 @@ function SingleEnrolledCourse({ course, onReviewClick, ...props }) {
                             </div>
                         </div>
                         <div className="rbt-card-bottom">
-                            <a
+                            <button
+                                onClick={() => {
+                                    window.location.href = route(
+                                        "certificate",
+                                        course.enrollment_id
+                                    );
+                                }}
                                 className="rbt-btn btn-sm bg-primary-opacity w-100 text-center"
-                                href="#"
                             >
                                 Download Certificate
-                            </a>
+                            </button>
                         </div>
                     </div>
                 </div>

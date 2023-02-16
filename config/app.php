@@ -201,6 +201,8 @@ return [
         Intervention\Image\ImageServiceProvider::class,
         // socialite
         Laravel\Socialite\SocialiteServiceProvider::class,
+        Barryvdh\DomPDF\ServiceProvider::class,
+      
 
 
     ],
