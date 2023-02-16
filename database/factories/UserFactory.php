@@ -17,6 +17,8 @@ class UserFactory extends Factory
      */
     public function definition()
     {
+
+        
         return [
            
             'email' => fake()->unique()->safeEmail(),

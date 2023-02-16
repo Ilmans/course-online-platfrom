@@ -26,16 +26,16 @@ use App\Http\Controllers\User\UserSettingController;
 use App\Http\Controllers\User\UserWishlistController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+/**
+ * Copyright (c) 2023, [Ilman Sunanuddin]
+ * [Ilman Sunanuddin] [ilmansunannudin2@gmail.com] [6282298859671]
+ * All rights reserved.
+ *
+ * This source code is licensed under the [MIT] license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+
 
 Route::get('/', [HomeController::class,'index'] )->name('home');
 Route::get('/user/{user:username}', ShowProfileController::class)->name('user.show');

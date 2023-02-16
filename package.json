@@ -1,5 +1,10 @@
 {
     "private": true,
+    "author": "Ilman Sunanuddin",
+    "description" : "Onlince Course Platform",
+    "license": "MIT",
+    "version": "1.0.0",
+    
     "scripts": {
         "dev": "vite",
         "build": "vite build"

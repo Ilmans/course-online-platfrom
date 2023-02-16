@@ -1,4 +1,12 @@
 <?php
+/**
+ * Copyright (c) 2023, [Ilman Sunanuddin]
+ * [Ilman Sunanuddin] [ilmansunannudin2@gmail.com] [6282298859671]
+ * All rights reserved.
+ *
+ * This source code is licensed under the [MIT] license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
 
 use App\Http\Controllers\Admin\AdminCategoryController;
 use App\Http\Controllers\Admin\AdminController;
@@ -13,7 +21,6 @@ use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\UserController;
-use App\Models\Discount;
 use Illuminate\Support\Facades\Route;
 
 
