@@ -18,6 +18,7 @@ class CoursesResource extends JsonResource
     {
      // count percentage each reviiew rating
 
+   
         return [
             'id' => $this->id,
             'user_id' => $this->user_id,
@@ -65,7 +66,7 @@ class CoursesResource extends JsonResource
             'is_wishlist' => $this->isWishList($request),
           
             'subcategories' => $this->categories->pluck('name'),
-            'category' => $this->categories->first()->name,
+            'category' => $this->categories->first()->name ?? null,
 
             'created_at' => $this->created_at,
             'updated_at' => $this->update_at,

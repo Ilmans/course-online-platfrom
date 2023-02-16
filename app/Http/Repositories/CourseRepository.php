@@ -26,12 +26,14 @@ class CourseRepository
     public function popularCourses($row = 6 , $course = null)
     {
         $course = $course != null ? $course : Course::query();
+     
 
         return  CoursesResource::collection(self::relationsForList($course)
                 ->orderBy('students_count', 'desc')
                 ->orderBy('reviews_count', 'desc')
                 ->take($row)->published()
                 ->get());
+               
        
     }
     public function similiarCourses($course)
