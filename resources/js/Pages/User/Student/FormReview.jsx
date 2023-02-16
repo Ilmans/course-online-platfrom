@@ -2,7 +2,7 @@ import { router, useForm, usePage } from "@inertiajs/react";
 import React, { useEffect } from "react";
 import Popup from "reactjs-popup";
 import AlertBootstrap from "../../../Components/AlertBootstrap";
-import { __ } from "../../../Libs/lang";
+import { __ } from "../../../Libs/Lang";
 import AbsoluteLoad from "../../../Components/AbsoluteLoad";
 
 function FormReview({
