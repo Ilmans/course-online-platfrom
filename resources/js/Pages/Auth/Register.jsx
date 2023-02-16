@@ -3,7 +3,7 @@ import React from "react";
 import Toaster from "../../Components/Libs/Toaster";
 import App from "../../Layouts/App";
 import Auth from "../../Layouts/Auth";
-import { __ } from "../../Libs/lang";
+import { __ } from "../../Libs/Lang";
 
 function Register() {
     const { flash } = usePage().props;

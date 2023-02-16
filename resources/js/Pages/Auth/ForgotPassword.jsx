@@ -1,11 +1,9 @@
 import { Link, useForm, usePage } from "@inertiajs/react";
 import React from "react";
-import AlertBootstrap from "../../Components/AlertBootstrap";
-import InputGroup from "../../Components/InputGroup";
 import Toaster from "../../Components/Libs/Toaster";
 import App from "../../Layouts/App";
 import Auth from "../../Layouts/Auth";
-import { __ } from "../../Libs/lang";
+import { __ } from "../../Libs/Lang";
 
 function ForgotPassword() {
     const { flash } = usePage().props;
