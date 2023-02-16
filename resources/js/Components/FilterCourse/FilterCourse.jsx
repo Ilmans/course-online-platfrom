@@ -1,7 +1,6 @@
 import { Link, router, usePage } from "@inertiajs/react";
 import React, { useEffect, useState } from "react";
 import AbsoluteLoad from "../AbsoluteLoad";
-import FilterSection from "../FilterSection";
 import FilterByLevels from "./FilterByLevels";
 import FilterByPrices from "./FilterByPrices";
 import Rating from "./Rating";

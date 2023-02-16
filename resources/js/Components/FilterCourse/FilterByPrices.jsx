@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { __ } from "../../Libs/lang";
+import { __ } from "../../Libs/Lang";
 import FilterSection from "../FilterSection";
 
 function FilterByPrices({ prices, setSaveFilters, loading,saveFilters }) {
