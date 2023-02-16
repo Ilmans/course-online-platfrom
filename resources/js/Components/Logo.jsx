@@ -1,12 +1,13 @@
 import { Link, usePage } from '@inertiajs/react';
 import React from 'react'
 
-function Logo() {
+function Logo({classname = ""}) {
     const { config } = usePage().props;
   return (
-      <div className="logo">
+      <div className={`logo logo-icon ${classname}`}>
           <Link href={route("home")}>
               <img
+                    
                   src={`/images/logo/${config.site_logo}`}
                   alt="Education Logo Images"
               />

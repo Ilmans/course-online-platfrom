@@ -1,5 +1,6 @@
-import { Link, usePage } from "@inertiajs/react";
+import { Link, router, usePage } from "@inertiajs/react";
 import React from "react";
+import Logo from "../../Components/Logo";
 import { __ } from "../../Libs/Lang";
 function Aside({
     setSidebarHovered,
@@ -16,14 +17,15 @@ function Aside({
             data-simplebar="true"
         >
             <div className="sidebar-header">
-                <div>
-                    <img
-                        src="/images/logo/MC.png"
-                        className="logo-icon"
-                        alt="logo icon"
-                    />
-                </div>
-                <div>
+                <div></div>
+                <div
+                    style={{
+                        cursor: "pointer",
+                    }}
+                    onClick={() => {
+                        router.get(route("admin.dashboard"));
+                    }}
+                >
                     <h4 className="logo-text">{config.site_name}</h4>
                 </div>
                 <div
