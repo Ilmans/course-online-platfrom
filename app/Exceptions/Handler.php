@@ -2,7 +2,9 @@
 
 namespace App\Exceptions;
 
+use App\Http\Middleware\HandleInertiaRequests;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Inertia\Inertia;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -46,5 +48,25 @@ class Handler extends ExceptionHandler
         $this->reportable(function (Throwable $e) {
             //
         });
+    }
+
+
+    public function render($request, Throwable $e)
+    {
+        $response = parent::render($request, $e);
+
+    if (in_array($response->status(), [500, 503, 404, 403])) {
+        $share = new HandleInertiaRequests();
+        Inertia::share($share->share($request));
+        return Inertia::render('Error', ['status' => $response->status()])
+            ->toResponse($request)
+            ->setStatusCode($response->status());
+    } elseif ($response->status() === 419) {
+        return back()->with([
+            'message' => 'The page expired, please try again.',
+        ]);
+    }
+
+    return $response;
     }
 }
