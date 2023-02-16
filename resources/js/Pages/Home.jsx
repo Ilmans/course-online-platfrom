@@ -3,7 +3,7 @@ import React, { useEffect } from "react";
 import Skeleton from "react-loading-skeleton";
 import SingleCourse from "../Components/SingleCourse";
 import App from "../Layouts/App";
-import { __ } from "../Libs/lang";
+import { __ } from "../Libs/Lang";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
