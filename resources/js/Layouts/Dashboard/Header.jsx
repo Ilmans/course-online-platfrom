@@ -277,11 +277,11 @@ function Header({ sidebarToggled, setSidebarToggled }) {
                                 data-bs-toggle="dropdown"
                             >
                                 <div className="notifications">
-                                    <span className="notify-badge">8</span>
+                                    {/* <span className="notify-badge">8</span> */}
                                     <i className="bi bi-bell-fill" />
                                 </div>
                             </a>
-                            <div className="dropdown-menu dropdown-menu-end p-0">
+                            {/* <div className="dropdown-menu dropdown-menu-end p-0">
                                 <div className="p-2 border-bottom m-2">
                                     <h5 className="h5 mb-0">Notifications</h5>
                                 </div>
@@ -332,7 +332,7 @@ function Header({ sidebarToggled, setSidebarToggled }) {
                                         </div>
                                     </a>
                                 </div>
-                            </div>
+                            </div> */}
                         </li>
                         <li className="nav-item dropdown dropdown-user-setting">
                             <a

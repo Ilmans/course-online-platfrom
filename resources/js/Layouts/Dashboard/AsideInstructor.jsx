@@ -16,14 +16,15 @@ function AsideInstructor({
             data-simplebar="true"
         >
             <div className="sidebar-header">
-                <div>
-                    <img
-                        src="/images/logo/MC.png"
-                        className="logo-icon"
-                        alt="logo icon"
-                    />
-                </div>
-                <div>
+                <div></div>
+                <div
+                    style={{
+                        cursor: "pointer",
+                    }}
+                    onClick={() => {
+                        window.location.href = route("home");
+                    }}
+                >
                     <h4 className="logo-text">MP Course</h4>
                 </div>
                 <div
