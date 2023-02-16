@@ -1,6 +1,6 @@
 import { Link } from "@inertiajs/react";
 import React from "react";
-import { __ } from "../../Libs/lang";
+import { __ } from "../../Libs/Lang";
 
 function UserNavMenu({ user }) {
     return (
