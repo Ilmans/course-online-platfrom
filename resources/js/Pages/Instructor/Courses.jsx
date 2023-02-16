@@ -1,23 +1,29 @@
 import { Link, router, useForm } from "@inertiajs/react";
-import React, { useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Modal } from "react-bootstrap";
 import Instructor from "../../Layouts/Instructor";
 import useLoading from "../../Hooks/useLoading";
 import BreadCrumb from "../../Components/Dashboard/BreadCrumb";
 import AbsoluteLoad from "../../Components/AbsoluteLoad";
-function Courses() {
+import { debounce } from "lodash";
+function Courses({ filters }) {
     const [courses, setCourses] = React.useState([]);
-    const loading = useLoading(courses);
-    const getData = () => {
+    const [saveFilters, setSaveFilters] = React.useState(filters);
+    const [loading, setLoading] = useState(false);
+    const getData = (params) => {
         setCourses([]);
         router.reload({
-            only: ["courses"],
+            data: params,
+            only: ["courses", "filters"],
+
             onSuccess: (data) => {
                 setCourses(data.props.courses.data);
+                setLoading(false);
             },
         });
     };
     useEffect(() => {
+        setLoading(true);
         getData();
     }, []);
     const [showPopup, setShowPopup] = React.useState(false);
@@ -34,6 +40,19 @@ function Courses() {
             },
         });
     };
+
+    /// search or filter
+    useEffect(() => {
+        setLoading(true);
+        getData(saveFilters);
+    }, [saveFilters]);
+
+    const search = useCallback(
+        debounce((e) => {
+            setSaveFilters({ ...saveFilters, search: e.target.value });
+        }, 500),
+        []
+    );
 
     return (
         <>
@@ -90,6 +109,8 @@ function Courses() {
                         <div className="col-md-3 col-12 me-auto mb-md-0 mb-3">
                             <div className="input-group">
                                 <input
+                                    onChange={search}
+                                    defaultValue={filters.search}
                                     type="text"
                                     className="form-control "
                                     placeholder="Search"
@@ -118,11 +139,22 @@ function Courses() {
                             </button>
                         </div>
                         <div className="col-md-2 col-6">
-                            <select className="form-select">
-                                <option>Status</option>
-                                <option>Active</option>
-                                <option>Disabled</option>
-                                <option>Show all</option>
+                            <select
+                                onChange={(e) => {
+                                    setSaveFilters({
+                                        ...saveFilters,
+                                        status: e.target.value,
+                                    });
+                                }}
+                                defaultValue={filters.status}
+                                className="form-select"
+                            >
+                                <option value="all">Semua Status</option>
+                                <option value="draft">Draft</option>
+                                <option value="published">Publish</option>
+                                <option value="unpublished">
+                                    Unpublish/Ditolak
+                                </option>
                             </select>
                         </div>
                     </div>

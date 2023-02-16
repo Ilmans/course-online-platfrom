@@ -51,6 +51,12 @@ class HandleInertiaRequests extends Middleware
             
         });
         
+        try {
+            $flash = $request->session()->get('flash');
+        } catch (\Throwable $th) {
+            $flash = null;
+        }
+
         return array_merge(parent::share($request), [
              'ziggy' => function () use ($request) {
                 return array_merge((new Ziggy())->toArray(), [
@@ -60,7 +66,7 @@ class HandleInertiaRequests extends Middleware
            
             'config' => $config,
             'pages' => fn () => Cache::rememberForever('pagesGlobal', fn () => Page::whereStatus('published')->get()),
-            'flash' => fn () => $request->session()->get('flash'),
+            'flash' => fn () => $flash,
             'user' => fn () => $request->user() ? Cache::rememberForever('user'.$request->user()->id, fn () => $request->user()->only('id', 'name','username', 'email', 'image', 'role','cover','first_name','last_name','sign')) : null,
             'categoriesHeader' => Cache::rememberForever('categories', fn () => Category::category()->with(['children'])->get()),
             // 'subcategoriesHeader' => Cache::rememberForever('subcategories', fn () => Category::subCategory()->get()),
