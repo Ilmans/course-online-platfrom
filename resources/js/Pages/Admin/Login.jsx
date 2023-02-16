@@ -5,7 +5,7 @@ import "../../css/admin-header-colors.css";
 import "../../css/admin-dark-theme.css";
 import "../../css/bootstrap-extended.css";
 import { useForm } from "@inertiajs/react";
-import Toaster from "../../components/Libs/Toaster";
+import Toaster from "../../Components/Libs/Toaster";
 function Login() {
     const { data, setData, processing, post, errors } = useForm({
         email: "",
