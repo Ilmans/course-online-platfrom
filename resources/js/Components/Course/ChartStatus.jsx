@@ -34,6 +34,9 @@ function ChartStatus({ courses_count }) {
     //         },
     //     ],
     // };
+  if(typeof window === undefined) {
+        return null;
+    }
     var options = {
         chart: {
             height: 300,
@@ -115,8 +118,10 @@ function ChartStatus({ courses_count }) {
                 },
             },
         ],
-    };
+    
+}
     return (
+        
         <Chart
             options={options}
             series={options.series}

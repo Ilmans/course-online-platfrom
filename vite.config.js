@@ -20,4 +20,12 @@ export default defineConfig({
     build: {
         chunkSizeWarningLimit: 1600,
     },
+    ssr: {
+        noExternal: [
+            "react-lazy-load-image-component",
+            "lodash",
+            "react-dropzone",
+            "react-apexcharts",
+        ],
+    },
 });

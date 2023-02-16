@@ -11,7 +11,9 @@ function GrafikDashboard({ grafik }) {
         ins_reviews,
         ins_avg_rating,
     } = grafik;
-    console.log(grafik)
+  if (typeof window === undefined) {
+    return null;
+  }
 
     const convertarrayfrombackendtodatagraph = (array) => {
         let newarray = [];
