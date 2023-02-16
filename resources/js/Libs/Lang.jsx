@@ -1,6 +1,7 @@
 import { usePage } from "@inertiajs/react";
 
 export function __(key, replace = {}) {
+  
     const { language } = usePage().props;
     var translation = language[key] ? language[key] : key;
 
