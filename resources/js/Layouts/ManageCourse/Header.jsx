@@ -16,10 +16,10 @@ function Header({
         <header>
             <Toaster />
             <div className="left">
-                <Link href={route("instructor.courses")}>
+                <a href={route("instructor.courses")}>
                     {/*  back icon */}
                     <i className="fas fa-arrow-left"></i> Kembali ke kursus
-                </Link>
+                </a>
                 <p className="course-title">{course.data.name}</p>
                 <button className="status">{course.data.status}</button>
                 <p className="duration">

@@ -126,7 +126,7 @@
 @import 'default/animations';
 @import 'default/shortcode';
 @import 'default/spacing';
-@import 'default/edu-common';
+ @import 'default/edu-common'; 
 @import 'default/forms';
 @import 'default/text-animation';
 
@@ -194,25 +194,25 @@
 /**************************************
 	Blog Styles
 ***************************************/
-/*
-@import 'blog/blog';
-@import 'blog/post-default';
-@import 'blog/sidebar';
+
+// @import 'blog/blog';
+// @import 'blog/post-default';
+// @import 'blog/sidebar';
 @import 'blog/blog-details';
-@import 'blog/unit-test';
-*/
+// @import 'blog/unit-test';
+
 
 
 /**************************************
 	Shop Styles
 ***************************************/
 
-@import 'shop/shop';
-@import 'shop/product-details';
-@import 'shop/my-account';
-@import 'shop/cart';
-@import 'shop/checkout';
-@import 'shop/minicart';
+// @import 'shop/shop';
+// @import 'shop/product-details';
+// @import 'shop/my-account';
+// @import 'shop/cart';
+// @import 'shop/checkout';
+// @import 'shop/minicart';
 
 
 /**************************************
@@ -235,5 +235,6 @@
 @import 'footer/back-to-top';
 @import 'footer/dark';
 @import 'template/preview';
+
 
 @import 'custom';
