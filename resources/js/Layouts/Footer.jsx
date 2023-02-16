@@ -1,5 +1,6 @@
 import { Link, usePage } from "@inertiajs/react";
 import React from "react";
+import Logo from "../Components/Logo";
 import { __ } from "../Libs/Lang";
 
 function Footer() {
@@ -13,14 +14,7 @@ function Footer() {
                         <div className="row g-5">
                             <div className="col-lg-4 col-md-6 col-sm-6 col-12">
                                 <div className="footer-widget">
-                                    <div className="logo">
-                                        <Link href={route('home')}>
-                                            <img
-                                                src={`/images/logo/${config.site_logo}`}
-                                                alt="Edu-cause"
-                                            />
-                                        </Link>
-                                    </div>
+                                    <Logo />
                                     <p className="description mt--20">
                                         {config.site_description}
                                     </p>
@@ -92,23 +86,30 @@ function Footer() {
                                             </Link>
                                         </li>
                                         <li>
-                                            <a href={route('instructor.courses')} >
-                                               {__("Buat Kursus")}
+                                            <a
+                                                href={route(
+                                                    "instructor.courses"
+                                                )}
+                                            >
+                                                {__("Buat Kursus")}
                                             </a>
                                         </li>
-                                      
+
                                         <li>
-                                            <a href={route('instructor.dashboard')} >
+                                            <a
+                                                href={route(
+                                                    "instructor.dashboard"
+                                                )}
+                                            >
                                                 Instructor
                                             </a>
                                         </li>
-                                     
+
                                         <li>
-                                            <a href={route('courses.search')} >
+                                            <a href={route("courses.search")}>
                                                 Cari Kursus
                                             </a>
                                         </li>
-                                       
                                     </ul>
                                 </div>
                             </div>
@@ -173,9 +174,7 @@ function Footer() {
                             <div className="col-xxl-6 col-xl-6 col-lg-6 col-md-12 col-12">
                                 <p className="rbt-link-hover text-center text-lg-start">
                                     Copyright © 2023{" "}
-                                    <a href="https://themeforest.net/user/rbt-themes">
-                                        {config.site_name}
-                                    </a>{" "}
+                                    <a href="https://m-pedia.co.id">M Pedia</a>{" "}
                                     All Rights Reserved
                                 </p>
                             </div>
