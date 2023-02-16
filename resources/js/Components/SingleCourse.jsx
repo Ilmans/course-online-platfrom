@@ -69,12 +69,12 @@ function SingleCourse({ course, responsive, ...props }) {
                         </div>
                     </div>
                     <h4 className="rbt-card-title">
-                        <Link
+                        <a
                             className="a"
                             href={route("course.show", course.slug)}
                         >
                             {course.name}
-                        </Link>
+                        </a>
                     </h4>
                     <ul className="rbt-meta">
                         <li>

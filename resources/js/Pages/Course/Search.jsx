@@ -9,56 +9,73 @@ import NoData from "../../Components/NoData";
 import Pagination from "../../Components/Pagination";
 import CourseLoad from "../../Components/CourseLoad";
 
-function Search({ filters }) {
+function Search({
+    filters,
+    results,
+    subcategorie,
+    rating,
+    categories,
+    prices,
+    levels,
+}) {
     const [saveFilters, setSaveFilters] = useState(filters);
     // variable for set the props (partial reloads)
-    const [categories, setCategories] = useState([]);
-    const [subcategorie, setSubCategorie] = useState([]);
-    const [results, setResults] = useState([]);
-    const [rating, setRating] = useState([]);
-    const [prices, setPrices] = useState([]);
-    const [levels, setLevels] = useState([]);
+    // const [categories, setCategories] = useState([]);
+    // const [subcategorie, setSubCategorie] = useState([]);
+    // const [results, setResults] = useState([]);
+    // const [rating, setRating] = useState([]);
+    // const [prices, setPrices] = useState([]);
+    // const [levels, setLevels] = useState([]);
     // end variable for set the props (partial reloads)
     // loading
-    const isloading = useLoading({ data: results });
-    const [loading, setLoading] = useState(isloading);
 
-    const filter = (data) => {
-        setLoading(true);
-        router.reload({
-            only: [
-                "results",
-                "subcategorie",
-                "rating",
-                "rating",
-                "categories",
-                "prices",
-                "levels",
-            ],
-            data: data,
-            preserveScroll: true,
-            preserveState: true,
-            onSuccess: (data) => {
-                setResults(data.props.results);
-                setSubCategorie(data.props.subcategorie);
-                setRating(data.props.rating);
-                setCategories(data.props.categories);
-                setPrices(data.props.prices);
-                setLevels(data.props.levels);
-                setLoading(false);
-            },
-        });
-    };
+    const [loading, setLoading] = useState(false);
 
-    useEffect(() => {
-        filter();
-    }, []);
+    // const filter = (data) => {
+    //     setLoading(true);
+    //     router.reload({
+    //         only: [
+    //             "results",
+    //             "subcategorie",
+    //             "rating",
+    //             "rating",
+    //             "categories",
+    //             "prices",
+    //             "levels",
+    //         ],
+    //         data: data,
+    //         preserveScroll: true,
+    //         preserveState: true,
+    //         onSuccess: (data) => {
+    //             setResults(data.props.results);
+    //             setSubCategorie(data.props.subcategorie);
+    //             setRating(data.props.rating);
+    //             setCategories(data.props.categories);
+    //             setPrices(data.props.prices);
+    //             setLevels(data.props.levels);
+    //             setLoading(false);
+    //         },
+    //     });
+    // };
+
+    // useEffect(() => {
+    //     filter();
+    // }, []);
 
     // if savefilters change
     useEffect(() => {
-        
-        filter(saveFilters);
-        window.scrollTo(0, 0);
+        if (saveFilters !== filters) {
+            setLoading(true);
+            router.reload({
+                data: saveFilters,
+                replace: true,
+                preserveScroll: true,
+                preserveState: true,
+                onSuccess: (data) => {
+                    setLoading(false);
+                },
+            });
+        }
     }, [saveFilters]);
 
     const sortBy = (e) => {

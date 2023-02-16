@@ -30,15 +30,9 @@ function Topic({ category, filters, popularr, datac }) {
     };
 
     useEffect(() => {
-
+        
         setTimeout(() => {
-            if (
-                (datac == undefined,
-                popularr == undefined,
-                filters == undefined)
-            ) {
-                filter({}, ["popularr", "subcategories", "filters", "datac"]);
-            }
+            filter({}, ["popularr", "subcategories", "filters", "datac"]);
         }, 0);
     }, []);
 
