@@ -1,7 +1,7 @@
 import React from "react";
 import App from "../Layouts/App";
 import { __ } from "../Libs/Lang";
-function Error() {
+function Error({ status }) {
     return (
         <div>
             <div className="rbt-error-area rbt-section-gap">
@@ -15,7 +15,9 @@ function Error() {
                                     src="https://s.udemycdn.com/error_page/error-desktop-2x-v1.jpg"
                                     alt=""
                                 />
-                                <h3 className="sub-title">Page not found</h3>
+                                <h3 className="sub-title text-dark text-muted">
+                                    {status}{" "}
+                                </h3>
                                 <p>
                                     {__(
                                         "Kami tidak dapat menemukan halaman yang Anda cari."
