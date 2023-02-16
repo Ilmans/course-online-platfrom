@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import FilterCourse from "../../Components/FilterCourse/FilterCourse";
 import App from "../../Layouts/App";
-import { __ } from "../../Libs/lang";
+import { __ } from "../../Libs/Lang";
 import SingleCourse from "../../Components/SingleCourse";
 import useLoading from "../../Hooks/UseLoading";
 import { router } from "@inertiajs/react";
