@@ -1,7 +1,7 @@
 import React from "react";
 import RatingStar from "@/Components/RatingStar";
 import { Link } from "@inertiajs/react";
-import { __ } from "../Libs/lang";
+import { __ } from "../Libs/Lang";
 function SingleEnrolledCourse({ course, onReviewClick, ...props }) {
 
     return (

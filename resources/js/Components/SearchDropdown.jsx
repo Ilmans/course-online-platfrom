@@ -1,6 +1,6 @@
 import { Link, router, usePage } from "@inertiajs/react";
 import React, { useState } from "react";
-import { __ } from "../Libs/lang";
+import { __ } from "../Libs/Lang";
 import RatingStar from "./RatingStar";
 
 function SearchDropdown({ showDropdownSearch, setShowDropdownSearch }) {
