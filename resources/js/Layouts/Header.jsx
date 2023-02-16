@@ -69,15 +69,17 @@ const Header = ({ headerTop = true }) => {
                             </div>
                             <div className="header-right">
                                 {/* Navbar Icons */}
-                                <ul
-                                    onClick={() => {
-                                        setShowDropdownSearch((prev) => !prev);
-                                    }}
-                                    className="quick-access"
-                                >
+                                <ul className="quick-access">
                                     <li className="access-icon">
                                         <div class="rbt-search-field icon-search-for-desktop">
-                                            <div class="search-field">
+                                            <div
+                                                onClick={() => {
+                                                    setShowDropdownSearch(
+                                                        (prev) => !prev
+                                                    );
+                                                }}
+                                                class="search-field"
+                                            >
                                                 <input
                                                     autoFocus
                                                     readOnly

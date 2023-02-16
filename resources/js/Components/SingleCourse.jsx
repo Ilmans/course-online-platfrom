@@ -1,5 +1,6 @@
 import { Link, router } from "@inertiajs/react";
 import React from "react";
+import { LazyLoadImage } from "react-lazy-load-image-component";
 import RatingStar from "./RatingStar";
 
 function SingleCourse({ course, responsive, ...props }) {
@@ -15,7 +16,12 @@ function SingleCourse({ course, responsive, ...props }) {
             <div className="rbt-card variation-01 rbt-hover">
                 <div className="rbt-card-img" id="rbt-card-img">
                     <Link href={route("course.show", course.slug)}>
-                        <img src={course.thumbnail} alt={course.name} />
+                        <LazyLoadImage 
+                            src={course.thumbnail}
+                            alt={course.name}
+                        />
+
+                       
                     </Link>
 
                     {course.discount != null ? (

@@ -1,9 +1,10 @@
 import React from "react";
 import App from "../../../Layouts/App";
 import ButtonWithConfirm from "../../../Components/ButtonWithConfirm";
-import { router } from "@inertiajs/react";
+import { router, usePage } from "@inertiajs/react";
 import { __ } from "../../../Libs/Lang";
 function Success({ order_history, bank_list }) {
+    const {config} = usePage().props;
     return (
         <>
             <div className="rbt-breadcrumb-default ptb--100 ptb_md--50 ptb_sm--30 bg-gradient-1">
@@ -73,7 +74,9 @@ function Success({ order_history, bank_list }) {
                                             <br />
                                         </>
                                     )}
-                                    <button className="btn  btn-primary">
+                                    <button onClick={() => {
+                                        window.location.href = `https://api.whatsapp.com/send?phone=${config.site_name}&text=Halo%20Admin%20Saya%20ingin%20konfirmasi%20pembayaran%20dengan%20nomor%20transaksi%20${order_history.id}`
+                                    }} className="btn  btn-primary">
                                         Hubungi Admin
                                     </button>{" "}
                                     <br />
