@@ -2,9 +2,7 @@ import { Link, router, useForm } from "@inertiajs/react";
 import React, { useCallback, useEffect, useState } from "react";
 import { Modal } from "react-bootstrap";
 import Instructor from "../../Layouts/Instructor";
-import useLoading from "../../Hooks/useLoading";
 import BreadCrumb from "../../Components/Dashboard/BreadCrumb";
-import AbsoluteLoad from "../../Components/AbsoluteLoad";
 import { debounce } from "lodash";
 function Courses({ filters, coursesdata }) {
     const [courses, setCourses] = React.useState(coursesdata.data);
