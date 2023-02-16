@@ -139,9 +139,13 @@ class Course extends Model
     {
         parent::boot();
         static::updated(function($course){
-            Cache::forget('popularCourses');
-            Cache::forget('similiarCourses'.$course->id);
-            Cache::forget('singleCourse'.$course->id);
+            if($course->status == 'published' ){
+               
+                Cache::forget('popularCourses');
+                Cache::forget('similiarCourses'.$course->id);
+                Cache::forget('singleCourse'.$course->id);
+                Cache::forget('newestCourses');
+            }
         });
     }
 }

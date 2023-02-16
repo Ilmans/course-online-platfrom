@@ -177,6 +177,13 @@ class SettingSeeder extends Seeder
                     'type' => 'string',
                     'group' => 'smpt',
                 ],
+                [
+                    'key' => 'mail_encryption',
+                    'value' => 'null',
+                    'type' => 'string',
+                    'group' => 'smpt',
+                ],
+               
                 // google socialite
                 [
                     'key' => 'google_client_id',

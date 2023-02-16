@@ -17,7 +17,7 @@ function Instructor({ children }) {
                 sidebarHovered ? "sidebar-hovered" : ""
             }`}
         >
-            <Header />
+            <Header sidebarToggled={sidebarToggled} setSidebarToggled={setSidebarToggled} />
 
             <AsideInstructor
                 setSidebarHovered={setSidebarHovered}

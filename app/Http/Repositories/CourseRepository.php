@@ -212,6 +212,18 @@ class CourseRepository
         
     }
 
+
+    public function newestCourses ($limit = 8)
+    {
+        return CoursesResource::collection(
+            self::relationsForList(Course::query())
+                ->published()
+                ->orderBy('courses.id', 'desc')
+                ->take($limit)
+                ->get()
+        );
+    }
+
    
   
 

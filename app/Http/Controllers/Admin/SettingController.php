@@ -17,7 +17,7 @@ class SettingController extends Controller
     }
     public function thirdParty(Request $request){
 
-        $settings = Setting::whereIn('group',['midtrans','aws','smtp'])->get()->mapWithKeys(fn ($item) => [$item->key => $item->value])->toArray();
+        $settings = Setting::whereIn('group',['midtrans','aws','smpt','google'])->get()->mapWithKeys(fn ($item) => [$item->key => $item->value])->toArray();
         return inertia('Admin/Settings/ThirdParty',compact('settings'));
     }
 

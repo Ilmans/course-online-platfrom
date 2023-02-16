@@ -16,21 +16,6 @@ function Nav() {
                       {__("Pembelajaran Anda")}
                   </Link>
               </li>
-
-              <li className="has-dropdown has-menu-child-item">
-                  <a href="#">
-                      Dashboard
-                      <i className="feather-chevron-down" />
-                  </a>
-                  <ul className="submenu">
-                      <li className="has-dropdown">
-                          <a href="#">Instructor Dashboard</a>
-                      </li>
-                      <li className="has-dropdown">
-                          <a href="#">Student Dashboard</a>
-                      </li>
-                  </ul>
-              </li>
           </ul>
       </nav>
   );

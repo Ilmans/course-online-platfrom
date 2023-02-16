@@ -29,10 +29,14 @@ class HomeController extends Controller
 
         $most_searched_courses = $request->user() ? Inertia::lazy(fn () =>  $this->logicCoursesRepository->coursesByUserSearch($request)) : null;
         $recomendedCourses =  $request->user() ? Inertia::lazy(fn () =>  $this->logicCoursesRepository->recomendedCourses($request)) : null;
+        $newestCourses = Inertia::lazy(function () { return  Cache::remember('newestCourses', 60 * 60 , function () {
+            return $this->courseRepository->newestCourses();
+        }); });
         return Inertia::render('Home', [
             'courses' =>  $courses,
             'most_searched_courses' => $most_searched_courses,
             'recomendedCourses' => $recomendedCourses,
+            'newestCourses' => $newestCourses,
 
         ]);
     }

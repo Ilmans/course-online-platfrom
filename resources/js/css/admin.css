@@ -392,6 +392,8 @@ a {
     left: 0;
     width: 260px;
     height: 100%;
+		overflow-y: auto;
+	
     background-color: #f7f8fa;
     background-clip: padding-box;
     border-right: 1px solid #e2e3e4;

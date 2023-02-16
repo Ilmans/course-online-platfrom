@@ -78,9 +78,9 @@ function MobileCategory({categories,show,setShow}) {
                           <div className="rbt-btn-wrapper mt--20">
                               <a
                                   className="rbt-btn btn-border-gradient radius-round btn-sm hover-transform-none w-100 justify-content-center text-center"
-                                  href="#"
+                                  href={route("courses.search")}
                               >
-                                  <span>Alur Belajar Lengkap</span>
+                                  <span>Jelajahi Semua Kursus</span>
                               </a>
                           </div>
                       </div>

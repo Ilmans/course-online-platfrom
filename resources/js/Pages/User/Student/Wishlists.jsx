@@ -6,6 +6,7 @@ import App from "../../../Layouts/App";
 import LeftBar from "../../../Layouts/Student/LeftBar";
 import { __ } from "../../../Libs/Lang";
 import ButtonWithConfirm from "../../../Components/ButtonWithConfirm";
+import NoData from "../../../Components/NoData";
 function Wishlists({ wishlists }) {
     return (
         <>
@@ -34,6 +35,12 @@ function Wishlists({ wishlists }) {
                                                 </div>
                                                 <div className="row g-5">
                                                     {/* Start Single Course  */}
+                                                    {wishlists.data.length ==
+                                                        0 && (
+                                                        <NoData
+                                                            button={false}
+                                                        />
+                                                    )}
                                                     {wishlists.data.map(
                                                         (wishlist) => (
                                                             <div
@@ -162,8 +169,15 @@ function Wishlists({ wishlists }) {
                                                                                         .course
                                                                                         .discount !=
                                                                                     null
-                                                                                        ? wishlist.course.discount.price && wishlist.course.discount.price.toLocaleString()
-                                                                                        : wishlist.course.price && wishlist.course.price.toLocaleString()}
+                                                                                        ? wishlist
+                                                                                              .course
+                                                                                              .discount
+                                                                                              .price &&
+                                                                                          wishlist.course.discount.price.toLocaleString()
+                                                                                        : wishlist
+                                                                                              .course
+                                                                                              .price &&
+                                                                                          wishlist.course.price.toLocaleString()}
                                                                                 </span>
                                                                                 <span className="off-price">
                                                                                     {wishlist

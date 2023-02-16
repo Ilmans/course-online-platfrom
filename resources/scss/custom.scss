@@ -562,3 +562,17 @@
 .ps-5 {
     padding-left: 5px;
 }
+
+
+.icon-search-for-mobile {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .icon-search-for-mobile {
+        display: block;
+    }
+    .icon-search-for-desktop {
+        display: none;
+    }
+}
