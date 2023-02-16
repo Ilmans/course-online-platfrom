@@ -23,6 +23,7 @@ function Topic({ category, filters, popularr, datac }) {
                 if (props.datac != undefined) {
                     setCourses(props.datac.results.data);
                 }
+
                 setLoading(false);
             },
         });
@@ -34,12 +35,10 @@ function Topic({ category, filters, popularr, datac }) {
         }, 0);
     }, []);
 
-    console.log(datac)
-    // if savefilters change
     useEffect(() => {
         setPage(1);
         setLoading(true);
-        filter(saveFilters, ["datac"], true);
+        filter(saveFilters, ["datac", "filters"], true);
     }, [saveFilters]);
 
     // // handle scroll if to filter area
@@ -138,22 +137,24 @@ function Topic({ category, filters, popularr, datac }) {
                                                             breakpoint: 1024,
                                                             settings: {
                                                                 slidesToShow: 4,
-                                                                slidesToScroll: 3,
+                                                                slidesToScroll: 1,
                                                                 infinite: true,
                                                                 dots: true,
                                                             },
                                                         },
+
+                                                        // tablet
                                                         {
-                                                            breakpoint: 700,
+                                                            breakpoint: 768,
                                                             settings: {
-                                                                slidesToShow: 1,
+                                                                slidesToShow: 2,
                                                                 slidesToScroll: 1,
                                                             },
                                                         },
                                                         {
                                                             breakpoint: 480,
                                                             settings: {
-                                                                slidesToShow: 2,
+                                                                slidesToShow: 1,
                                                                 slidesToScroll: 1,
                                                             },
                                                         },
