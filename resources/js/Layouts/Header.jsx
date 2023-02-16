@@ -9,7 +9,7 @@ import Nav from "../Components/Header/Nav";
 import UserNavMenu from "../Components/Header/UserNavMenu";
 import Logo from "../Components/Logo";
 import SearchDropdown from "../Components/SearchDropdown";
-import { __ } from "../Libs/lang";
+import { __ } from "../Libs/Lang";
 
 
 const Header = ({ headerTop = true }) => {
