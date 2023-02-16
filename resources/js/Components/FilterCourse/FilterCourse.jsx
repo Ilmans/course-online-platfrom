@@ -99,7 +99,7 @@ function FilterCourse({
                                     setKw(e.target.value);
                                 }}
                                 type="text"
-                                defaultValue={saveFilters.kw}
+                                setValue={saveFilters.kw}
                                 placeholder="Search Courses"
                             />
                             <button className="search-btn">

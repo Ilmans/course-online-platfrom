@@ -1,8 +1,7 @@
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import Skeleton from "react-loading-skeleton";
 import SingleCourse from "../Components/SingleCourse";
-import useLoading from "../Hooks/UseLoading";
 import App from "../Layouts/App";
 import { __ } from "../Libs/lang";
 import Slider from "react-slick";
@@ -10,10 +9,35 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Toaster from "../Components/Libs/Toaster";
 import HeadSeo from "../Components/HeadSeo";
-import AbsoluteLoad from "../Components/AbsoluteLoad";
 import { Link, router } from "@inertiajs/react";
 import CourseLoad from "../Components/CourseLoad";
+const responsiveSlider = [
+    {
+        breakpoint: 1024,
+        settings: {
+            slidesToShow: 4,
+            slidesToScroll: 1,
+            infinite: true,
+            dots: true,
+        },
+    },
 
+    // tablet
+    {
+        breakpoint: 768,
+        settings: {
+            slidesToShow: 2,
+            slidesToScroll: 1,
+        },
+    },
+    {
+        breakpoint: 480,
+        settings: {
+            slidesToShow: 1,
+            slidesToScroll: 1,
+        },
+    },
+];
 function Home({
     courses,
     most_searched_courses,
@@ -130,31 +154,7 @@ function Home({
                                                 cssEase="linear"
                                                 arrows={true}
                                                 slidesToShow={4}
-                                                responsive={[
-                                                    {
-                                                        breakpoint: 1024,
-                                                        settings: {
-                                                            slidesToShow: 4,
-                                                            slidesToScroll: 3,
-                                                            infinite: true,
-                                                            dots: true,
-                                                        },
-                                                    },
-                                                    {
-                                                        breakpoint: 700,
-                                                        settings: {
-                                                            slidesToShow: 1,
-                                                            slidesToScroll: 1,
-                                                        },
-                                                    },
-                                                    {
-                                                        breakpoint: 480,
-                                                        settings: {
-                                                            slidesToShow: 2,
-                                                            slidesToScroll: 1,
-                                                        },
-                                                    },
-                                                ]}
+                                                responsive={responsiveSlider}
                                             >
                                                 {courses.data.map(
                                                     (course, index) => (
@@ -242,31 +242,9 @@ function Home({
                                                         cssEase="linear"
                                                         arrows={true}
                                                         slidesToShow={4}
-                                                        responsive={[
-                                                            {
-                                                                breakpoint: 1024,
-                                                                settings: {
-                                                                    slidesToShow: 4,
-                                                                    slidesToScroll: 3,
-                                                                    infinite: true,
-                                                                    dots: true,
-                                                                },
-                                                            },
-                                                            {
-                                                                breakpoint: 700,
-                                                                settings: {
-                                                                    slidesToShow: 1,
-                                                                    slidesToScroll: 1,
-                                                                },
-                                                            },
-                                                            {
-                                                                breakpoint: 480,
-                                                                settings: {
-                                                                    slidesToShow: 2,
-                                                                    slidesToScroll: 1,
-                                                                },
-                                                            },
-                                                        ]}
+                                                        responsive={
+                                                            responsiveSlider
+                                                        }
                                                     >
                                                         {most_searched_courses.courses.data.map(
                                                             (course, index) => (
@@ -353,31 +331,9 @@ function Home({
                                                         cssEase="linear"
                                                         arrows={true}
                                                         slidesToShow={4}
-                                                        responsive={[
-                                                            {
-                                                                breakpoint: 1024,
-                                                                settings: {
-                                                                    slidesToShow: 4,
-                                                                    slidesToScroll: 3,
-                                                                    infinite: true,
-                                                                    dots: true,
-                                                                },
-                                                            },
-                                                            {
-                                                                breakpoint: 700,
-                                                                settings: {
-                                                                    slidesToShow: 1,
-                                                                    slidesToScroll: 1,
-                                                                },
-                                                            },
-                                                            {
-                                                                breakpoint: 480,
-                                                                settings: {
-                                                                    slidesToShow: 2,
-                                                                    slidesToScroll: 1,
-                                                                },
-                                                            },
-                                                        ]}
+                                                        responsive={
+                                                            responsiveSlider
+                                                        }
                                                     >
                                                         {recomendedCourses.data.map(
                                                             (course, index) => (
