@@ -11,20 +11,48 @@ import VideoPreview from "../../Components/VideoPreview";
 import App from "../../Layouts/App";
 import { __ } from "../../Libs/Lang";
 import Breadcrumb from "./Breadcrumb";
-function Show({ course, content, instructor, moreCourse, reviews, can,url_preview ,label}) {
+import CourseLoad from "../../Components/CourseLoad";
+function Show({
+    course,
+    content,
+    instructor,
+    moreCourse,
+    reviews,
+    can,
+    url_preview,
+    label,
+    similiarCourses,
+}) {
     const { data } = course;
 
-    const [similiarCourses, setSimiliarCourses] = useState([]);
+    // const [similiarCourses, setSimiliarCourses] = useState([]);
+
     useEffect(() => {
-        router.reload({
-            only: ["similiarCourses"],
-            onSuccess: (data) => {
-                setSimiliarCourses(data.props.similiarCourses.data);
-            },
-        });
+        // detect scroll if to #similiarCourses
+        const similiarCourses = document.getElementById("similiarcourses");
+        const similiarCoursesTop = similiarCourses.offsetTop;
+        const similiarCoursesHeight = similiarCourses.offsetHeight;
+        const similiarCoursesBottom =
+            similiarCoursesTop + similiarCoursesHeight;
+        const similiarCoursesOffset = similiarCoursesBottom - 100;
+
+        const handleScroll = () => {
+            const scrollY = window.scrollY;
+            if (scrollY >= similiarCoursesOffset) {
+                router.reload({
+                    only: ["similiarCourses"],
+                    onSuccess: (data) => {
+                        //  setSimiliarCourses(data.props.similiarCourses.data);
+                    },
+                });
+            } else {
+                // similiarCourses.classList.remove("sticky");
+            }
+        };
+
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
     }, []);
-
-
 
     return (
         <>
@@ -195,7 +223,7 @@ function Show({ course, content, instructor, moreCourse, reviews, can,url_previe
                         </div>
 
                         {/* similiar courses */}
-                        <div>
+                        <div id="similiarcourses">
                             <div className="rbt-separator-mid">
                                 <div className="container">
                                     <hr className="rbt-separator m-0" />
@@ -216,13 +244,19 @@ function Show({ course, content, instructor, moreCourse, reviews, can,url_previe
                                         </h4>
                                     </div>
                                     <div className="row g-5">
-                                        {similiarCourses.map((item, index) => (
-                                            <SingleCourse
-                                                responsive="col-lg-3 col-md-6 col-sm-6 col-12"
-                                                key={index}
-                                                course={item}
-                                            />
-                                        ))}
+                                        {similiarCourses == undefined && (
+                                            <CourseLoad count={4} />
+                                        )}
+                                        {similiarCourses !== undefined &&
+                                            similiarCourses.data.map(
+                                                (item, index) => (
+                                                    <SingleCourse
+                                                        responsive="col-lg-3 col-md-6 col-sm-6 col-12"
+                                                        key={index}
+                                                        course={item}
+                                                    />
+                                                )
+                                            )}
                                     </div>
                                 </div>
                             </div>

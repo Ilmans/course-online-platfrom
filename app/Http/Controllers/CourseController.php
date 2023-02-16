@@ -11,7 +11,7 @@ use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
-
+use Inertia\Inertia;
 
 class CourseController extends Controller
 {
@@ -35,7 +35,7 @@ class CourseController extends Controller
             app()->make('App\Http\Repositories\ActivityRepository')->save($request, 'view', $data);
         }
       
-        $similiarCourses = fn () => $this->courseRepository->similiarCourses($course);
+        $similiarCourses = Inertia::lazy(fn () => $this->courseRepository->similiarCourses($course));
         $content = Cache::rememberForever('content'.$course->id, function ()use($course){
             return app()->make('App\Http\Repositories\VideoRepository')->formatVideosBySection($course->videos);
         }) ;
