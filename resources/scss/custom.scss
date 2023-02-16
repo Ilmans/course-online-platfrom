@@ -148,7 +148,6 @@
 }
 
 
-//  input
  .invalid-message {
   color: var(--color-danger);
   font-size: 12px;
@@ -161,7 +160,7 @@
   background-color: transparent;
 }
 
-// instructor area
+
 .wrapper-ins {
   display: flex;
   flex-direction: row;
@@ -206,15 +205,15 @@
   overflow-y: auto;
 }
 
-// input invalid
+
 .rbt-form-group .invalid {
   border-color: var(--color-danger);
 }
-// hover
+
 .rbt-form-group .invalid:hover {
   border-color: var(--color-danger);
 }
-// focus
+
 .rbt-form-group .invalid:focus {
   border-color: var(--color-danger);
 }
@@ -225,7 +224,7 @@
   
 }
 
-// 
+
 .newline-4 {
   display : flex;
   flex-direction: column;
@@ -234,7 +233,7 @@
 
 
 
-// popup need confirm
+
 .popup-need-confirm {
   position: fixed;
   top: 0;
@@ -390,7 +389,7 @@
 }
 
 .modal-review .content {
-  // center
+
   margin: auto;
   background-color: white;
   position: relative;
