@@ -34,7 +34,7 @@ class RouteServiceProvider extends ServiceProvider
                 ->group(base_path('routes/api.php'));
 
                 Route::prefix('admin')
-                    ->middleware(['web','admin'])
+                    ->middleware(['web'])
                     ->group(base_path('routes/admin.php')
                 );
                 
