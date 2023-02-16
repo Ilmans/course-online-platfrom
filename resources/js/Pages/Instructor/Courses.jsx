@@ -6,26 +6,28 @@ import useLoading from "../../Hooks/useLoading";
 import BreadCrumb from "../../Components/Dashboard/BreadCrumb";
 import AbsoluteLoad from "../../Components/AbsoluteLoad";
 import { debounce } from "lodash";
-function Courses({ filters }) {
-    const [courses, setCourses] = React.useState([]);
+function Courses({ filters, coursesdata }) {
+    const [courses, setCourses] = React.useState(coursesdata.data);
     const [saveFilters, setSaveFilters] = React.useState(filters);
     const [loading, setLoading] = useState(false);
     const getData = (params) => {
         setCourses([]);
         router.reload({
             data: params,
-            only: ["courses", "filters"],
+            only: ["coursesdata", "filters"],
 
             onSuccess: (data) => {
-                setCourses(data.props.courses.data);
+                setCourses(data.props.coursesdata.data);
                 setLoading(false);
             },
         });
     };
-    useEffect(() => {
-        setLoading(true);
-        getData();
-    }, []);
+    // useEffect(() => {
+    //     if (!courses.length) {
+    //         setLoading(true);
+    //         getData();
+    //     }
+    // }, []);
     const [showPopup, setShowPopup] = React.useState(false);
     const { data, setData, post, errors, processing, reset } = useForm({
         name: "",
@@ -43,8 +45,10 @@ function Courses({ filters }) {
 
     /// search or filter
     useEffect(() => {
-        setLoading(true);
-        getData(saveFilters);
+        if (saveFilters != filters) {
+            setLoading(true);
+            getData(saveFilters);
+        }
     }, [saveFilters]);
 
     const search = useCallback(

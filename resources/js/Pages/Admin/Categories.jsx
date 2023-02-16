@@ -8,7 +8,7 @@ import ButtonWithConfirm from "../../Components/ButtonWithConfirm";
 import Toaster from "../../Components/Libs/Toaster";
 import { router, useForm } from "@inertiajs/react";
 
-function Categories({ categories }) {
+function Categories({ categories, parents }) {
     const { data, setData, processing, post, errors } = useForm({
         name: "",
         parent_id: 0,
@@ -88,20 +88,12 @@ function Categories({ categories }) {
                                                     {" "}
                                                     {__("Tanpa Parent")}{" "}
                                                 </option>
-                                                {categories.data
-                                                    .filter(
-                                                        (category) =>
-                                                            category.parent_id ===
-                                                            null
-                                                    )
-                                                    .map((category) => (
-                                                        <option
-                                                            value={category.id}
-                                                        >
-                                                            {" "}
-                                                            {category.name}{" "}
-                                                        </option>
-                                                    ))}
+                                                {parents.map((category) => (
+                                                    <option value={category.id}>
+                                                        {" "}
+                                                        {category.name}{" "}
+                                                    </option>
+                                                ))}
                                             </select>
                                         </div>
                                         <div className="col-12">
