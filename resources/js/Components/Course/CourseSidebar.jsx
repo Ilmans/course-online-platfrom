@@ -1,6 +1,6 @@
 import { Link, router, usePage } from "@inertiajs/react";
 import React from "react";
-import { __ } from "../../Libs/lang";
+import { __ } from "../../Libs/Lang";
 import VideoPreview from "../VideoPreview";
 
 function CourseSidebar({ url_preview, course, can }) {

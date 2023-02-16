@@ -1,6 +1,6 @@
 import { Link } from "@inertiajs/react";
 import React, { useEffect, useState } from "react";
-import { __ } from "../../Libs/lang";
+import { __ } from "../../Libs/Lang";
 import FormReview from "../../Pages/User/Student/FormReview";
 import RatingStar from "../RatingStar";
 import AllReviews from "./AllReviews";
