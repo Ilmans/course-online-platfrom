@@ -20,9 +20,7 @@ class UsersSeeder extends Seeder
                 'username' => 'admin',
                 'first_name' => 'Ilman',
                 'last_name' => 'Sunan',
-              
                 'email' => 'ilmansunanuddin2@gmail.com',
-                //image inisial name
                 'image' => 'https://ui-avatars.com/api/?name=Ilman+Sunan&background=0D8ABC&color=fff',
                 'password' => bcrypt('12345678'),
             ],
