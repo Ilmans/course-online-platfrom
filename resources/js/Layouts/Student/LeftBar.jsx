@@ -1,6 +1,6 @@
 import { Link, usePage } from "@inertiajs/react";
 import React from "react";
-import { __ } from "../../Libs/lang";
+import { __ } from "../../Libs/Lang";
 
 function LeftBar() {
     const { user } = usePage().props;
