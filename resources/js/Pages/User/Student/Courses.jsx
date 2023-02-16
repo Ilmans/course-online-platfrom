@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import App from "@/Layouts/App";
-import { __ } from "../../../Libs/lang";
+import { __ } from "../../../Libs/Lang";
 import { Link, router } from "@inertiajs/react";
 import SkeletonCourse from "@/Components/SkeletonCourse";
 import SingleEnrolledCourse from "../../../Components/SingleEnrolledCourse";
