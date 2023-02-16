@@ -7,7 +7,7 @@ import useLoading from "@/Hooks/useLoading";
 import AbsoluteLoad from "../../../Components/AbsoluteLoad";
 import { router } from "@inertiajs/react";
 import InstructorArea from "../../../Components/Course/InstructorArea";
-import { __ } from "../../../Libs/lang";
+import { __ } from "../../../Libs/Lang";
 import PlayVideo from "./PlayVideo";
 function Learn({ content, video, course, next, instructor, info_review_user }) {
     const loading = useLoading([]);
