@@ -39,6 +39,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class,'index'] )->name('home');
 Route::get('/user/{user:username}', ShowProfileController::class)->name('user.show');
+ Route::get('/_/get_reviews/{id}/{type}', [UserReviewController::class,'getReviews'] )->name('reviews.get');
 Route::middleware('guest')->group(function () {
     Route::get('/login', [App\Http\Controllers\Auth\LoginController::class,'index'])->name('login');
     Route::post('/login', [LoginController::class,'authenticate'])->name('authenticate');
@@ -93,7 +94,7 @@ Route::middleware('auth')->group(function () {
     Route::post('password/update', [UserSettingController::class,'updatePassword'] )->name('user.password.update');
     // submit review
     Route::post('/submit/review', [UserReviewController::class,'store'] )->name('review.store');
-    Route::get('/_/get_reviews/{id}/{type}', [UserReviewController::class,'getReviews'] )->name('reviews.get');
+   
     // instructor
     Route::get('/instructor/dashboard',[DashboardController::class,'index'])->name('instructor.dashboard')->middleware('instructor');
     Route::get('/instructor/courses',[InstructorController::class,'courses'])->name('instructor.courses')->middleware('instructor');
