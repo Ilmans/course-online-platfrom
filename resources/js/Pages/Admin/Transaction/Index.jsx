@@ -1,5 +1,5 @@
 import React, { useCallback } from "react";
-import BreadCrumb from "../../../Components/Dashboard/Breadcrumb";
+import BreadCrumb from "../../../Components/Dashboard/BreadCrumb";
 import HeadSeo from "../../../Components/HeadSeo";
 import Admin from "../../../Layouts/Admin";
 import { __ } from "../../../Libs/Lang";
