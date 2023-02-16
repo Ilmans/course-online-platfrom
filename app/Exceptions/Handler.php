@@ -55,6 +55,7 @@ class Handler extends ExceptionHandler
     {
         $response = parent::render($request, $e);
 
+       
     if (in_array($response->status(), [500, 503, 404, 403])) {
         $share = new HandleInertiaRequests();
         Inertia::share($share->share($request));

@@ -37,6 +37,12 @@ class Video extends Model
 
     public function getUrlAttribute($value)
     {
+        if($value = 'demovideo.mp4'){
+        
+            $url = url('assets/videodemo/' . $value);
+            
+            return $url;
+        }
         if($value != null){
             return Storage::disk('s3')->temporaryUrl('video-courses/' . $this->course_id .  '/' . $value , now()->addMinutes(5));
         }

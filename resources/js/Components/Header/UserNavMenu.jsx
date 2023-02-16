@@ -14,7 +14,7 @@ function UserNavMenu({ user }) {
                         <span className="name">{user.name}</span>
                         <a
                             className="rbt-btn-link color-primary"
-                            href="profile.html"
+                            href={route("user.show", user.username)}
                         >
                             View Profile
                         </a>
@@ -35,7 +35,7 @@ function UserNavMenu({ user }) {
                     </li>
 
                     <li>
-                        <Link href={route('student.order.histories')}>
+                        <Link href={route("student.order.histories")}>
                             <i className="feather-clock" />
                             <span>{__("Riwayat Transaksi")}</span>
                         </Link>

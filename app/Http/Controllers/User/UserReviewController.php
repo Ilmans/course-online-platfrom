@@ -45,7 +45,7 @@ class UserReviewController extends Controller
                     ],
                     'rating' => $item->rating,
                     'review' => $item->review,
-                    'created_at' => $item->created_at->diffForHumans(),
+                    'created_at' => $item->created_at,
                 ];
           
         });

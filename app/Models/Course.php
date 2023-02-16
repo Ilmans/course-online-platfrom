@@ -49,9 +49,12 @@ class Course extends Model
     
     public function getThumbnailAttribute($value)
     {
-        if (filter_var($value, FILTER_VALIDATE_URL)) {
+
+        // is url
+        if (strpos($value, 'http') !== false) {
             return $value;
         }
+        
         return $value ? Storage::disk('s3')->temporaryUrl('thumbnail-course/' . $this->id . '/' . $value , now()->addMinutes(75)) : null;
     }
     // end acessor

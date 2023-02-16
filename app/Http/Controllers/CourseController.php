@@ -24,6 +24,7 @@ class CourseController extends Controller
     public function show($slug,Request $request)
     {
         $course = $this->courseRepository->singleCourse($slug);
+      
         $can = [
             'learn' =>  $request->user() ? $request->user()->can('learn', $course) : false,
         ];
@@ -45,7 +46,7 @@ class CourseController extends Controller
             'percentage' => $reviewsRepository->percentageRating($course),
             'featured' => $reviewsRepository->featuredReviews($course),
         ];
-        $url_preview = $course->videos->where('is_preview', true)->first()->url;
+        $url_preview = $course->videos->where('is_preview', true)->first() ? $course->videos->where('is_preview', true)->first()->url : null;
      
         $course = Cache::rememberForever('singleCourse'.$course->id,fn() => CoursesResource::make($course) );
         $label = $this->courseRepository->getLabelCourse($course);
