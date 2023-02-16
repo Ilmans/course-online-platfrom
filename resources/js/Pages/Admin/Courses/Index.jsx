@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import BreadCrumb from "../../../Components/Dashboard/Breadcrumb";
+import BreadCrumb from "../../../Components/Dashboard/BreadCrumb";
 import HeadSeo from "../../../Components/HeadSeo";
 import Toaster from "../../../Components/Libs/Toaster";
 import Admin from "../../../Layouts/Admin";
