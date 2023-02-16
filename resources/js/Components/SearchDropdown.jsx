@@ -1,14 +1,29 @@
 import { Link, router, usePage } from "@inertiajs/react";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { __ } from "../Libs/Lang";
 import RatingStar from "./RatingStar";
 
 function SearchDropdown({ showDropdownSearch, setShowDropdownSearch }) {
     const { popularCoursesGlobal } = usePage().props;
     const [keyword, setKeyword] = useState("");
+    const areasearch = useRef();
+
+    // detect click outside the search dropdown / this e
+    React.useEffect(() => {
+        const handleClickOutside = (e) => {
+            if (areasearch.current && !areasearch.current.contains(e.target)) {
+                setShowDropdownSearch(false);
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, [areasearch]);
 
     return (
         <div
+            ref={areasearch}
             className={`rbt-search-dropdown  ${
                 showDropdownSearch ? "active" : ""
             } `}
@@ -29,10 +44,12 @@ function SearchDropdown({ showDropdownSearch, setShowDropdownSearch }) {
                                 value={keyword}
                                 onChange={(e) => setKeyword(e.target.value)}
                                 type="text"
-                                placeholder={__('Apa yang ingin kamu pelajari?')}
+                                placeholder={__(
+                                    "Apa yang ingin kamu pelajari?"
+                                )}
                             />
                             <div className="submit-btn">
-                                <button 
+                                <button
                                     type="submit"
                                     className="rbt-btn btn-gradient btn-md"
                                 >
@@ -55,7 +72,10 @@ function SearchDropdown({ showDropdownSearch, setShowDropdownSearch }) {
                     </div>
                     {/* Start Single Card  */}
                     {popularCoursesGlobal.data.map((course) => (
-                        <div key={course.id} className="col-lg-3 col-md-4 col-sm-6 col-12">
+                        <div
+                            key={course.id}
+                            className="col-lg-3 col-md-4 col-sm-6 col-12"
+                        >
                             <div className="rbt-card variation-01 rbt-hover">
                                 <div className="rbt-card-img">
                                     <Link

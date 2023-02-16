@@ -44,6 +44,7 @@ function SingleCourse({ course, responsive, ...props }) {
                         </div>
                         <div className="rbt-bookmark-btn">
                             <Link
+                                as="button"
                                 method="post"
                                 className="rbt-round-btn a"
                                 title="Bookmark"

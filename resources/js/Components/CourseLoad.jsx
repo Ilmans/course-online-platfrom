@@ -7,6 +7,7 @@ function CourseLoad({ count, responsive = null }) {
         <>
             {[...Array(count)].map((e, i) => (
                 <div
+                key={i}
                     className={` ${
                         responsive != null
                             ? responsive

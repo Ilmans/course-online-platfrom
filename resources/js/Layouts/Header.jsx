@@ -71,14 +71,14 @@ const Header = ({ headerTop = true }) => {
                                 {/* Navbar Icons */}
                                 <ul className="quick-access">
                                     <li className="access-icon">
-                                        <div class="rbt-search-field icon-search-for-desktop">
+                                        <div className="rbt-search-field icon-search-for-desktop">
                                             <div
                                                 onClick={() => {
                                                     setShowDropdownSearch(
                                                         (prev) => !prev
                                                     );
                                                 }}
-                                                class="search-field"
+                                                className="search-field"
                                             >
                                                 <input
                                                     autoFocus
@@ -87,10 +87,10 @@ const Header = ({ headerTop = true }) => {
                                                     placeholder="Search Course "
                                                 />
                                                 <button
-                                                    class="rbt-round-btn serach-btn"
+                                                    className="rbt-round-btn serach-btn"
                                                     type="submit"
                                                 >
-                                                    <i class="feather-search"></i>
+                                                    <i className="feather-search"></i>
                                                 </button>
                                             </div>
                                         </div>
