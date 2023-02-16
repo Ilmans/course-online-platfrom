@@ -44,8 +44,6 @@ function Home({
     recomendedCourses,
     newestCourses,
 }) {
-    const mostSearchRef = React.useRef();
-
     const reload = (only) => {
         router.reload({
             only: only,

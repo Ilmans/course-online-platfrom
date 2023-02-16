@@ -167,7 +167,7 @@ function ContentList({
 
                                                             <div className="course-content-right">
                                                                 {!onlyTitle && (
-                                                                    <span class="min-lable">
+                                                                    <span className="min-lable">
                                                                         {
                                                                             video.duration
                                                                         }
@@ -186,9 +186,9 @@ function ContentList({
                                                                                             video.url
                                                                                         );
                                                                                     }}
-                                                                                    class="rbt-badge no-outline  variation-03 bg-primary-opacity"
+                                                                                    className="rbt-badge no-outline  variation-03 bg-primary-opacity"
                                                                                 >
-                                                                                    <i class="feather-eye"></i>{" "}
+                                                                                    <i className="feather-eye"></i>{" "}
                                                                                     Preview
                                                                                 </button>
                                                                             </>

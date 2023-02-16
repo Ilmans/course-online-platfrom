@@ -133,7 +133,7 @@ function Show({
                                                 {JSON.parse(
                                                     data.requirements
                                                 ).map((item, i) => (
-                                                    <li>
+                                                    <li key={i}>
                                                         <i className="feather-check" />
                                                         {item}
                                                     </li>

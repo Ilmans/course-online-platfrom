@@ -59,7 +59,7 @@ function UserNavMenu({ user }) {
                         </Link>
                     </li>
                     <li>
-                        <Link method="post" href={route("logout")}>
+                        <Link as="button" method="post" href={route("logout")}>
                             <i className="feather-log-out" />
                             <span>Logout</span>
                         </Link>
