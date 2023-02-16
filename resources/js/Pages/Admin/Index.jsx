@@ -192,7 +192,7 @@ function Index({ summary, courses_count, grafiktransactions }) {
                     </div>
                 </div>
                 {/*end row*/}
-                <div className="row row-cols-1 row-cols-lg-4 radial-charts g-4">
+                {/* <div className="row row-cols-1 row-cols-lg-4 radial-charts g-4">
                     <div className="col">
                         <div className="card rounded-4">
                             <div className="card-body">
@@ -267,9 +267,9 @@ function Index({ summary, courses_count, grafiktransactions }) {
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> */}
                 {/*end row*/}
-                <div className="row">
+                {/* <div className="row">
                     <div className="col-12 col-lg-12 col-xl-12 d-flex">
                         <div className="card rounded-4 w-100">
                             <div className="card-body">
@@ -499,70 +499,9 @@ function Index({ summary, courses_count, grafiktransactions }) {
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> */}
                 {/*end row*/}
-                <div className="row row-cols-1 row-cols-lg-3">
-                    <div className="col">
-                        <div className="card rounded-4">
-                            <div className="card-body">
-                                <div className="d-flex align-items-center justify-content-between mb-3">
-                                    <div className>
-                                        <h4 className="mb-0">24.5K</h4>
-                                        <p className="mb-0">
-                                            Facebook Followers
-                                        </p>
-                                    </div>
-                                    <div className="fs-2 text-facebook">
-                                        <i className="bi bi-facebook" />
-                                    </div>
-                                </div>
-                                <div id="chart7" />
-                            </div>
-                        </div>
-                    </div>
-                    <div className="col">
-                        <div className="card rounded-4">
-                            <div className="card-body">
-                                <div className="d-flex align-items-center justify-content-between mb-3">
-                                    <div className>
-                                        <h4 className="mb-0">37.8K</h4>
-                                        <p className="mb-0">
-                                            Twitter Followers
-                                        </p>
-                                    </div>
-                                    <div className="fs-2 text-twitter">
-                                        <i className="bi bi-twitter" />
-                                    </div>
-                                </div>
-                                <div id="chart8" />
-                            </div>
-                        </div>
-                    </div>
-                    <div className="col">
-                        <div className="card rounded-4">
-                            <div className="card-body">
-                                <div className="d-flex align-items-center justify-content-between mb-3">
-                                    <div className>
-                                        <h4 className="mb-0">56.9K</h4>
-                                        <p className="mb-0">
-                                            Youtube Subscribers
-                                        </p>
-                                    </div>
-                                    <div className="fs-2 text-youtube">
-                                        <i className="bi bi-youtube" />
-                                    </div>
-                                </div>
-                                <div id="chart9" />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                {/*end row*/}
-             
-                {/*end row*/}
-
-                {/*end page main*/}
-                {/*start overlay*/}
+               
                 <div className="overlay nav-toggle-icon" />
                 {/*end overlay*/}
                 {/*Start Back To Top Button*/}

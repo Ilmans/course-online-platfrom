@@ -13,7 +13,8 @@ class PayoutController extends Controller
         $payouts = $request->user()->payouts()->latest()->paginate(10)->withQueryString();
        // get 10 last history and distinct bank account number
         $tenLastHistory = $request->user()->payouts()->latest()->take(10)->get()->unique('bank_account_number');
-        return inertia('Instructor/Payouts',compact('payouts','tenLastHistory'));
+        $balance = $request->user()->balance;
+        return inertia('Instructor/Payouts',compact('payouts','tenLastHistory','balance'));
     }
 
     public function request(Request $request){
