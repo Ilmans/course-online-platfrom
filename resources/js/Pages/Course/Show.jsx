@@ -9,7 +9,7 @@ import Overview from "../../Components/Course/Overview";
 import SingleCourse from "../../Components/SingleCourse";
 import VideoPreview from "../../Components/VideoPreview";
 import App from "../../Layouts/App";
-import { __ } from "../../Libs/lang";
+import { __ } from "../../Libs/Lang";
 import Breadcrumb from "./Breadcrumb";
 function Show({ course, content, instructor, moreCourse, reviews, can,url_preview ,label}) {
     const { data } = course;
