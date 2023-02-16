@@ -21,9 +21,12 @@ use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Auth\LoginAdminController;
 use Illuminate\Support\Facades\Route;
 
 
+Route::get('/login',[LoginAdminController::class,'showLoginForm'])->name('admin.login');
+Route::post('/login',[LoginAdminController::class,'login'])->name('admin.login.action');
 Route::middleware(['auth','admin'])->group(function(){
     Route::get('/', [AdminController::class,'index'] )->name('admin.dashboard');
     // ajax
