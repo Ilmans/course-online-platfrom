@@ -10,27 +10,29 @@ import FormReview from "./FormReview";
 import LiTab from "../../../Components/LiTab";
 import Toaster from "../../../Components/Libs/Toaster";
 
-function Courses() {
-    const [activeCourses, setActiveCourses] = useState([]);
-    const [completedCourses, setCompletedCourses] = useState([]);
+function Courses({activeCourses,completedCourses}) {
+    // const [activeCourses, setActiveCourses] = useState([]);
+    // const [completedCourses, setCompletedCourses] = useState([]);
     const [loading, setLoading] = useState(true);
 
     // get data
-    const getData = () => {
-        setLoading(true);
-        router.reload({
-            only: ["activeCourses", "completedCourses"],
-            onSuccess: (results) => {
-                setActiveCourses(results.props.activeCourses);
-                setCompletedCourses(results.props.completedCourses);
-                console.log(results.props);
-                setLoading(false);
-            },
-        });
-    };
+    // const getData = () => {
+    //     setLoading(true);
+    //     router.reload({
+    //         only: ["activeCourses", "completedCourses"],
+    //         onSuccess: (results) => {
+    //             setActiveCourses(results.props.activeCourses);
+    //             setCompletedCourses(results.props.completedCourses);
+    //             console.log(results.props);
+    //             setLoading(false);
+    //         },
+    //     });
+    // };
     // get data on first render
     useEffect(() => {
-        getData();
+       setTimeout(() => {
+        setLoading(false)
+       },500)
     }, []);
 
     // popup review
@@ -61,7 +63,7 @@ function Courses() {
                     review={review}
                     showPopup={showPopup}
                     setShowPopup={setShowPopup}
-                    getData={getData}
+                  
                     setReview={setReview}
                 />
                 {/* end popup review */}

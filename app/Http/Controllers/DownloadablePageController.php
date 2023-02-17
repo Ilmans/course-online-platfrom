@@ -13,7 +13,7 @@ class DownloadablePageController extends Controller
     public function invoice (OrderHistory $orderHistory, Request $request){
          abort_if($orderHistory->user_id != auth()->id(),404);
          $orderHistory = $orderHistory->load('course','user');
-         return view('page.invoice',compact('orderHistory'));
+         return view('Page.Invoice',compact('orderHistory'));
     }
 
     public function certificate (Enrollment $enrollment , Request $request){
