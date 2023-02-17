@@ -22,6 +22,7 @@ function Tabs({ children, activeTab = 0, responsive, mid = false }) {
                     >
                         {children.map((child, index) => (
                             <li
+                                key={index}
                                 onClick={child.props.onClick}
                                 className="nav-item "
                                 role="presentation"
@@ -57,6 +58,7 @@ function Tabs({ children, activeTab = 0, responsive, mid = false }) {
                 >
                     {children.map((child, index) => (
                         <div
+                            key={index}
                             className={`tab-pane fade ${
                                 activeTabId == child.props.id
                                     ? "show active"

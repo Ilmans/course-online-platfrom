@@ -37,13 +37,15 @@ class VideoSeeder extends Seeder
              $i++;
              $duration = 0;
              $randomvideoinsection = rand(1, 5);
+             $videoorder = 0;
             for ($section = 0; $section <= 5; $section++){
                     for ($video = 0; $video <= $randomvideoinsection; $video++){
+                        $videoorder++
                         $videoModel = new Video();
                         $videoModel->section = 'Section ' . $section;
-                        $videoModel->title = 'Video ' . $video;
+                        $videoModel->title = 'Video ' . $videoorder;
                         $videoModel->description = 'Lorem ipsum dolor sit amet, consectetur adipiscing';
-                        $videoModel->slug = 'video-' . $video;
+                        $videoModel->slug = 'video-' . $videoorder;
                         $videoModel->url = 'demovideo.mp4';
                         // 20 minutes in second
                         $videoModel->duration = rand(300, 1200);

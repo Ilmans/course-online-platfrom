@@ -30,7 +30,7 @@ class CourseController extends Controller
        $this->authorize('learn', $course);
        
        $viewAs = $request->user()->id == $course->user_id ? 'instructor' : 'user';
-       $content = Inertia::lazy(fn() =>  $this->videoRepository->formatVideosBySection($this->videoRepository->getVideosByCourse($course,$viewAs)));
+       $content = fn() =>  $this->videoRepository->formatVideosBySection($this->videoRepository->getVideosByCourse($course,$viewAs));
        $video = $slugvideo == null ? $course->videos->first() : $course->videos->where('slug', $slugvideo)->first();
        abort_if($video == null, 404);
       

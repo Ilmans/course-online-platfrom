@@ -17,11 +17,14 @@ function Learn({ content, video, course, next, instructor, info_review_user }) {
         });
     };
 
-    useEffect(() => {
-        setTimeout(() => {
-            reload(["content"]);
-        }, 0);
-    }, []);
+    // useEffect(() => {
+    //     if (content === undefined) {
+
+    //         setTimeout(() => {
+    //             reload(["content"]);
+    //         }, 0);
+    //     }
+    // }, []);
 
     const [mobileShowContent, setMobileShowContent] = React.useState(false);
     return (
@@ -115,7 +118,7 @@ function Learn({ content, video, course, next, instructor, info_review_user }) {
                                     </button>
                                 </div>
                             </div>
-                            <div class="row g-5 mt-5">
+                            <div className="row g-5 mt-5">
                                 <Tabs activeTab={"aboutcourse"}>
                                     <Tabs.Tab
                                         title="Tentang Kursus"
