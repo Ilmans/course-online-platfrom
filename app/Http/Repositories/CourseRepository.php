@@ -12,7 +12,7 @@ class CourseRepository
     {
       
         return $courseQuery
-            ->with(['reviews', 'discount', 'instructor', 'categories'])
+            ->with(['reviews', 'discount', 'instructor', 'categories','videos'])
             ->withCount(['reviews', 'videos', 'students'])
             ->withSum('videos', 'duration');
     }
