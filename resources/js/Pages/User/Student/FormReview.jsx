@@ -36,6 +36,7 @@ function FormReview({
 
     const submitReview = () => {
         post(route("review.store"), {
+            replace : true,
             preserveState: true,
             preserveScroll: true,
             onSuccess: () => {},
