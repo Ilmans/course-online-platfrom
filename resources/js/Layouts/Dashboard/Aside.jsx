@@ -1,5 +1,6 @@
 import { Link, router, usePage } from "@inertiajs/react";
-import React from "react";
+import React, { useEffect } from "react";
+import route from "ziggy-js";
 import Logo from "../../Components/Logo";
 import { __ } from "../../Libs/Lang";
 function Aside({
@@ -9,6 +10,10 @@ function Aside({
     sidebarToggled,
 }) {
     const { config } = usePage().props;
+
+    useEffect(() => {
+        setSidebarToggled(false)
+    },[route().current()])
     return (
         <aside
             onMouseEnter={() => setSidebarHovered(true)}

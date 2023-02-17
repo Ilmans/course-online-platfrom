@@ -6,14 +6,14 @@ import Admin from "../../../Layouts/Admin";
 import Pagination from "../../../Components/Dashboard/Pagination";
 import { Link, router } from "@inertiajs/react";
 import { debounce } from "lodash";
-function Index({ category, filters }) {
-    const [dataCourses, setDataCourses] = useState([]);
+function Index({ category, filters ,courses}) {
+    const [dataCourses, setDataCourses] = useState(courses);
     const [saveFilters, setSaveFilters] = useState(filters);
-    const [Loading, setLoading] = useState(true);
+    const [Loading, setLoading] = useState(false);
 
     const getDataCourses = (params) => {
         setLoading(true);
-        setDataCourses([]);
+       
         router.reload({
             only: ["courses"],
             data: params,
@@ -39,12 +39,18 @@ function Index({ category, filters }) {
         500
     );
 
-    useEffect(() => {
-        getDataCourses();
-    }, []);
+    // useEffect(() => {
+    //     if(dataCourses == undefined){
+
+    //         getDataCourses();
+    //     }
+    // }, []);
 
     useEffect(() => {
-        getDataCourses(saveFilters);
+        if (saveFilters != filters){
+
+            getDataCourses(saveFilters);
+        }
     }, [saveFilters]);
     return (
         <>
@@ -66,6 +72,7 @@ function Index({ category, filters }) {
                                 </div>
                                 <input
                                     onChange={search}
+                                    defaultValue={saveFilters.kw}
                                     className="form-control ps-5"
                                     type="text"
                                     placeholder="search "

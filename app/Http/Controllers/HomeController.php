@@ -23,19 +23,13 @@ class HomeController extends Controller
     }
     public function index(Request $request)
     {
-       $courses = Inertia::lazy(function () { return  Cache::remember('popularCourses', 60 * 60 , function () {
+       $courses =  Cache::remember('popularCourses', 60 * 60 , function () {
             return $this->courseRepository->popularCourses();
-        }); });
+        });
 
-        $most_searched_courses = $request->user() ? Inertia::lazy(fn () =>   Cache::remember('most_searched_courses', 60 * 60 , function () use($request){
-           $this->logicCoursesRepository->coursesByUserSearch($request);
-        })) : null;
-        $recomendedCourses =  $request->user() ? Inertia::lazy(fn () =>  Cache::remember('recomendedCourses', 60 * 60 , function () use($request){
-            $this->logicCoursesRepository->recomendedCourses($request);
-        })) : null;
-        $newestCourses = Inertia::lazy(function () { return  Cache::remember('newestCourses', 60 * 60 , function () {
-            return $this->courseRepository->newestCourses();
-        }); });
+        $most_searched_courses = $request->user() ?   Cache::remember('most_searched_courses', 60 * 60 , fn() =>$this->logicCoursesRepository->coursesByUserSearch($request)) : null;
+        $recomendedCourses =  $request->user() ?   Cache::remember('recomendedCourses', 60 * 60 , fn () =>$this->logicCoursesRepository->recomendedCourses($request)) : null;
+        $newestCourses =  Cache::remember('newestCourses', 60 * 60 , fn () => $this->courseRepository->newestCourses()); 
         return Inertia::render('Home', [
             'courses' =>  $courses,
             'most_searched_courses' => $most_searched_courses,

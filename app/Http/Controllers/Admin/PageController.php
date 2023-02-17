@@ -22,13 +22,13 @@ class PageController extends Controller
     }
 
     public function store(Request $request){
+      
         $request->validate([
             'title' => 'required|string|min:4|unique:pages',
             'subtitle' => 'nullable|string|min:4',
             'status' => 'required|string|in:draft,published',
-            'details' => 'required|string|min:4',
+            'details' => 'required|min:4',
         ]);
-
         Page::create([
             'title' => $request->title,
             'slug' =>  Str::slug($request->title),

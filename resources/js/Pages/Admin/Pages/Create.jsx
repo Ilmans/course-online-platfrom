@@ -24,7 +24,7 @@ function Create() {
 
     const submit = (e) => {
         e.preventDefault();
-        post(route("admin.page.update", page.id), {
+        post(route("admin.page.store",), {
             preserveScroll: true,
             preserveState: true,
         });
@@ -60,7 +60,7 @@ function Create() {
                                         errors={errors}
                                         onChange={handleChanges}
                                         value={data.subtitle}
-                                        name={"title"}
+                                        name={"subtitle"}
                                     />
 
                                     <div className="col-12">
