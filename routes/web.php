@@ -83,14 +83,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/checkout/success/{OrderID}', [CheckoutController::class,'success'] )->name('course.checkout.success');
 
     Route::get('/_/profile_settings', [StudentController::class,'settings'] )->name('user.settings');
-    Route::post('profile_information/update', [StudentController::class,'updateProfileInformation'] )->name('user.profile-information.update');
+    Route::post('profile_information/update', [StudentController::class,'updateProfileInformation'] )->name('user.profile-information.update')->middleware('demo');
     // update profile photo
-    Route::post('profile_photo/update', [UserSettingController::class,'updateAvatar'] )->name('user.avatar.update');
-    Route::post('cover/update', [UserSettingController::class,'updateCover'] )->name('user.cover.update');
-    Route::post('social_links/update', [UserSettingController::class,'updateSocialLinks'] )->name('user.social_links.update');
-    Route::post('sign/update', [UserSettingController::class,'updateSign'] )->name('user.sign.update');
+    Route::post('profile_photo/update', [UserSettingController::class,'updateAvatar'] )->name('user.avatar.update')->middleware('demo');
+    Route::post('cover/update', [UserSettingController::class,'updateCover'] )->name('user.cover.update')->middleware('demo');
+    Route::post('social_links/update', [UserSettingController::class,'updateSocialLinks'] )->name('user.social_links.update')->middleware('demo');
+    Route::post('sign/update', [UserSettingController::class,'updateSign'] )->name('user.sign.update')->middleware('demo');
     // update password
-    Route::post('password/update', [UserSettingController::class,'updatePassword'] )->name('user.password.update');
+    Route::post('password/update', [UserSettingController::class,'updatePassword'] )->name('user.password.update')->middleware('demo');
     // submit review
     Route::post('/submit/review', [UserReviewController::class,'store'] )->name('review.store');
    
