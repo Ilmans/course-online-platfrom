@@ -40,6 +40,7 @@ class ContentController extends Controller
             $newdata = $this->manageCourseService->storeVideo($request,$course);
             Cache::forget('rejected-course-' . $course->id);
             return response()->json([
+                'error' => false,
                 'message' => 'Video ' . $request->title . ' berhasil diunggah',
                 'uploaded' => $newdata,
                 'total_duration' => convertSecondsTohuman($course->duration)

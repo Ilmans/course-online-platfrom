@@ -168,7 +168,7 @@ function Content({ cours, contents }) {
                                         {content.formvideo &&
                                             content.formvideo.map(
                                                 (formvideo, index) => (
-                                                    <>
+                                                    <div key={index}>
                                                         <UploadVideo
                                                             setCourse={
                                                                 setCourse
@@ -195,7 +195,7 @@ function Content({ cours, contents }) {
                                                                 removeFormVideo
                                                             }
                                                         />
-                                                    </>
+                                                    </div>
                                                 )
                                             )}
                                         <div className="row mt-4">

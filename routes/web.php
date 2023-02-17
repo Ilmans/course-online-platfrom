@@ -53,8 +53,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/reset_password', [ForgotPasswordController::class,'sendResetLinkEmail'])->name('password.email');
     Route::get('/reset_password/{token}', [ForgotPasswordController::class,'showResetForm'])->name('password.reset');
     Route::post('/reset_password/{token}', [ForgotPasswordController::class,'reset'])->name('password.update');
-
-    
+ 
 });
 Route::get('/contact_us', [PageController::class,'contactUs'] )->name('contact_us');
 Route::get('/{page:slug}', [PageController::class,'index'] )->name('page');
@@ -96,15 +95,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/submit/review', [UserReviewController::class,'store'] )->name('review.store');
    
     // instructor
-    Route::get('/instructor/dashboard',[DashboardController::class,'index'])->name('instructor.dashboard')->middleware('instructor');
-    Route::get('/instructor/courses',[InstructorController::class,'courses'])->name('instructor.courses')->middleware('instructor');
-    Route::post('instructor/course/create',[ManageCourseController::class,'store'])->name('instructor.course.store')->middleware('instructor');
+    Route::get('/instructor/dashboard',[DashboardController::class,'index'])->name('instructor.dashboard')->middleware('instructor')->middleware('demo');
+    Route::get('/instructor/courses',[InstructorController::class,'courses'])->name('instructor.courses')->middleware('instructor')->middleware('demo');
+    Route::post('instructor/course/create',[ManageCourseController::class,'store'])->name('instructor.course.store')->middleware('instructor')->middleware('demo');
 
-    Route::get('/instructor/payouts',[PayoutController::class,'index'])->name('instructor.payouts')->middleware('instructor');
-    Route::post('/instructor/payouts',[PayoutController::class,'request'])->name('instructor.payout.request')->middleware('instructor');
+    Route::get('/instructor/payouts',[PayoutController::class,'index'])->name('instructor.payouts')->middleware('instructor')->middleware('demo');
+    Route::post('/instructor/payouts',[PayoutController::class,'request'])->name('instructor.payout.request')->middleware('instructor')->middleware('demo');
 
 
-    Route::middleware('manage.contents')->group(function (
+    Route::middleware('manage.contents' , 'demo')->group(function (
     ) {
          Route::get('instructor/course/{course:id}/manage/basics',[ManageCourseController::class,'basics'])->name('instructor.course.basics');
          Route::get('instructor/course/{course:id}/manage/contents',[ManageCourseController::class,'contents'])->name('instructor.course.contents');
