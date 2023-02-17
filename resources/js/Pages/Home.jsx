@@ -52,9 +52,11 @@ function Home({
         });
     };
     useEffect(() => {
-        setTimeout(() => {
-            reload(["courses", "newestCourses"]);
-        }, 0);
+        if (courses === undefined && newestCourses === undefined) {
+            setTimeout(() => {
+                reload(["courses", "newestCourses"]);
+            }, 0);
+        }
     }, []);
 
     useEffect(() => {

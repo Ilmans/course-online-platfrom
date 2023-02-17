@@ -27,8 +27,12 @@ class HomeController extends Controller
             return $this->courseRepository->popularCourses();
         }); });
 
-        $most_searched_courses = $request->user() ? Inertia::lazy(fn () =>  $this->logicCoursesRepository->coursesByUserSearch($request)) : null;
-        $recomendedCourses =  $request->user() ? Inertia::lazy(fn () =>  $this->logicCoursesRepository->recomendedCourses($request)) : null;
+        $most_searched_courses = $request->user() ? Inertia::lazy(fn () =>   Cache::remember('most_searched_courses', 60 * 60 , function () use($request){
+           $this->logicCoursesRepository->coursesByUserSearch($request);
+        })) : null;
+        $recomendedCourses =  $request->user() ? Inertia::lazy(fn () =>  Cache::remember('recomendedCourses', 60 * 60 , function () use($request){
+            $this->logicCoursesRepository->recomendedCourses($request);
+        })) : null;
         $newestCourses = Inertia::lazy(function () { return  Cache::remember('newestCourses', 60 * 60 , function () {
             return $this->courseRepository->newestCourses();
         }); });
