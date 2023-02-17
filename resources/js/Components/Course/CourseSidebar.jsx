@@ -51,7 +51,7 @@ function CourseSidebar({ url_preview, course, can }) {
                                 </span>
                             </div>
                         </div>
-                        <div className="add-to-card-button mt--15">
+                        {/* <div className="add-to-card-button mt--15">
                             {!can.learn && (
                                 <Link
                                     className="rbt-btn btn-gradient icon-hover w-100 d-block text-center"
@@ -65,7 +65,7 @@ function CourseSidebar({ url_preview, course, can }) {
                                     </span>
                                 </Link>
                             )}
-                        </div>
+                        </div> */}
                         <div className="buy-now-btn mt--15">
                             <button
                                 onClick={buyOrLearn}
