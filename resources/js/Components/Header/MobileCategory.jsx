@@ -1,14 +1,15 @@
 import { Link } from '@inertiajs/react';
-import React, { useState } from 'react'
-
+import React, { useEffect, useRef, useState } from 'react'
 function MobileCategory({categories,show,setShow}) {
  
   const [activeCategory, setActiveCategory] = useState(0);
 
+  const [selectedCategory,setSelectedCategory] = useState(null);
+  
   return (
       <>
           {/* Start Side Vav */}
-          <div
+          <div 
               className={`rbt-offcanvas-side-menu popup-mobile-menu ${
                   show ? "active" : ""
               } rbt-category-sidemenu  `}
@@ -40,6 +41,9 @@ function MobileCategory({categories,show,setShow}) {
                                                   ? 0
                                                   : category.id;
                                           });
+                                          setSelectedCategory((prev) => {
+                                            return prev !== category ? category : null
+                                          })
                                       }}
                                       className={`${
                                           activeCategory === category.id
@@ -62,9 +66,15 @@ function MobileCategory({categories,show,setShow}) {
                                               {category.children.map(
                                                   (child, index) => (
                                                       <li key={index}>
-                                                          <Link href="#">
+                                                          <a href={
+                                                                    route(
+                                                                        "courses.topic",
+                                                                        selectedCategory != null ? category.slug : ''
+                                                                    ) +
+                                                                    `?&subcategorie=${child.id}`
+                                                                }>
                                                               {child.name}
-                                                          </Link>
+                                                          </a>
                                                       </li>
                                                   )
                                               )}

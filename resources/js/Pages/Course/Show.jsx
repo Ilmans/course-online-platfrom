@@ -26,7 +26,7 @@ function Show({
     const { data } = course;
 
     // const [similiarCourses, setSimiliarCourses] = useState([]);
-
+const [loadedSimiliar,setLoadedSimiliar] = useState(false);
     useEffect(() => {
         // detect scroll if to #similiarCourses
         const similiarCourses = document.getElementById("similiarcourses");
@@ -39,12 +39,16 @@ function Show({
         const handleScroll = () => {
             const scrollY = window.scrollY;
             if (scrollY >= similiarCoursesOffset) {
+
+            if(loadedSimiliar === false){
+
                 router.reload({
                     only: ["similiarCourses"],
                     onSuccess: (data) => {
-                        //  setSimiliarCourses(data.props.similiarCourses.data);
-                    },
+                        setLoadedSimiliar(true)
+                    }
                 });
+            }
             } else {
                 // similiarCourses.classList.remove("sticky");
             }
@@ -52,7 +56,7 @@ function Show({
 
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+    }, [loadedSimiliar]);
 
     return (
         <>

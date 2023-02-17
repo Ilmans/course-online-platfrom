@@ -42,7 +42,10 @@ function Index({ enrollments, filters }) {
     );
 
     useEffect(() => {
-        reload(saveFilters);
+        if(saveFilters != filters){
+
+            reload(saveFilters);
+        }
     }, [saveFilters]);
 
     const addEnrollments = (e) => {

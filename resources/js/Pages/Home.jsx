@@ -1,5 +1,5 @@
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Skeleton from "react-loading-skeleton";
 import SingleCourse from "../Components/SingleCourse";
 import App from "../Layouts/App";
@@ -44,36 +44,23 @@ function Home({
     recomendedCourses,
     newestCourses,
 }) {
-    const reload = (only) => {
-        router.reload({
-            only: only,
-            preserveScroll: true,
-            preserveState: true,
-        });
-    };
-    useEffect(() => {
-        if (courses === undefined && newestCourses === undefined) {
-            setTimeout(() => {
-                reload(["courses", "newestCourses"]);
-            }, 0);
-        }
-    }, []);
 
-    useEffect(() => {
-        if (courses !== undefined && most_searched_courses === undefined) {
-            setTimeout(() => {
-                reload(["most_searched_courses"]);
-            }, 500);
-        }
-        if (
-            most_searched_courses !== undefined &&
-            recomendedCourses === undefined
-        ) {
-            setTimeout(() => {
-                reload(["recomendedCourses"]);
-            }, 500);
-        }
-    }, [courses, most_searched_courses]);
+
+    const [popularLoaded,setPopularLoaded] = useState(true)
+
+
+   
+  useEffect(() => {
+    setTimeout(() => {
+
+        setPopularLoaded(false)
+    },500)
+  }, [popularLoaded]);
+
+  
+    
+
+  
     return (
         <>
             {/* Start Banner Area */}
@@ -88,7 +75,7 @@ function Home({
                     <div className="row mb--55 g-5 align-items-end">
                         <div className="col-lg-6 col-md-6 col-12">
                             <div className="section-title text-start">
-                                {courses == undefined ? (
+                                {popularLoaded ? (
                                     <>
                                         <Skeleton height={35} width={150} />
                                         <h4 className="title text-xl">
@@ -130,7 +117,7 @@ function Home({
                             marginTop: "-100px",
                         }}
                     >
-                        {courses == undefined ? (
+                        {popularLoaded ? (
                             <CourseLoad count={4} />
                         ) : (
                             <div className="col-lg-12">
@@ -190,8 +177,7 @@ function Home({
                                 <div className="col-lg-6 col-md-6 col-12">
                                     <div className="section-title text-start">
                                         <h4 className="title text-xl">
-                                            {most_searched_courses ===
-                                            undefined ? (
+                                            {most_searched_courses === undefined  ? (
                                                 <Skeleton count={2} />
                                             ) : (
                                                 <>
@@ -218,7 +204,7 @@ function Home({
                                     marginTop: "-100px",
                                 }}
                             >
-                                {most_searched_courses == undefined ? (
+                                {most_searched_courses === undefined ? (
                                     <CourseLoad count={4} />
                                 ) : (
                                     <div className="col-lg-12">
@@ -285,7 +271,7 @@ function Home({
                                 <div className="col-lg-6 col-md-6 col-12">
                                     <div className="section-title text-start">
                                         <h4 className="title text-xl">
-                                            {recomendedCourses === undefined ? (
+                                            { recomendedCourses === undefined ? (
                                                 <Skeleton count={2} />
                                             ) : (
                                                 <>
@@ -306,7 +292,7 @@ function Home({
                                     marginTop: "-100px",
                                 }}
                             >
-                                {recomendedCourses == undefined ? (
+                                {recomendedCourses === undefined ? (
                                     <CourseLoad count={4} />
                                 ) : (
                                     <div className="col-lg-12">
@@ -362,7 +348,7 @@ function Home({
                     )}
 
                     <div
-                        //
+                        id="newestCourses"
                         className="row mb--55 g-5 align-items-end "
                         style={{
                             marginTop: "100px",
@@ -371,7 +357,7 @@ function Home({
                         <div className="row mb--55 g-5 align-items-end">
                             <div className="col-lg-6 col-md-6 col-12">
                                 <div className="section-title text-start">
-                                    {newestCourses == undefined ? (
+                                    {newestCourses === undefined  ? (
                                         <>
                                             <Skeleton height={35} width={150} />
                                             <h4 className="title text-xl">
@@ -406,7 +392,7 @@ function Home({
                         <div className="col-lg-6 col-md-6 col-12">
                             <div className="section-title text-start">
                                 <h4 className="title text-xl">
-                                    {newestCourses === undefined ? (
+                                    { newestCourses === undefined  ? (
                                         <Skeleton count={2} />
                                     ) : (
                                         <>{__("Kursus terbaru : ")}</>
