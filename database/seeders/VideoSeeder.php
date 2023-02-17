@@ -40,7 +40,7 @@ class VideoSeeder extends Seeder
              $videoorder = 0;
             for ($section = 0; $section <= 5; $section++){
                     for ($video = 0; $video <= $randomvideoinsection; $video++){
-                        $videoorder++
+                        $videoorder++;
                         $videoModel = new Video();
                         $videoModel->section = 'Section ' . $section;
                         $videoModel->title = 'Video ' . $videoorder;
