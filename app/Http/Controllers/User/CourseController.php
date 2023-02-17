@@ -23,14 +23,12 @@ class CourseController extends Controller
     public function learn(Request $request,$slug, $slugvideo = null)
     {
        
-        $course = Course::with(['videos' => function($q){
-            $q->orderBy('order_num', 'asc');
-        } ])->with('instructor')->where('slug', $slug)->firstOrFail();
+        $course = Course::with(['videos','instructor'])->where('slug', $slug)->firstOrFail();
     
        $this->authorize('learn', $course);
        
        $viewAs = $request->user()->id == $course->user_id ? 'instructor' : 'user';
-       $content = fn() =>  $this->videoRepository->formatVideosBySection($this->videoRepository->getVideosByCourse($course,$viewAs));
+       $content =   $this->videoRepository->formatVideosBySection($this->videoRepository->getVideosByCourse($course,$viewAs));
        $video = $slugvideo == null ? $course->videos->first() : $course->videos->where('slug', $slugvideo)->first();
        abort_if($video == null, 404);
       

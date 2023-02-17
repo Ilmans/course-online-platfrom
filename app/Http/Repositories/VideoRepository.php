@@ -20,7 +20,7 @@ class VideoRepository {
         }
         return $course->videos()->with(['progress' => function($q){
             $q->where('user_id', auth()->user()->id);
-        }])->orderBy('order_num')->whereIn('status',$in)->get();
+        }])->whereIn('status',$in)->get();
 
     }
 
