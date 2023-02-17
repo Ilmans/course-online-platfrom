@@ -112,7 +112,12 @@ function Wishlists({ wishlists }) {
                                                                                                     .course
                                                                                                     .id
                                                                                             ),
-                                                                                            {}
+                                                                                            {
+                                                                                                
+                                                                                            },{
+                                                                                                preserveScroll : true,
+                                                                                                preserveState : true,
+                                                                                            }
                                                                                         );
                                                                                     }}
                                                                                 >
