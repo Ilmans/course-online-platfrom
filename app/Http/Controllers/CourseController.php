@@ -25,9 +25,7 @@ class CourseController extends Controller
     {
         $course = $this->courseRepository->singleCourse($slug);
       
-        $can = [
-            'learn' =>  $request->user() ? $request->user()->can('learn', $course) : false,
-        ];
+        $can = ['learn' =>  $request->user() ? $request->user()->can('learn', $course) : false,];
         // insert to activies if user login and the user not yet learn this course and not the instructor
         if ($request->user() && !$can['learn'] && $request->user()->id != $course->instructor_id) {
             $data = $course->categories->pluck('name')->implode(' ') . ' ' . $course->name;
@@ -35,7 +33,9 @@ class CourseController extends Controller
             app()->make('App\Http\Repositories\ActivityRepository')->save($request, 'view', $data);
         }
       
-        $similiarCourses = Inertia::lazy(fn () => $this->courseRepository->similiarCourses($course));
+        $similiarCourses = Inertia::lazy(function ()use($course) {
+            return Cache::remember('similiarCourses'.$course->id, 60*60 , fn () => $this->courseRepository->similiarCourses($course));
+        });
         $content = Cache::rememberForever('content'.$course->id, function ()use($course){
             return app()->make('App\Http\Repositories\VideoRepository')->formatVideosBySection($course->videos);
         }) ;

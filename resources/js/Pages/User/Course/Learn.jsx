@@ -6,8 +6,10 @@ import Skeleton from "react-loading-skeleton";
 import useLoading from "../../../Hooks/UseLoading";
 import { router } from "@inertiajs/react";
 import InstructorArea from "../../../Components/Course/InstructorArea";
+import Toaster from "../../../Components/Libs/Toaster";
 import { __ } from "../../../Libs/Lang";
 import PlayVideo from "./PlayVideo";
+
 function Learn({ content, video, course, next, instructor, info_review_user }) {
     const loading = useLoading([]);
 
@@ -29,6 +31,7 @@ function Learn({ content, video, course, next, instructor, info_review_user }) {
     const [mobileShowContent, setMobileShowContent] = React.useState(false);
     return (
         <div className="rbt-style-guide-area ">
+            <Toaster />
             <div className="row ">
                 <div className="col-lg-3">
                     <div

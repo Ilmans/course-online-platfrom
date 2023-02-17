@@ -36,10 +36,12 @@ function FormReview({
 
     const submitReview = () => {
         post(route("review.store"), {
-            replace : true,
+            only : ['instructor','flash','info_review_user',"completedCourses","activeCourses"],
             preserveState: true,
             preserveScroll: true,
-            onSuccess: () => {},
+            onSuccess: () => {
+                setShowPopup(false)
+            },
         });
     };
     return (

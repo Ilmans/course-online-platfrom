@@ -31,7 +31,7 @@ class DownloadablePageController extends Controller
         // pdf full page not a4
 
 
-       $pdf = PDF::loadView('page.certificate', compact('user','course','enrollment','config'))->setPaper([0, 0, 595.28, 841.89], 'landscape');
+       $pdf = PDF::loadView('Page.certificate', compact('user','course','enrollment','config'))->setPaper([0, 0, 595.28, 841.89], 'landscape');
         return $pdf->stream('certificate"'.$course->name.'.pdf');
     //    return $pdf->stream('certificate"'.$course->name.'.pdf');
        
