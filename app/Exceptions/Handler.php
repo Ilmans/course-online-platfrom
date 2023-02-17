@@ -57,7 +57,7 @@ class Handler extends ExceptionHandler
      
 
        
-    if (in_array($response->status(), [500, 503, 404, 403])) {
+     if (! app()->environment(['local', 'testing']) && in_array($response->status(), [500, 503, 404, 403])) {
         $share = new HandleInertiaRequests();
         Inertia::share($share->share($request));
         return Inertia::render('Error', ['status' => $response->status()])

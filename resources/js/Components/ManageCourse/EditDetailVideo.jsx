@@ -56,7 +56,7 @@ function EditDetailVideo({ video, idShow, existsProgress }) {
                         />
                         <label
                             className="form-check-label"
-                            for="flexCheckDefault"
+                            htmlFor="flexCheckDefault"
                         >
                             Izinkan Sebagai Preview
                         </label>

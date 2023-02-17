@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Modal } from "react-bootstrap";
 import Instructor from "../../Layouts/Instructor";
 import BreadCrumb from "../../Components/Dashboard/BreadCrumb";
+import Toaster from "../../Components/Libs/Toaster";
 import { debounce } from "lodash";
 function Courses({ filters, coursesdata }) {
     const [courses, setCourses] = React.useState(coursesdata.data);
@@ -103,6 +104,7 @@ function Courses({ filters, coursesdata }) {
                 </form>
             </Modal>
             <BreadCrumb page="Courses" subpage="Semua Kursus" />
+            <Toaster />
 
             {/*end breadcrumb*/}
             <div className="card">

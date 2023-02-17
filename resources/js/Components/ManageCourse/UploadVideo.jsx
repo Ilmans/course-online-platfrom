@@ -78,7 +78,6 @@ function UploadVideo({
                 duration: duration,
                 video: e.target.files[0],
             }));
-            s;
         };
 
         //check validation
@@ -125,6 +124,11 @@ function UploadVideo({
                     }
                 )
                 .then((res) => {
+                    if (res.data.error) {
+                        toast.error(res.data.message);
+                        
+                        return;
+                    }
                     setProgress(0);
                     let newSectionAndVideo = [...sectionAndVideo];
                     newSectionAndVideo = newSectionAndVideo.map((item) => {
