@@ -94,7 +94,7 @@ function AllReviews({ show, setShow, data, type = "course" }) {
                                             <div className="review-top">
                                                 <img
                                                     className="reviewer-image"
-                                                    src="https://i.pravatar.cc/150?img=1"
+                                                    src={review.user.image}
                                                     alt=""
                                                 />
 
@@ -106,7 +106,7 @@ function AllReviews({ show, setShow, data, type = "course" }) {
                                                     </div>
                                                     <div className="ok">
                                                         <RatingStar
-                                                            rating={5}
+                                                            rating={review.rating}
                                                         />
                                                         <p className="date">
                                                             {review.created_at}
