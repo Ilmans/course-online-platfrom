@@ -63,7 +63,7 @@ function Home({
         if (courses !== undefined && most_searched_courses === undefined) {
             setTimeout(() => {
                 reload(["most_searched_courses"]);
-            }, 1000);
+            }, 500);
         }
         if (
             most_searched_courses !== undefined &&
@@ -71,7 +71,7 @@ function Home({
         ) {
             setTimeout(() => {
                 reload(["recomendedCourses"]);
-            }, 1000);
+            }, 500);
         }
     }, [courses, most_searched_courses]);
     return (
