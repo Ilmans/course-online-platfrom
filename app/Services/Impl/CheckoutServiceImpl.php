@@ -8,6 +8,7 @@ use App\Models\OrderHistory;
 use App\Models\Setting;
 use App\Services\CheckoutService;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class CheckoutServiceImpl implements CheckoutService {
@@ -42,6 +43,9 @@ class CheckoutServiceImpl implements CheckoutService {
 
       public function successPayment($userId,$orderId): void
        {
+
+        DB::beginTransaction();
+        try {
             $history = OrderHistory::whereOrderReference($orderId)->first();
             $history->status = 'success';
             $history->save();
@@ -52,6 +56,12 @@ class CheckoutServiceImpl implements CheckoutService {
                 'progress' => 0,
                 'is_completed' => false,
             ]);
+
+            DB::commit();
+        } catch (\Throwable $th) {
+            DB::rollBack();
+            Log::error($th->getMessage());
+        }
           
 
       }
