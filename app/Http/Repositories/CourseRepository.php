@@ -10,12 +10,13 @@ class CourseRepository
 {
     public static function relationForShow($courseQuery): Builder
     {
-      
+
         return $courseQuery
             ->with(['reviews', 'discount', 'instructor', 'categories','videos'])
             ->withCount(['reviews', 'videos', 'students'])
             ->withSum('videos', 'duration');
     }
+
     public static function relationsForList($courseQuery)
     {
         return $courseQuery
@@ -23,22 +24,20 @@ class CourseRepository
             ->withCount(['reviews', 'videos', 'students'])
             ->withSum('videos', 'duration');
     }
+
     public function popularCourses($row = 6 , $course = null)
     {
         $course = $course != null ? $course : Course::query();
-     
-
         return  CoursesResource::collection(self::relationsForList($course)
                 ->orderBy('students_count', 'desc')
                 ->orderBy('reviews_count', 'desc')
                 ->take($row)->published()
                 ->get());
-               
-       
     }
+
     public function similiarCourses($course)
     {
-       
+
       return Cache::rememberForever('similiarCourses'.$course->id,function() use ($course){
        return CoursesResource::collection(self::relationsForList(Course::published())
             ->where('id', '!=', $course->id)
@@ -53,7 +52,7 @@ class CourseRepository
     }
     public function filterCourses($request, $course = null) : Builder
     {
-      
+
         $query = $course != null ? self::relationsForList($course) : self::relationsForList(Course::query());
         // filter by keryword if exist
         $query->when($request->kw, function ($q) use ($request) {
@@ -70,12 +69,11 @@ class CourseRepository
                 $q->havingRaw('AVG(reviews.rating) >= ?', [$request->rating]);
             });
         });
-    
+
         // filter by category if exist
         if( $request->user() && $request->user()->role == 'admin'){
-          
+
             $query->when($request->categorie, function ($q) use ($request) {
-              
                 if($request->categorie == 'all'){
                     return $q;
                 }
@@ -84,7 +82,7 @@ class CourseRepository
                 });
             });
         }
-       
+
       // filter by subcategory if exist
         $query->when($request->subcategorie, function ($q) use ($request) {
             $q->whereHas('categories', function (Builder $q) use ($request) {
@@ -109,11 +107,11 @@ class CourseRepository
             }
             $q->where('level', $request->levels);
         });
-       
+
         // sort by
         // dd($query->withCount(['reviews'])->orderBy('reviews_count', 'desc')->take(4)->get());
         $query->when($request->sort, function ($q) use ($request) {
-            
+
             if ($request->sort == 'newest') {
                 return $q->orderBy('courses.id', 'desc');
             }
@@ -123,24 +121,23 @@ class CourseRepository
             if ($request->sort == 'price_high') {
                 return $q->orderBy('price', 'desc');
             }
-          
+
         });
-     
+
         return $query;
     }
     public function getDataFilters($request , $course = null)
     {
-       return 
-            $this->filterCourses($request, $course)->published()
+       return  $this->filterCourses($request, $course)->published()
             ->orderBy('courses.id', 'desc')
                 ->get();
-        
 
-       
+
+
     }
     public function singleCourse($slug , $onlyPublished = true)
     {
-     
+
            $query = self::relationForShow(Course::query())
             ->where('slug', $slug);
             if($onlyPublished){
@@ -148,7 +145,7 @@ class CourseRepository
             }
 
             return $query->firstOrFail();
-           
+
     }
     // more courses by instructor
     public function moreCoursesByInstructor($course)
@@ -202,7 +199,7 @@ class CourseRepository
             $label['text'] = 'Free';
             return $label;
         }
-        
+
         // new
         if ($course->created_at->diffInDays(now()) <= 3) {
             $label['icon'] = 'fa fa-bolt';
@@ -211,7 +208,7 @@ class CourseRepository
         }
 
         return null;
-        
+
     }
 
 
@@ -226,8 +223,8 @@ class CourseRepository
         );
     }
 
-   
-  
+
+
 
     // content video group by section
 }

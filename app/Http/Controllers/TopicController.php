@@ -25,8 +25,7 @@ class TopicController extends Controller
 
         $datac = Inertia::lazy(function()use($category,$request,$courseCategoryRepository){
            
-            $course = Course::query()->whereHas('categories', function ($q) use ( $category) {  $q->where('category_id', $category->id);
-            });
+            $course = Course::query()->whereHas('categories', function ($q) use ( $category) {  $q->where('category_id', $category->id);});
     
             $results  = CoursesResource::collection($this->courseRepository->filterCourses($request,Course::query()->whereHas('categories', function ($q) use ( $category) {  $q->where('category_id', $category->id);
             }))->published ()->paginate(12)->withQueryString());

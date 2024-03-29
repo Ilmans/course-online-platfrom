@@ -60,7 +60,7 @@ function Register() {
                             </span>
                         </a>
                     </div>
-                    <div className="login-separater text-center mb-4">
+                    <div className="mb-4 text-center login-separater">
                         {" "}
                         <span>{__("Atau Register")}</span>
                         <hr />
@@ -74,7 +74,7 @@ function Register() {
                                 {__("Alamat Email")}
                             </label>
                             <div className="ms-auto position-relative">
-                                <div className="position-absolute top-50 translate-middle-y search-icon px-3">
+                                <div className="px-3 position-absolute top-50 translate-middle-y search-icon">
                                     <i className="bi bi-envelope-fill" />
                                 </div>
                                 <input
@@ -101,7 +101,7 @@ function Register() {
                                 {__("Username")}
                             </label>
                             <div className="ms-auto position-relative">
-                                <div className="position-absolute top-50 translate-middle-y search-icon px-3">
+                                <div className="px-3 position-absolute top-50 translate-middle-y search-icon">
                                     <i
                                         className="fa fa-user"
                                         aria-hidden="true"
@@ -132,7 +132,7 @@ function Register() {
                                 {__("Masukan Password")}
                             </label>
                             <div className="ms-auto position-relative">
-                                <div className="position-absolute top-50 translate-middle-y search-icon px-3">
+                                <div className="px-3 position-absolute top-50 translate-middle-y search-icon">
                                     <i className="bi bi-lock-fill" />
                                 </div>
                                 <input
@@ -160,7 +160,7 @@ function Register() {
                                 {__("Konfirmasi Password")}
                             </label>
                             <div className="ms-auto position-relative">
-                                <div className="position-absolute top-50 translate-middle-y search-icon px-3">
+                                <div className="px-3 position-absolute top-50 translate-middle-y search-icon">
                                     <i className="bi bi-lock-fill" />
                                 </div>
                                 <input
@@ -183,7 +183,7 @@ function Register() {
                             </div>
                         </div>
 
-                        <div className="col-12 mt-4">
+                        <div className="mt-4 col-12">
                             <div className="d-grid">
                                 <button
                                     disabled={processing}

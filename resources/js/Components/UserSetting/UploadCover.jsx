@@ -38,6 +38,7 @@ function UploadCover({ previewCover, setPreviewCover }) {
         if (fileRejections.length > 0) {
             let message = fileRejections[0].errors[0].message;
             toast.error(message);
+        
         }
     }, [fileRejections]);
 

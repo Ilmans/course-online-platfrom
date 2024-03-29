@@ -1,6 +1,7 @@
 import { Link, useForm, usePage } from "@inertiajs/react";
 import React from "react";
 import Toaster from "../../Components/Libs/Toaster";
+import SweetAlertError from "../../Components/Alerts/SweetAlertError";
 import App from "../../Layouts/App";
 import Auth from "../../Layouts/Auth";
 import { __ } from "../../Libs/Lang";
@@ -33,6 +34,7 @@ function Login() {
     return (
         <>
             <Toaster />
+            <SweetAlertError />
             <Auth title="Login">
                 <form onSubmit={submitForm} className="">
                     {/* {flash && flash.message && !processing && (
@@ -59,7 +61,7 @@ function Login() {
                             </span>
                         </a>
                     </div>
-                    <div className="login-separater text-center mb-4">
+                    <div className="mb-4 text-center login-separater">
                         {" "}
                         <span>OR SIGN IN WITH EMAIL</span>
                         <hr />
@@ -73,7 +75,7 @@ function Login() {
                                 {__("Alamat Email")}
                             </label>
                             <div className="ms-auto position-relative">
-                                <div className="position-absolute top-50 translate-middle-y search-icon px-3">
+                                <div className="px-3 position-absolute top-50 translate-middle-y search-icon">
                                     <i className="bi bi-envelope-fill" />
                                 </div>
                                 <input
@@ -88,7 +90,7 @@ function Login() {
                                     placeholder="Email Address"
                                 />
                             </div>
-                            <div className="invalid-feedbac text-sm text-danger ">
+                            <div className="text-sm invalid-feedbac text-danger ">
                                 {errors.email ? errors.email : ""}
                             </div>
                         </div>
@@ -100,7 +102,7 @@ function Login() {
                                 {__("Masukan Password")}
                             </label>
                             <div className="ms-auto position-relative">
-                                <div className="position-absolute top-50 translate-middle-y search-icon px-3">
+                                <div className="px-3 position-absolute top-50 translate-middle-y search-icon">
                                     <i className="bi bi-lock-fill" />
                                 </div>
                                 <input
